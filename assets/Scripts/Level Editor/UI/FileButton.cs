@@ -10,14 +10,17 @@ public partial class FileButton : ToolBarButton
     public Action<string>? filePicked;
     public Action<string>? fileSaved;
 
-    LevelEditorMain main;
+    private LevelEditorMain main;
 
     public override void _Ready()
     {
         base._Ready();
 
-        main = GetTree().CurrentScene.GetNode<LevelEditorMain>("editor/main");
-        GetTree().CurrentScene.GetNode<QuitMenu>("editor/main/CanvasLayer/UI/QuitMenu").cancelButton.Pressed += HideMenuAndEnableClicks;
+        var scene = GetTree().CurrentScene;
+        main = scene.GetNode<LevelEditorMain>("editor/main");
+
+        QuitMenu quitMenu = scene.GetNode<QuitMenu>("editor/main/CanvasLayer/UI/QuitMenu");
+        quitMenu.cancelButton.Pressed += HideMenuAndEnableClicks;
 
         menuButtons[0] = menu.GetNode<Button>("OpenButton/Button");
         menuButtons[1] = menu.GetNode<Button>("SaveButton/Button");
@@ -28,22 +31,17 @@ public partial class FileButton : ToolBarButton
         menuButtons[1].Pressed += SaveButtonPressed;
         menuButtons[2].Pressed += SaveAsButtonPressed;
         menuButtons[3].Pressed += CloseButtonPressed;
-        importDialog = GetTree().CurrentScene.GetNode<FileDialog>("editor/main/CanvasLayer/UI/ImportScreen/Dialog");
+
+        importDialog = scene.GetNode<FileDialog>("editor/main/CanvasLayer/UI/ImportScreen/Dialog");
+        exportDialog = scene.GetNode<FileDialog>("editor/main/CanvasLayer/UI/ExportScreen/Dialog");
+        exportAsDialog = scene.GetNode<FileDialog>("editor/main/CanvasLayer/UI/ExportAsScreen/Dialog");
 
         importDialog.FileSelected += OnFileSelected;
-
-        importDialog.VisibilityChanged += () => OnDialogVisibilityChanged(importDialog);
-
-        exportDialog = GetTree().CurrentScene.GetNode<FileDialog>("editor/main/CanvasLayer/UI/ExportScreen/Dialog");
-
         exportDialog.FileSelected += OnFileSaved;
-
-        exportDialog.VisibilityChanged += () => OnDialogVisibilityChanged(exportDialog);
-
-        exportAsDialog = GetTree().CurrentScene.GetNode<FileDialog>("editor/main/CanvasLayer/UI/ExportAsScreen/Dialog");
-
         exportAsDialog.FileSelected += OnFileSaved;
 
+        importDialog.VisibilityChanged += () => OnDialogVisibilityChanged(importDialog);
+        exportDialog.VisibilityChanged += () => OnDialogVisibilityChanged(exportDialog);
         exportAsDialog.VisibilityChanged += () => OnDialogVisibilityChanged(exportAsDialog);
 
         foreach (var dialog in new[] { importDialog, exportDialog, exportAsDialog })
@@ -52,32 +50,34 @@ public partial class FileButton : ToolBarButton
             dialog.Access = FileDialog.AccessEnum.Filesystem;
             dialog.CurrentDir = Runtime.GetLevelsDirectory();
         }
-
     }
 
     public override void _Process(double delta)
     {
+        base._Process(delta);
+
         if (!main.IsInputBlocked && Input.IsActionPressed("ctrl"))
         {
             if (Input.IsActionJustPressed("o"))
             {
                 OpenButtonPressed();
             }
+
             if (Input.IsActionJustPressed("s") && !Input.IsActionPressed("shift"))
             {
                 SaveButtonPressed();
             }
-            if (Input.IsActionPressed("shift"))
+
+            if (Input.IsActionJustPressed("s") && Input.IsActionPressed("shift"))
             {
-                if (Input.IsActionJustPressed("s"))
-                {
-                    SaveAsButtonPressed();
-                }
+                SaveAsButtonPressed();
             }
+
             if (Input.IsActionJustPressed("c"))
             {
                 CloseButtonPressed();
             }
+
             if (Input.IsActionJustPressed("q"))
             {
                 GetTree().CurrentScene.GetNode<QuitMenu>("editor/main/CanvasLayer/UI/QuitMenu").SetMenuVisibility(true);
@@ -91,62 +91,69 @@ public partial class FileButton : ToolBarButton
                 if (dialog.Visible && main.IsInputRestrictedBy(dialog))
                 {
                     dialog.Hide();
+                    break;
                 }
             }
         }
     }
-    void OpenButtonPressed()
+
+    private void OpenButtonPressed()
     {
+        UpdateMenuAndButton(false);
         main.SetInputRestriction(importDialog, true, true);
         importDialog.PopupCenteredRatio();
     }
-    void SaveButtonPressed()
+
+    private void SaveButtonPressed()
     {
+        UpdateMenuAndButton(false);
         main.SetInputRestriction(exportDialog, true, true);
         exportDialog.PopupCenteredRatio();
     }
-    void SaveAsButtonPressed()
+
+    private void SaveAsButtonPressed()
     {
+        UpdateMenuAndButton(false);
         main.SetInputRestriction(exportAsDialog, true, true);
         exportAsDialog.PopupCenteredRatio();
     }
-    async void CloseButtonPressed()
+
+    private void CloseButtonPressed()
     {
         Runtime runtime = Runtime.GetInstance();
+
         UpdateMenuAndButton(false);
+
         runtime.filePath = "";
-        LevelEditorMain main = GetTree().CurrentScene.GetNode<LevelEditorMain>("editor/main");
         main.levelName = "Untitled";
+
         EditorObject.GetInstance().history.Clear();
         runtime.ClearGroups();
+
         main.SetGameState(true);
         main.GetNode<EditorObject>("EditorObject").itemObject?.SetActiveItem(null);
     }
-    void OnFileSelected(string path)
+
+    private void OnFileSelected(string path)
     {
         filePicked?.Invoke(path);
     }
 
-    void OnFileSaved(string path)
+    private void OnFileSaved(string path)
     {
         fileSaved?.Invoke(path);
     }
 
-    void HideMenuAndEnableClicks()
+    private void HideMenuAndEnableClicks()
     {
         UpdateMenuAndButton(false);
     }
 
     private void OnDialogVisibilityChanged(FileDialog dialog)
     {
-        GD.Print(dialog.Visible);
         main.SetInputRestriction(dialog, dialog.Visible, dialog.Visible);
-        dialog.GetParent().GetNode<Control>("MouseBlock").MouseFilter = dialog.Visible ? MouseFilterEnum.Stop : MouseFilterEnum.Ignore;
-        GD.Print(dialog.GetParent().GetNode<Control>("MouseBlock").MouseFilter);
-        if (!dialog.Visible)
-        {
-            UpdateMenuAndButton(false);
-        }
 
+        Control mouseBlock = dialog.GetParent().GetNode<Control>("MouseBlock");
+        mouseBlock.MouseFilter = dialog.Visible ? MouseFilterEnum.Stop : MouseFilterEnum.Ignore;
     }
 }

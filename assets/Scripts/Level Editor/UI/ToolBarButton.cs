@@ -1,10 +1,6 @@
 using Godot;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static Godot.WebSocketPeer;
+
 public partial class ToolBarButton : Button
 {
     public Action<ToolBarButton>? toolBarButtonPressed;
@@ -13,48 +9,77 @@ public partial class ToolBarButton : Button
     [Export] public bool showMenu = false;
     [Export] public ToolBarMenu menu;
     [Export] public Godot.Collections.Array<Button> menuButtons;
-    Godot.Color fill;
-    AnimationPlayer fillController;
+
+    private AnimationPlayer fillController;
+    private bool lastMenuState = false;
+    private bool initialized = false;
 
     public override void _Ready()
     {
         Pressed += ToolBarButtonPressed;
         MouseEntered += ToolBarButtonHovered;
 
-        menu.parentButton = this;
-
-        menu.Visible = false;
-
         fillController = GetNode<AnimationPlayer>("animation_player");
 
+        if (menu != null)
+        {
+            menu.parentButton = this;
+        }
+
         showMenu = false;
+
+        SyncMenuState(true);
+        initialized = true;
     }
 
     public override void _Process(double delta)
     {
-        menu.Visible = showMenu;
-        if (showMenu)
+        SyncMenuState();
+    }
+
+    private void SyncMenuState(bool force = false)
+    {
+        if (!initialized && !force)
         {
-            fillController.Play("on");
+            return;
         }
-        else
+
+        if (!force && lastMenuState == showMenu)
         {
-            fillController.Play("off");
+            return;
+        }
+
+        lastMenuState = showMenu;
+
+        if (menu != null)
+        {
+            menu.Visible = showMenu;
+        }
+
+        if (fillController != null)
+        {
+            string animation = showMenu ? "on" : "off";
+
+            if (fillController.HasAnimation(animation))
+            {
+                fillController.Play(animation);
+            }
         }
     }
 
     public void UpdateMenuAndButton(bool state)
     {
         showMenu = state;
+        SyncMenuState();
     }
 
     public void ToolBarButtonPressed()
     {
-        toolBarButtonPressed.Invoke(this);
+        toolBarButtonPressed?.Invoke(this);
     }
 
     private void ToolBarButtonHovered()
     {
-        toolBarButtonHovered.Invoke(this);
+        toolBarButtonHovered?.Invoke(this);
     }
 }

@@ -1,20 +1,32 @@
 using Godot;
-using System;
 
 public partial class ToolBarMenu : Control
 {
     public ToolBarButton parentButton;
+
     public override void _Input(InputEvent @event)
     {
-        if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left && mb.Pressed)
+        if (!IsVisibleInTree() || parentButton == null)
         {
-            bool clickedThis = GetGlobalRect().HasPoint(mb.GlobalPosition);
-            bool clickedParent = parentButton.GetGlobalRect().HasPoint(mb.GlobalPosition);
+            return;
+        }
 
-            if (!clickedThis && !clickedParent)
-            {
-                parentButton.UpdateMenuAndButton(false);
-            }
+        if (@event is not InputEventMouseButton mb)
+        {
+            return;
+        }
+
+        if (mb.ButtonIndex != MouseButton.Left || !mb.Pressed)
+        {
+            return;
+        }
+
+        bool clickedThis = GetGlobalRect().HasPoint(mb.GlobalPosition);
+        bool clickedParent = parentButton.GetGlobalRect().HasPoint(mb.GlobalPosition);
+
+        if (!clickedThis && !clickedParent)
+        {
+            parentButton.UpdateMenuAndButton(false);
         }
     }
 }
