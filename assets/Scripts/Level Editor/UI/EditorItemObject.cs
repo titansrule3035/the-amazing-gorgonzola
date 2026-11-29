@@ -201,6 +201,12 @@ public partial class EditorItemObject : TextureRect
     /// </summary>
     public void SetActiveItem(EditorItemObject? item)
     {
+        // ChangeTexture is static; a callback already in progress can still reach this instance after it exits the tree.
+        if (!IsInstanceValid(this))
+        {
+            return;
+        }
+
         if (IsIdle)
         {
             ApplyIdleState();
@@ -208,7 +214,10 @@ public partial class EditorItemObject : TextureRect
         else
         {
             selected = !disabled && item == this;
-            GetParent().GetNode<AnimationPlayer>("AnimationPlayer").Play(disabled ? animDisabled : selected ? animSelected : animDefault);
+            if (IsInstanceValid(player))
+            {
+                player.Play(disabled ? animDisabled : selected ? animSelected : animDefault);
+            }
         }
 
         if (item == null)
