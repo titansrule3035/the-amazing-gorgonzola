@@ -33,12 +33,23 @@ public partial class GameControlsMenu : Control
         MuteButton.Pressed += MuteButtonPressed;
         BrushButton.Pressed += BrushButtonPressed;
         EraseButton.Pressed += EraseButtonPressed;
+
+        main = GetTree().CurrentScene.GetNode<LevelEditorMain>("editor/main");
+
+        main.OnGameStarted += () =>
+        {
+            GetNode<AnimationPlayer>("PlayButtonControl/anim_player").Play("turn_on");
+        };
+
+        main.OnGamePaused += () =>
+        {
+            GetNode<AnimationPlayer>("PlayButtonControl/anim_player").Play("turn_off");
+        };
     }
 
     public override void _Process(double delta)
     {
         runtime = GetTree().CurrentScene as Runtime;
-        main = GetTree().CurrentScene.GetNode<LevelEditorMain>("editor/main");
         editor = main.GetNode<EditorObject>("EditorObject");
 
         if (!main.IsInputBlocked && Input.IsActionJustPressed("editor_play"))
@@ -118,8 +129,6 @@ public partial class GameControlsMenu : Control
 
             main.GetNode<CameraDrag>("Camera2D").RestorePos();
         }
-
-        GetNode<AnimationPlayer>("PlayButtonControl/anim_player").Play(GetTree().Paused ? "turn_off" : "turn_on");
     }
 
     private void HelpButtonPressed()

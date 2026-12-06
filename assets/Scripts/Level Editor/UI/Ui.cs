@@ -18,6 +18,18 @@ public partial class Ui : Control
 
     private CursorMode lastCursorMode = CursorMode.Null;
 
+    private List<List<Color>> bgColors = new List<List<Color>>
+    {
+        new List<Color> { 
+            Color.FromHtml("383852"), //enabled light
+            Color.FromHtml("32324b") // enabled dark
+        },
+        new List<Color> {
+            Color.FromHtml("838383"), //disabled light
+            Color.FromHtml("6d6d6d") // disabled dark
+        }
+    };
+
     public override void _Ready()
     {
         main = GetTree().CurrentScene.GetNode<LevelEditorMain>("editor/main");
@@ -26,6 +38,46 @@ public partial class Ui : Control
 
         MouseEntered += OnMouseEntered;
         MouseExited += OnMouseExited;
+
+        main.OnGameStarted += () =>
+        {
+            int index = 1;
+
+            Gradient gradient = new Gradient();
+            gradient.SetColor(0, bgColors[index][0]);
+            gradient.SetColor(1, bgColors[index][1]);
+
+            GradientTexture1D gradientTexture = new GradientTexture1D();
+            gradientTexture.Gradient = gradient;
+
+            foreach (Node node in GetNode<Control>("Bg").GetChildren())
+            {
+                if (node is TextureRect bgPanel && bgPanel.Material is ShaderMaterial shaderMaterial)
+                {
+                    shaderMaterial.SetShaderParameter("swap_texture", gradientTexture);
+                }
+            }
+        };
+
+        main.OnGamePaused += () =>
+        {
+            int index = 0;
+
+            Gradient gradient = new Gradient();
+            gradient.SetColor(0, bgColors[index][0]);
+            gradient.SetColor(1, bgColors[index][1]);
+
+            GradientTexture1D gradientTexture = new GradientTexture1D();
+            gradientTexture.Gradient = gradient;
+
+            foreach (Node node in GetNode<Control>("Bg").GetChildren())
+            {
+                if (node is TextureRect bgPanel && bgPanel.Material is ShaderMaterial shaderMaterial)
+                {
+                    shaderMaterial.SetShaderParameter("swap_texture", gradientTexture);
+                }
+            }
+        };
     }
 
     private void OnMouseEntered()
