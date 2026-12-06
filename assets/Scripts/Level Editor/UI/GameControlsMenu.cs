@@ -7,7 +7,7 @@ using CursorMode = EditorObject.CursorMode;
 
 public partial class GameControlsMenu : Control
 {
-    Button PlayButton;
+    BaseButton ClapboardButton;
     [Export] TextureButton HelpButton;
     [Export] TextureButton UndoButton;
     [Export] TextureButton RedoButton;
@@ -25,8 +25,8 @@ public partial class GameControlsMenu : Control
 
     public override void _Ready()
     {
-        PlayButton = GetNode<Button>("PlayButtonControl/CenterContainer/PlayButton");
-        PlayButton.Pressed += PlayButtonPressed;
+        ClapboardButton = GetNode<BaseButton>("PlayButtonControl/ClapboardButton");
+        ClapboardButton.Pressed += ClapboardButtonPressed;
         HelpButton.Pressed += HelpButtonPressed;
         UndoButton.Pressed += UndoButtonPressed;
         RedoButton.Pressed += RedoButtonPressed;
@@ -43,10 +43,8 @@ public partial class GameControlsMenu : Control
 
         if (!main.IsInputBlocked && Input.IsActionJustPressed("editor_play"))
         {
-            PlayButtonPressed();
+            ClapboardButtonPressed();
         }
-
-        PlayButton.Text = GetTree().Paused ? "Play" : "Stop";
 
         HelpButton.Disabled = BrushButton.Disabled = EraseButton.Disabled = !GetTree().Paused;
 
@@ -76,7 +74,7 @@ public partial class GameControlsMenu : Control
             helpMenuActive = false;
         }
     }
-    private async void PlayButtonPressed()
+    private async void ClapboardButtonPressed()
     {
         LevelEditorMain main = GetTree().CurrentScene.GetNode<LevelEditorMain>("editor/main");
         Runtime runtime = GetTree().CurrentScene as Runtime;
@@ -120,6 +118,8 @@ public partial class GameControlsMenu : Control
 
             main.GetNode<CameraDrag>("Camera2D").RestorePos();
         }
+
+        GetNode<AnimationPlayer>("PlayButtonControl/anim_player").Play(GetTree().Paused ? "turn_off" : "turn_on");
     }
 
     private void HelpButtonPressed()

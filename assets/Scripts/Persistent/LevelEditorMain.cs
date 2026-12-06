@@ -186,16 +186,12 @@ public partial class LevelEditorMain : Node2D
     {
         GetTree().Paused = paused;
 
-        Button playButton = GetNode<Button>("CanvasLayer/UI/GameControlsMenu/PlayButtonControl/CenterContainer/PlayButton");
-
         if (paused)
         {
-            playButton.Text = "Play";
             OnGamePaused?.Invoke();
         }
         else
         {
-            playButton.Text = "Stop";
             OnGameStarted?.Invoke();
         }
     }

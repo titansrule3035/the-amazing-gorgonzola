@@ -37,10 +37,12 @@
 [ext_resource type="Texture2D" uid="uid://m8l7n4ak02vd" path="res://assets/Sprites/Level Editor/leveleditor_help.png" id="41_tiove"]
 [ext_resource type="PackedScene" uid="uid://dpjqqtkm7dx5i" path="res://assets/Scenes/UI/kill_panel.tscn" id="42_7pho1"]
 [ext_resource type="Texture2D" uid="uid://do1atkouln2kb" path="res://assets/Sprites/Level Editor/buttons.png" id="43_miqjo"]
+[ext_resource type="Texture2D" uid="uid://baa6pe743ablc" path="res://assets/Sprites/Level Editor/clapboard_play.png" id="44_5j6bi"]
 [ext_resource type="Texture2D" uid="uid://cj6vqsmewgpil" path="res://assets/Sprites/UI/Debug Console/box.png" id="44_eecbv"]
 [ext_resource type="Script" uid="uid://bs6h58nd2cj1y" path="res://assets/Scripts/Debug Console/DebugConsole.cs" id="44_ffvxq"]
 [ext_resource type="Texture2D" uid="uid://bnq30ywiovsxm" path="res://assets/Sprites/UI/Dialogue/dialogue_bg_red.png" id="45_2h3ye"]
 [ext_resource type="PackedScene" uid="uid://qyiid3xcqfhu" path="res://assets/Scenes/Level Editor/Items/Tiles/ID1/Hazards/item_tile_spike_up.tscn" id="45_krgg0"]
+[ext_resource type="Texture2D" uid="uid://eki2nq8amp2s" path="res://assets/Sprites/Level Editor/clapboard_pause.png" id="45_pw0c8"]
 [ext_resource type="Texture2D" uid="uid://dxrad12kjhxh5" path="res://assets/Sprites/UI/Dialogue/speechbubble.png" id="46_3eqs7"]
 [ext_resource type="PackedScene" uid="uid://daw8b8yyqitqu" path="res://assets/Scenes/Level Editor/Items/Tiles/ID1/Hazards/item_tile_spike_left.tscn" id="46_16gwb"]
 [ext_resource type="Texture2D" uid="uid://0tq3gjxwc2yj" path="res://assets/Sprites/UI/Debug Console/box_small.png" id="46_tiove"]
@@ -1335,8 +1337,123 @@ bg_color = Color(0, 1, 0, 0.52156866)
 atlas = ExtResource("13_mgmnv")
 region = Rect2(0, 752, 480, 112)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2a1od"]
-bg_color = Color(0, 0, 0, 1)
+[sub_resource type="Gradient" id="Gradient_5j6bi"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_iq7ac"]
+gradient = SubResource("Gradient_5j6bi")
+height = 63
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhr6e"]
+atlas = ExtResource("44_5j6bi")
+region = Rect2(71, 0, 71, 122)
+
+[sub_resource type="Animation" id="Animation_ps382"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(71, 0, 71, 122)]
+}
+
+[sub_resource type="Animation" id="Animation_rsx2i"]
+resource_name = "default"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:atlas")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("44_5j6bi")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture:region")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Rect2(0, 0, 71, 122)]
+}
+
+[sub_resource type="Animation" id="Animation_cbno7"]
+resource_name = "turn_off"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:atlas")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("44_5j6bi")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture:region")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3, 0.40000004, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 71, 122), Rect2(71, 0, 71, 122), Rect2(142, 0, 71, 122), Rect2(213, 0, 71, 122), Rect2(284, 0, 71, 122), Rect2(355, 0, 71, 122)]
+}
+
+[sub_resource type="Animation" id="Animation_ym3da"]
+resource_name = "turn_on"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:atlas")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("45_pw0c8")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture:region")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3, 0.40000004, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 71, 122), Rect2(71, 0, 71, 122), Rect2(142, 0, 71, 122), Rect2(213, 0, 71, 122), Rect2(284, 0, 71, 122), Rect2(355, 0, 71, 122)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rsx2i"]
+_data = {
+&"RESET": SubResource("Animation_ps382"),
+&"default": SubResource("Animation_rsx2i"),
+&"turn_off": SubResource("Animation_cbno7"),
+&"turn_on": SubResource("Animation_ym3da")
+}
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bwatk"]
 atlas = ExtResource("43_miqjo")
@@ -3264,22 +3381,28 @@ anchor_bottom = 1.0
 offset_left = 0.0799942
 offset_top = 0.008003235
 
-[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/UI/GameControlsMenu/PlayButtonControl" unique_id=1528107747]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 25.0
-offset_right = 27.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ClapboardButton" type="TextureButton" parent="CanvasLayer/UI/GameControlsMenu/PlayButtonControl" unique_id=709403254]
+custom_maximum_size = Vector2(-1, 63)
+layout_mode = 0
+offset_left = 62.0
+offset_top = 42.0
+offset_right = 126.0
+offset_bottom = 106.0
+texture_normal = SubResource("GradientTexture2D_iq7ac")
 
-[node name="PlayButton" type="Button" parent="CanvasLayer/UI/GameControlsMenu/PlayButtonControl/CenterContainer" unique_id=169568110]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_2a1od")
-text = "Play"
+[node name="ClapboardTexture" type="TextureRect" parent="CanvasLayer/UI/GameControlsMenu/PlayButtonControl" unique_id=1672640176]
+layout_mode = 0
+offset_left = 55.0
+offset_top = -30.0
+offset_right = 126.0
+offset_bottom = 92.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_yhr6e")
+
+[node name="anim_player" type="AnimationPlayer" parent="CanvasLayer/UI/GameControlsMenu/PlayButtonControl" unique_id=1963413290]
+root_node = NodePath("../ClapboardTexture")
+libraries/ = SubResource("AnimationLibrary_rsx2i")
+autoplay = &"default"
 
 [node name="EditorToolsControl" type="Control" parent="CanvasLayer/UI/GameControlsMenu" unique_id=430160898]
 anchors_preset = 0
