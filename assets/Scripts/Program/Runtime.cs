@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.Metrics;
 using System.IO;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -35,7 +36,8 @@ public partial class Runtime : Node2D
             editorMode = value;
         }
     }
-
+    // - settings
+    private static SettingsData settingsData = new();
     // debug
     [Export] public string launchCommand = string.Empty;
 
@@ -89,13 +91,18 @@ public partial class Runtime : Node2D
 
     // game directories and log file
     // user data
-    private static string progFlagsPath = "PROGFLAGS";
+    // - save file
     private static string saveFile = "save.dat";
-    private static string debugFile = "supersecretdebugvariablenobodyknowsaboutexceptmeakathedeveloperwhoissuperawesomeandcool.youllneverguesswhatvalueissupposedtobeinheremwahahahahaha";
-    private static string logFilePath = "LOG";
-    private static string logFile = "console_log.txt";
+    // - logging
+    private static string logFilePath = "LOG", logFile = "console_log.txt";
+    // - program flags
+    private static string progFlagsPath = "PROGFLAGS", debugFile = "supersecretdebugvariablenobodyknowsaboutexceptmeakathedeveloperwhoissuperawesomeandcool.youllneverguesswhatvalueissupposedtobeinheremwahahahahaha";
+    // - program settings
+    private static string progSettingsPath = "PROGSETTINGS", settingsFile = "settings.json";
     // documents
+    // - log dumps
     private static string logDumpPath = "LOGDUMPS";
+    // - levels
     private static string tagLevelsPath = "TAGLEVELS";
 
     // cache
@@ -467,44 +474,6 @@ public partial class Runtime : Node2D
     }
 
     /// <summary>
-    /// Checks for the existence of a debug permission file and then checks that file's contents
-    /// </summary>
-    /// <returns>False if the file does not exist or if the contents are unexpected, true if file exist and gives a valid response.</returns>
-    public static bool CheckIfDebugKeyExists()
-    {
-        string debugFilePath = Path.Combine(InitializeProgFlagsPath(), debugFile);
-        bool debugKeyExists = true;
-        if (!File.Exists(debugFilePath))
-        {
-            debugKeyExists = false;
-        }
-        if (File.ReadAllText(debugFilePath).Trim() != "1")
-        {
-            debugKeyExists = false;
-        }
-        return debugKeyExists;
-    }
-
-    /// <summary>   
-    /// Initializes the PROGFLAGS directory in the user data folder and returns the path to it.
-    /// </summary>
-    /// <returns>The path to the program flags directory</returns>
-    public static string InitializeProgFlagsPath()
-    {
-        string progFlagsDirectory = Path.Combine(OS.GetUserDataDir(), progFlagsPath);
-        if (!DirAccess.DirExistsAbsolute(progFlagsDirectory))
-        {
-            Error error = DirAccess.MakeDirRecursiveAbsolute(progFlagsDirectory);
-
-            if (error != Error.Ok)
-            {
-                DebugManager.Log($"Failed to create directory. Error: {error}", "Runtime", true);
-            }
-        }
-        return progFlagsDirectory;
-    }
-
-    /// <summary>
     /// Initializes Console Log Directory in User Data.
     /// </summary>
     /// <returns>The path to the log directory.</returns>
@@ -550,6 +519,132 @@ public partial class Runtime : Node2D
         }
 
         return logDirectory;
+    }
+
+    /// <summary>   
+    /// Initializes the PROGFLAGS directory in the user data folder and returns the path to it.
+    /// </summary>
+    /// <returns>The path to the program flags directory</returns>
+    public static string InitializeProgFlagsPath()
+    {
+        string progFlagsDirectory = Path.Combine(OS.GetUserDataDir(), progFlagsPath);
+        if (!DirAccess.DirExistsAbsolute(progFlagsDirectory))
+        {
+            Error error = DirAccess.MakeDirRecursiveAbsolute(progFlagsDirectory);
+
+            if (error != Error.Ok)
+            {
+                DebugManager.Log($"Failed to create directory. Error: {error}", "Runtime", true);
+            }
+        }
+        return progFlagsDirectory;
+    }
+
+    /// <summary>
+    /// Checks for the existence of a debug permission file and then checks that file's contents
+    /// </summary>
+    /// <returns>False if the file does not exist or if the contents are unexpected, true if file exist and gives a valid response.</returns>
+    public static bool CheckIfDebugKeyExists()
+    {
+        string debugFilePath = Path.Combine(InitializeProgFlagsPath(), debugFile);
+        bool debugKeyExists = true;
+        if (!File.Exists(debugFilePath))
+        {
+            debugKeyExists = false;
+        }
+        if (File.ReadAllText(debugFilePath).Trim() != "1")
+        {
+            debugKeyExists = false;
+        }
+        return debugKeyExists;
+    }
+
+    /// <summary>   
+    /// Initializes the PROGSETTINGS directory in the user data folder and returns the path to it.
+    /// </summary>
+    /// <returns>The path to the program settings directory</returns>
+    public static string InitializeProgSettingsPath()
+    {
+        string progSettingsDirectory = Path.Combine(OS.GetUserDataDir(), progSettingsPath);
+        if (!DirAccess.DirExistsAbsolute(progSettingsDirectory))
+        {
+            Error error = DirAccess.MakeDirRecursiveAbsolute(progSettingsDirectory);
+
+            if (error != Error.Ok)
+            {
+                DebugManager.Log($"Failed to create directory. Error: {error}", "Runtime", true);
+            }
+        }
+        return progSettingsDirectory;
+    }
+
+    /// <summary>
+    /// Gets the path to the console's log file, creates one if it doesn't exist.
+    /// </summary>
+    /// <returns></returns>
+    public static string GetSettingsPath()
+    {
+        string settingsPath = Path.Combine(InitializeProgSettingsPath(), settingsFile);
+
+        if (!File.Exists(settingsPath))
+        {
+            using Godot.FileAccess file = Godot.FileAccess.Open(settingsPath, Godot.FileAccess.ModeFlags.Write);
+
+            if (file == null)
+            {
+                Error error = Godot.FileAccess.GetOpenError();
+
+                DebugManager.Log($"Error creating settings file at '{settingsPath}':\n{error}", "Runtime", true);
+                DebugManager.Log($"Could not create settings file.", "Runtime", true);
+            }
+        }
+
+        return settingsPath;
+    }
+
+    public static void SetValueToSettings(string propertyName, object value)
+    {
+        PropertyInfo property = settingsData.GetType().GetProperty(propertyName);
+
+        if (property == null || !property.CanWrite)
+        {
+            DebugManager.Log($"Setting \"{propertyName}\" does not exist or cannot be modified.", "SettingsService", true, true);
+            return;
+        }
+
+        if (value == null || !property.PropertyType.IsInstanceOfType(value))
+        {
+            DebugManager.Log($"Invalid value type for setting \"{propertyName}\".", "SettingsService", true, true);
+            return;
+        }
+
+        property.SetValue(settingsData, value);
+        settingsData.SetValueToJson(propertyName, value);
+    }
+
+    public static T GetValueFromSettings<T>(string propertyName, T defaultValue)
+    {
+        PropertyInfo property = settingsData.GetType().GetProperty(propertyName);
+
+        if (property == null || !property.CanRead)
+        {
+            DebugManager.Log($"Setting \"{propertyName}\" does not exist or cannot be read.", "SettingsService", true, true);
+            return defaultValue;
+        }
+
+        object value = settingsData.GetValueFromJson(propertyName);
+
+        if (value is T validValue)
+        {
+            property.SetValue(settingsData, validValue);
+            return validValue;
+        }
+
+        DebugManager.Log($"Invalid value for setting \"{propertyName}\". Using default value.", "SettingsService", true, true);
+
+        SetValueToSettings(propertyName, defaultValue);
+
+        return defaultValue;
     }
 
     public static string GetLevelsDirectory()
