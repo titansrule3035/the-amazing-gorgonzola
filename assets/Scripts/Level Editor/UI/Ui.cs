@@ -31,7 +31,7 @@ public partial class Ui : Control
     private void OnMouseEntered()
     {
         EditorObject editor = GetTree().CurrentScene.GetNode<EditorObject>("editor/main/EditorObject");
-        if (lastCursorMode != CursorMode.Null && editor.currentCursorMode == CursorMode.Mouse)
+        if (lastCursorMode != CursorMode.Null && editor.currentCursorMode == CursorMode.Mouse && GetTree().Paused)
         {
             editor.currentCursorMode = lastCursorMode;
             lastCursorMode = CursorMode.Null;
