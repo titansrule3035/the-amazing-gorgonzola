@@ -105,6 +105,30 @@ public partial class Ui : Control
         editor.hideCursor = true;
     }
 
+    public void AnimateAssetsBG(bool enabled)
+    {
+        if (enabled)
+        {
+            ResumeAssetsBGAnimation();
+        }
+        else
+        {
+            PauseAssetsBGAnimation();
+        }
+    }
+
+    public void PauseAssetsBGAnimation()
+    {
+        AnimationPlayer animPlayer = GetNode<AnimationPlayer>("Bg/anim_player");
+        animPlayer.Pause();
+    }
+
+    public void ResumeAssetsBGAnimation()
+    {
+        AnimationPlayer animPlayer = GetNode<AnimationPlayer>("Bg/anim_player");
+        animPlayer.Play("default");
+    }
+
     public override void _Process(double delta)
     {
         // Center quitMenu within this UI control

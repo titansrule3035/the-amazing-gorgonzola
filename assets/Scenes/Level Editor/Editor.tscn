@@ -2665,9 +2665,8 @@ offset_right = 512.0
 offset_bottom = 816.0
 texture = ExtResource("18_dscuk")
 
-[node name="animation_player" type="AnimationPlayer" parent="CanvasLayer/UI/Bg" unique_id=1071027979]
+[node name="anim_player" type="AnimationPlayer" parent="CanvasLayer/UI/Bg" unique_id=1071027979]
 libraries/ = SubResource("AnimationLibrary_ps382")
-autoplay = &"default"
 
 [node name="ScrollBarSprite" type="TextureRect" parent="CanvasLayer/UI" unique_id=488056958]
 layout_mode = 1
@@ -3385,7 +3384,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_fphxj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fphxj")
 
 [node name="EditorMenu" type="Control" parent="CanvasLayer/UI" unique_id=328785016]
-visible = false
 layout_mode = 1
 anchor_top = 0.037
 anchor_right = 0.27800003
@@ -3398,16 +3396,16 @@ script = ExtResource("53_h4shr")
 [node name="Background" type="ColorRect" parent="CanvasLayer/UI/EditorMenu" unique_id=1059990030]
 layout_mode = 0
 offset_right = 480.0
-offset_bottom = 48.0
+offset_bottom = 96.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="QuitButton" type="Control" parent="CanvasLayer/UI/EditorMenu" unique_id=1278931719]
+[node name="BgScrollToggleButton" type="Control" parent="CanvasLayer/UI/EditorMenu" unique_id=12434633]
 anchors_preset = 0
 offset_right = 480.0
 offset_bottom = 48.0
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/EditorMenu/QuitButton" unique_id=1203196930]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/EditorMenu/BgScrollToggleButton" unique_id=747441831]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.004
@@ -3421,7 +3419,46 @@ offset_bottom = 0.01599884
 mouse_filter = 2
 color = Color(0, 0.53333336, 0, 1)
 
-[node name="Label" type="Label" parent="CanvasLayer/UI/EditorMenu/QuitButton" unique_id=528900213]
+[node name="Label" type="Label" parent="CanvasLayer/UI/EditorMenu/BgScrollToggleButton" unique_id=773951049]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("27_v344w")
+theme_override_font_sizes/font_size = 12
+text = "Scrolling Asset BG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="check_box" type="CheckBox" parent="CanvasLayer/UI/EditorMenu/BgScrollToggleButton" unique_id=1958179642]
+layout_mode = 0
+offset_left = 367.0
+offset_top = 12.0
+offset_right = 391.0
+offset_bottom = 36.0
+button_pressed = true
+
+[node name="QuitButton" type="Control" parent="CanvasLayer/UI/EditorMenu" unique_id=1168261169]
+anchors_preset = 0
+offset_top = 48.0
+offset_right = 480.0
+offset_bottom = 96.0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/EditorMenu/QuitButton" unique_id=1642939978]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.004
+anchor_top = 0.042000003
+anchor_right = 0.99600005
+anchor_bottom = 0.95800006
+offset_left = 0.07999992
+offset_top = -0.01600027
+offset_right = -0.08001709
+offset_bottom = 0.01599884
+mouse_filter = 2
+color = Color(0, 0.53333336, 0, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/EditorMenu/QuitButton" unique_id=1783475165]
 layout_mode = 0
 offset_right = 480.0
 offset_bottom = 48.0
@@ -3432,7 +3469,7 @@ text = "Quit (Ctrl/Command + Q)"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="CanvasLayer/UI/EditorMenu/QuitButton" unique_id=388193205]
+[node name="Button" type="Button" parent="CanvasLayer/UI/EditorMenu/QuitButton" unique_id=2146587548]
 process_mode = 3
 layout_mode = 0
 offset_right = 480.0
