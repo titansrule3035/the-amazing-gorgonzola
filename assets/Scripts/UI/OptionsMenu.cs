@@ -19,9 +19,15 @@ public partial class OptionsMenu : Control
     {
         backButton = GetNode<TextureButton>("center_container/v_box_container/back");
 
+        float masterVolume = Runtime.GetValueFromSettings("MasterVolume", 1.0f) * 100;
+
+        Runtime.GetInstance().UpdateBusVolume("Master", masterVolume);
+
         volumeSlider = GetNode<Slider>("h_slider");
         volumeSlider.MinValue = 0;
         volumeSlider.MaxValue = 100;
+
+        volumeSlider.Value = masterVolume;
 
         volumeSlider.ValueChanged += UpdateVolume;
 

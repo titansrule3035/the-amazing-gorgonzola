@@ -88,19 +88,10 @@ public partial class EditorGameManager : Node2D
     {
         int i = name.Length;
         while (i > 0 && char.IsDigit(name[i - 1]))
+        {
             i--;
+        }
         return name[..i];
-    }
-
-    // Game control
-    // Set audio volume
-    public void UpdateBusVolume(string busName, float linearVolume)
-    {
-        int busIndex = AudioServer.GetBusIndex(busName);
-
-        float dbVolume = Mathf.LinearToDb(linearVolume);
-
-        AudioServer.SetBusVolumeDb(busIndex, dbVolume);
     }
 
     public void RegisterGorg(Gorgonzola gorgonzola)

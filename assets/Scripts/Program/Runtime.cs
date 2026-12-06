@@ -1199,6 +1199,8 @@ public partial class Runtime : Node2D
 
         float dbVolume = Mathf.LinearToDb(linearVolume);
 
+        SetValueToSettings("MasterVolume", linearVolume / 100.0f);
+
         AudioServer.SetBusVolumeDb(busIndex, dbVolume);
     }
 

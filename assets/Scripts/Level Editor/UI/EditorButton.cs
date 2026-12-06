@@ -31,10 +31,6 @@ public partial class EditorButton : ToolBarButton
         {
             ui.ResumeAssetsBGAnimation();
         }
-        else
-        {
-            ui.PauseAssetsBGAnimation();
-        }
     }
 
     void QuitButtonPressed()
