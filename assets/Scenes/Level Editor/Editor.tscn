@@ -7,9 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://bpr24iw2b4j2t" path="res://assets/Scenes/Level Assets/Layout/level_assets.tscn" id="5_w41ii"]
 [ext_resource type="Texture2D" uid="uid://d0svfio3mqfe6" path="res://assets/Sprites/World/Hub/worldHUB_bg_2_2.png" id="9_yyvtn"]
 [ext_resource type="Texture2D" uid="uid://ctjfy4d5vkxg0" path="res://assets/Sprites/World/Hub/worldHUB_bg_1_2.png" id="10_miqjo"]
-[ext_resource type="Texture2D" uid="uid://dbfl4quscunxt" path="res://assets/Sprites/Level Editor/leveleditor_UI.png" id="13_mgmnv"]
+[ext_resource type="Texture2D" uid="uid://oqcksclbhhd4" path="res://assets/Sprites/Level Editor/leveleditor_UI.png" id="13_mgmnv"]
 [ext_resource type="Script" uid="uid://bv7bfobi7ndpy" path="res://assets/Scripts/Level Editor/UI/CameraDrag.cs" id="17_yuieu"]
-[ext_resource type="Texture2D" uid="uid://dqc5xvjdgxen5" path="res://assets/Sprites/Level Editor/course_elements_bg.png" id="18_dscuk"]
+[ext_resource type="Texture2D" uid="uid://coax645ptkww6" path="res://assets/Sprites/Level Editor/course_elements_bg.png" id="18_dscuk"]
 [ext_resource type="Script" uid="uid://decn0trfeo5dx" path="res://assets/Scripts/Persistent/EditorGameManager.cs" id="18_xuh87"]
 [ext_resource type="Script" uid="uid://c0w44nqle4lgc" path="res://assets/Scripts/Level Editor/UI/AssetMenu.cs" id="19_mgmnv"]
 [ext_resource type="PackedScene" uid="uid://bc8rxj4w6dd3f" path="res://assets/Scenes/Level Editor/Items/Clones/item_rev_upside_clone.tscn" id="20_fm07t"]
@@ -47,7 +47,7 @@
 [ext_resource type="PackedScene" uid="uid://daw8b8yyqitqu" path="res://assets/Scenes/Level Editor/Items/Tiles/ID1/Hazards/item_tile_spike_left.tscn" id="46_16gwb"]
 [ext_resource type="Texture2D" uid="uid://0tq3gjxwc2yj" path="res://assets/Sprites/UI/Debug Console/box_small.png" id="46_tiove"]
 [ext_resource type="PackedScene" uid="uid://h7juj7n2816b" path="res://assets/Scenes/Level Editor/Items/Tiles/ID2/item_tile_07_18.tscn" id="47_upxro"]
-[ext_resource type="Texture2D" uid="uid://c6ud1capgafgr" path="res://assets/Sprites/UI/Dialogue/speechbubble_transparent_thicc.png" id="48_3eqs7"]
+[ext_resource type="Texture2D" uid="uid://by74set26x4dn" path="res://assets/Sprites/UI/Dialogue/speechbubble_transparent_thicc.png" id="48_3eqs7"]
 [ext_resource type="PackedScene" uid="uid://ck86k773p7lc7" path="res://assets/Scenes/Level Editor/Items/Tiles/ID1/Hazards/item_tile_spike_right.tscn" id="48_gwxgc"]
 [ext_resource type="PackedScene" uid="uid://bwjeam3o5kvn5" path="res://assets/Scenes/Level Editor/Items/Tiles/ID1/Hazards/item_tile_spike_down.tscn" id="49_n2ci5"]
 [ext_resource type="PackedScene" uid="uid://1gscoiqbtax4" path="res://assets/Scenes/Level Editor/Items/Level Assets/item_key_card.tscn" id="50_t3qxf"]
@@ -3339,7 +3339,7 @@ script = ExtResource("53_h4shr")
 [node name="Background" type="ColorRect" parent="CanvasLayer/UI/WindowMenu" unique_id=1586759092]
 layout_mode = 0
 offset_right = 480.0
-offset_bottom = 48.0
+offset_bottom = 96.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
@@ -3383,29 +3383,13 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_tkxyu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_fphxj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fphxj")
 
-[node name="EditorMenu" type="Control" parent="CanvasLayer/UI" unique_id=328785016]
-layout_mode = 1
-anchor_top = 0.037
-anchor_right = 0.27800003
-anchor_bottom = 0.31500003
-offset_top = 0.031999588
-offset_right = -0.3840332
-offset_bottom = -0.16003418
-script = ExtResource("53_h4shr")
-
-[node name="Background" type="ColorRect" parent="CanvasLayer/UI/EditorMenu" unique_id=1059990030]
-layout_mode = 0
+[node name="BgScrollToggleButton" type="Control" parent="CanvasLayer/UI/WindowMenu" unique_id=195153963]
+anchors_preset = 0
+offset_top = 48.0
 offset_right = 480.0
 offset_bottom = 96.0
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
 
-[node name="BgScrollToggleButton" type="Control" parent="CanvasLayer/UI/EditorMenu" unique_id=12434633]
-anchors_preset = 0
-offset_right = 480.0
-offset_bottom = 48.0
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/EditorMenu/BgScrollToggleButton" unique_id=747441831]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/WindowMenu/BgScrollToggleButton" unique_id=229165777]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.004
@@ -3419,7 +3403,7 @@ offset_bottom = 0.01599884
 mouse_filter = 2
 color = Color(0, 0.53333336, 0, 1)
 
-[node name="Label" type="Label" parent="CanvasLayer/UI/EditorMenu/BgScrollToggleButton" unique_id=773951049]
+[node name="Label" type="Label" parent="CanvasLayer/UI/WindowMenu/BgScrollToggleButton" unique_id=1931382106]
 layout_mode = 0
 offset_right = 480.0
 offset_bottom = 48.0
@@ -3430,7 +3414,7 @@ text = "Scrolling Asset BG"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="check_box" type="CheckBox" parent="CanvasLayer/UI/EditorMenu/BgScrollToggleButton" unique_id=1958179642]
+[node name="check_box" type="CheckBox" parent="CanvasLayer/UI/WindowMenu/BgScrollToggleButton" unique_id=124174442]
 layout_mode = 0
 offset_left = 367.0
 offset_top = 12.0
@@ -3438,11 +3422,28 @@ offset_right = 391.0
 offset_bottom = 36.0
 button_pressed = true
 
+[node name="EditorMenu" type="Control" parent="CanvasLayer/UI" unique_id=328785016]
+visible = false
+layout_mode = 1
+anchor_top = 0.037
+anchor_right = 0.27800003
+anchor_bottom = 0.31500003
+offset_top = 0.031999588
+offset_right = -0.3840332
+offset_bottom = -0.16003418
+script = ExtResource("53_h4shr")
+
+[node name="Background" type="ColorRect" parent="CanvasLayer/UI/EditorMenu" unique_id=1059990030]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="QuitButton" type="Control" parent="CanvasLayer/UI/EditorMenu" unique_id=1168261169]
 anchors_preset = 0
-offset_top = 48.0
 offset_right = 480.0
-offset_bottom = 96.0
+offset_bottom = 48.0
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/EditorMenu/QuitButton" unique_id=1642939978]
 layout_mode = 1
@@ -3672,7 +3673,7 @@ metadata/_edit_use_anchors_ = true
 canvas_item_default_texture_filter = 0
 oversampling_override = 1.0
 title = "Open a File"
-position = Vector2i(490, 252)
+initial_position = 1
 unresizable = true
 borderless = true
 extend_to_title = true
@@ -3715,7 +3716,7 @@ metadata/_edit_use_anchors_ = true
 canvas_item_default_texture_filter = 0
 oversampling_override = 1.0
 title = "Save Level As File"
-position = Vector2i(490, 252)
+initial_position = 1
 unresizable = true
 borderless = true
 extend_to_title = true
@@ -3757,7 +3758,7 @@ metadata/_edit_use_anchors_ = true
 canvas_item_default_texture_filter = 0
 oversampling_override = 1.0
 title = "Save Level"
-position = Vector2i(490, 252)
+initial_position = 1
 unresizable = true
 borderless = true
 extend_to_title = true
