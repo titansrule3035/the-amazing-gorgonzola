@@ -26,6 +26,7 @@ public partial class Runtime : Node2D
 	// game state
 	public bool justBooted = true;
 	public bool ranWithSplash = false;
+	public bool fullscreen = true;
 	public static bool editorMode = false;
 	[Export]
 	public bool _editorMode
@@ -365,8 +366,10 @@ public partial class Runtime : Node2D
 		window.ContentScaleMode = Window.ContentScaleModeEnum.Viewport;
 		window.ContentScaleAspect = Window.ContentScaleAspectEnum.Keep;
 		window.ContentScaleSize = targetRes;
-		window.Mode = Window.ModeEnum.ExclusiveFullscreen;
 
+		SetWindowMode(fullscreen);
+
+		ProjectSettings.SetSetting("application/boot_splash/bg_color", _editorMode ? Colors.Transparent : Colors.Black);
 
 		if (_editorMode)
 		{
@@ -389,6 +392,17 @@ public partial class Runtime : Node2D
 		}
 
 		target.AddChild(mode);
+	}
+
+	public void SetWindowMode(bool fullscreen)
+	{
+		Window window = GetWindow();
+
+		window.Mode = fullscreen ? Window.ModeEnum.ExclusiveFullscreen : Window.ModeEnum.Windowed;
+
+		window.Transparent = true;
+		GetViewport().TransparentBg = true;
+		this.fullscreen = fullscreen;
 	}
 
 	/// <summary>
@@ -822,11 +836,6 @@ public partial class Runtime : Node2D
 				WriteIndented = true,
 				IncludeFields = true
 			});
-
-			if (!DirAccess.DirExistsAbsolute("user://TAGLEVELs"))
-			{
-				DirAccess.MakeDirAbsolute("user://TAGLEVELs");
-			}
 
 			using FileAccess file = FileAccess.Open(filePath, FileAccess.ModeFlags.Write);
 

@@ -153,4 +153,9 @@ public partial class Ui : Control
 
         toolBarLabel.Text = main.levelName + trail;
     }
+
+    public void SetBGTransparent(bool state)
+    {
+        GetNode<CanvasLayer>("../../level/BackgroundCanvasLayer").Visible = state;
+    }
 }

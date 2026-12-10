@@ -2190,6 +2190,7 @@ process_mode = 1
 
 [node name="BackgroundCanvasLayer" type="CanvasLayer" parent="level" unique_id=1590725272]
 layer = -2
+visible = false
 
 [node name="WorldAnchoredBg1" type="ColorRect" parent="level/BackgroundCanvasLayer" unique_id=741179930]
 process_mode = 3
@@ -3329,7 +3330,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_fphxj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fphxj")
 
 [node name="WindowMenu" type="Control" parent="CanvasLayer/UI" unique_id=1529720700]
-visible = false
 anchors_preset = 0
 offset_top = 32.0
 offset_right = 480.0
@@ -3339,7 +3339,7 @@ script = ExtResource("53_h4shr")
 [node name="Background" type="ColorRect" parent="CanvasLayer/UI/WindowMenu" unique_id=1586759092]
 layout_mode = 0
 offset_right = 480.0
-offset_bottom = 96.0
+offset_bottom = 144.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
@@ -3373,15 +3373,13 @@ text = "Fullscreen"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="CanvasLayer/UI/WindowMenu/FullscreenToggleButton" unique_id=453231592]
-process_mode = 3
+[node name="check_box" type="CheckBox" parent="CanvasLayer/UI/WindowMenu/FullscreenToggleButton" unique_id=303852404]
 layout_mode = 0
-offset_right = 480.0
-offset_bottom = 48.0
-focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_tkxyu")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_fphxj")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fphxj")
+offset_left = 367.0
+offset_top = 12.0
+offset_right = 391.0
+offset_bottom = 36.0
+button_pressed = true
 
 [node name="BgScrollToggleButton" type="Control" parent="CanvasLayer/UI/WindowMenu" unique_id=195153963]
 anchors_preset = 0
@@ -3421,6 +3419,56 @@ offset_top = 12.0
 offset_right = 391.0
 offset_bottom = 36.0
 button_pressed = true
+
+[node name="TransparentBgToggleButton" type="Control" parent="CanvasLayer/UI/WindowMenu" unique_id=1015413515]
+anchors_preset = 0
+offset_top = 96.0
+offset_right = 480.0
+offset_bottom = 144.0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/WindowMenu/TransparentBgToggleButton" unique_id=737690894]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.004
+anchor_top = 0.042000003
+anchor_right = 0.99600005
+anchor_bottom = 0.95800006
+offset_left = 0.07999992
+offset_top = -0.01600027
+offset_right = -0.08001709
+offset_bottom = 0.01599884
+mouse_filter = 2
+color = Color(0, 0.53333336, 0, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/WindowMenu/TransparentBgToggleButton" unique_id=1079667542]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 29.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("27_v344w")
+theme_override_font_sizes/font_size = 12
+text = "Transparent BG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/UI/WindowMenu/TransparentBgToggleButton" unique_id=1216845719]
+layout_mode = 0
+offset_top = 19.0
+offset_right = 480.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("27_v344w")
+theme_override_font_sizes/font_size = 12
+text = "(Disable fullscreen)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="check_box" type="CheckBox" parent="CanvasLayer/UI/WindowMenu/TransparentBgToggleButton" unique_id=412861054]
+layout_mode = 0
+offset_left = 367.0
+offset_top = 12.0
+offset_right = 391.0
+offset_bottom = 36.0
 
 [node name="EditorMenu" type="Control" parent="CanvasLayer/UI" unique_id=328785016]
 visible = false
