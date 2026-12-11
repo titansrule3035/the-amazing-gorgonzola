@@ -2190,7 +2190,6 @@ process_mode = 1
 
 [node name="BackgroundCanvasLayer" type="CanvasLayer" parent="level" unique_id=1590725272]
 layer = -2
-visible = false
 
 [node name="WorldAnchoredBg1" type="ColorRect" parent="level/BackgroundCanvasLayer" unique_id=741179930]
 process_mode = 3
