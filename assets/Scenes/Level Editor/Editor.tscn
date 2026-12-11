@@ -3799,10 +3799,10 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Dialog" type="FileDialog" parent="CanvasLayer/UI/ExportScreen" unique_id=388796861]
+[node name="Dialog" type="FileDialog" parent="CanvasLayer/UI/ExportScreen" unique_id=378383444]
 canvas_item_default_texture_filter = 0
 oversampling_override = 1.0
-title = "Save Level As File"
+title = "Save Level"
 initial_position = 1
 unresizable = true
 borderless = true
@@ -3811,9 +3811,10 @@ force_native = true
 theme_override_colors/folder_icon_color = Color(0, 0.30980393, 0, 1)
 theme_override_colors/file_icon_color = Color(0, 0.7294118, 0, 1)
 theme_override_colors/file_disabled_color = Color(0.40784314, 0, 0, 1)
-ok_button_text = "Save File"
+ok_button_text = "Save Level"
 dialog_close_on_escape = false
 access = 2
+filters = PackedStringArray("*.taglevel ; TAGLEVEL Files")
 hidden_files_toggle_enabled = false
 file_filter_toggle_enabled = false
 layout_toggle_enabled = false
@@ -3841,10 +3842,10 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Dialog" type="FileDialog" parent="CanvasLayer/UI/ExportAsScreen" unique_id=378383444]
+[node name="Dialog" type="FileDialog" parent="CanvasLayer/UI/ExportAsScreen" unique_id=388796861]
 canvas_item_default_texture_filter = 0
 oversampling_override = 1.0
-title = "Save Level"
+title = "Save Level As File"
 initial_position = 1
 unresizable = true
 borderless = true
@@ -3853,10 +3854,9 @@ force_native = true
 theme_override_colors/folder_icon_color = Color(0, 0.30980393, 0, 1)
 theme_override_colors/file_icon_color = Color(0, 0.7294118, 0, 1)
 theme_override_colors/file_disabled_color = Color(0.40784314, 0, 0, 1)
-ok_button_text = "Save Level"
+ok_button_text = "Save File"
 dialog_close_on_escape = false
 access = 2
-filters = PackedStringArray("*.taglevel ; TAGLEVEL Files")
 hidden_files_toggle_enabled = false
 file_filter_toggle_enabled = false
 layout_toggle_enabled = false
