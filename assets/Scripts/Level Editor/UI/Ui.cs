@@ -158,4 +158,10 @@ public partial class Ui : Control
     {
         GetNode<CanvasLayer>("../../level/BackgroundCanvasLayer").Visible = state;
     }
+
+    public void SetBGParallax(float backgroundFactor, float foregroundFactor)
+    {
+        GetNode<WorldAnchoredBg>("../../level/BackgroundCanvasLayer/WorldAnchoredBg1").parallaxFactor = backgroundFactor;
+        GetNode<WorldAnchoredBg>("../../level/BackgroundCanvasLayer/WorldAnchoredBg2").parallaxFactor = foregroundFactor;
+    }
 }
