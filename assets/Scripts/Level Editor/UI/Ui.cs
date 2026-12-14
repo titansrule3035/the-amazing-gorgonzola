@@ -25,8 +25,8 @@ public partial class Ui : Control
             Color.FromHtml("32324b") // enabled dark
         },
         new List<Color> {
-            Color.FromHtml("838383"), //disabled light
-            Color.FromHtml("6d6d6d") // disabled dark
+            Color.FromHtml("545454"), //disabled light
+            Color.FromHtml("4d4d4d") // disabled dark
         }
     };
 
