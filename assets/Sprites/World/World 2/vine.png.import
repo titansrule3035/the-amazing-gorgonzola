@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgxxyfetb4d55"
-path="res://.godot/imported/item_idle_placeholder.png-4ddfad6d042a883bda2b1e9e4d95cdfc.ctex"
+uid="uid://bad6f3immqt2c"
+path="res://.godot/imported/vine.png-1551bc2a242bdbd74729c055603c94b8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Level Assets/Clones/item_idle_placeholder.png"
-dest_files=["res://.godot/imported/item_idle_placeholder.png-4ddfad6d042a883bda2b1e9e4d95cdfc.ctex"]
+source_file="res://assets/Sprites/World/World 2/vine.png"
+dest_files=["res://.godot/imported/vine.png-1551bc2a242bdbd74729c055603c94b8.ctex"]
 
 [params]
 

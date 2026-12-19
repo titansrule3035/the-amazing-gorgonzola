@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7ap40njb4fo2"
-path="res://.godot/imported/item_turn_left.png-25e9ec851a1c433af377bf3db2a7852b.ctex"
+uid="uid://f0hdr3kt2ydl"
+path="res://.godot/imported/item_turn.png-235685e1f1677824d2afde8b818ab146.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Level Assets/Clones/item_turn_left.png"
-dest_files=["res://.godot/imported/item_turn_left.png-25e9ec851a1c433af377bf3db2a7852b.ctex"]
+source_file="res://assets/Sprites/Level Assets/Clones/item_turn.png"
+dest_files=["res://.godot/imported/item_turn.png-235685e1f1677824d2afde8b818ab146.ctex"]
 
 [params]
 
