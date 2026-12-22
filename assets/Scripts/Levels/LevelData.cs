@@ -107,14 +107,55 @@ public class LevelData
         public string Type { get; set; } = "";
 
         public Godot.Vector2 Position { get; set; } = Godot.Vector2.Zero;
+        public Godot.Collections.Dictionary<string, Variant> Properties { get; set; } = new();
+        //remember, tag exportable properties with [ObjectDataField] attribute to make them locatable!
 
         public ObjectData(string type, Godot.Vector2 position)
         {
             this.Type = type;
             this.Position = position;
         }
+
+        public bool HasProp(string propName)
+        {
+            return Properties.ContainsKey(propName);
+        }
+
+        public bool TryGetProp<[MustBeVariant] T>(string propName, out T value)
+        {
+            value = default;
+
+            if (!Properties.TryGetValue(propName, out Variant prop))
+            {
+                DebugManager.Log($"Property '{propName}' does not exist in {Type}'s Object Data.", "LevelDataService", true, true);
+                return false;
+            }
+            
+            if (prop.VariantType != Variant.From(default(T)).VariantType)
+            {
+                DebugManager.Log($"Property '{propName}' is not of type {typeof(T).Name}.", "LevelDataService", true, true);
+                return false;
+            }
+
+            value = prop.As<T>();
+            return true;
+        }
+
+
+        public void SetProp(string propName, Variant value)
+        {
+            Properties[propName] = value;
+        }
+
+        public bool HasNoProps() => Properties.Count == 0;
+
+        [AttributeUsage(AttributeTargets.Property)]
+        public class ObjectDataFieldAttribute : Attribute
+        {
+        }
     }
 
+    // we can soon replace this with a generic ObjectData class with a "State" property!!!!
     public class OnOffSwitchMasterData : ObjectData
     {
         public bool Opened { get; set; } = false;

@@ -10,7 +10,6 @@ size = Vector2(64, 64)
 [node name="missile_morty_launcher" type="Node2D" unique_id=1333325532]
 script = ExtResource("1_5qf1k")
 missileMorty = ExtResource("2_r0y5y")
-shotSpeed = 2.0
 metadata/_edit_vertical_guides_ = [-76.0]
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=1835462529]

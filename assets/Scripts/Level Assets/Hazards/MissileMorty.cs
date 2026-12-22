@@ -5,7 +5,19 @@ public partial class MissileMorty : Enemy
 {
     public enum Directions { Left, Right }
 
-    [Export] public Directions missileDirection = Directions.Right;
+    Directions _missileDirection = Directions.Right;
+
+    [Export]
+    public Directions missileDirection
+    {
+        get => _missileDirection;
+        set
+        {
+            _missileDirection = value;
+            ApplyFacing();
+        }
+    }
+
     [Export] public float missileSpeed = 200f;
 
     [ExportGroup("Death Fall")]
@@ -32,9 +44,26 @@ public partial class MissileMorty : Enemy
     private CrashFallState crashFallState;
     private DeathState deathState;
 
+    private bool FacingRight => _missileDirection == Directions.Right;
+    private float DirectionSign => FacingRight ? 1f : -1f;
+
+    // Flipping scale.X mirrors every child: sprites, flame, ray, stomp area, shapes.
+    private void ApplyFacing() => Scale = new Vector2(DirectionSign, 1f);
+
+    /// <summary>Instantiate a missile facing and flying in a given direction.</summary>
+    public static MissileMorty Spawn(PackedScene scene, Node parent, Vector2 globalPosition, Directions direction)
+    {
+        var morty = scene.Instantiate<MissileMorty>();
+        morty.missileDirection = direction;     // before AddChild so _Ready sees it
+        parent.AddChild(morty);
+        morty.GlobalPosition = globalPosition;  // after AddChild so the global transform is valid
+        return morty;
+    }
+
     public override void _Ready()
     {
         base._Ready();
+        ApplyFacing();
 
         ray = GetNode<RayCast2D>("ray_cast");
         stompArea = GetNode<Area2D>("stomp_area");
@@ -76,11 +105,9 @@ public partial class MissileMorty : Enemy
 
     private void OnFlameAnimationFinished()
     {
-        switch (flameSprite.Animation)
+        if (flameSprite.Animation == "flame_on")
         {
-            case "flame_on":
-                flyState.OnFlameOn();
-                break;
+            flyState.OnFlameOn();
         }
     }
 
@@ -96,16 +123,12 @@ public partial class MissileMorty : Enemy
             return;
         }
 
-        bool fallingDown = player.Velocity.Y > 0f;
-
-        if (fallingDown)
+        if (player.Velocity.Y > 0f)
         {
             player.ForceJump(null, true);
             Kill();
         }
     }
-
-    private float DirectionSign => missileDirection == Directions.Right ? 1f : -1f;
 
     private abstract class MissileMortyState : EnemyState
     {
@@ -145,21 +168,11 @@ public partial class MissileMorty : Enemy
 
         public FlyState(MissileMorty morty) : base(morty) { }
 
-        public override void Enter()
-        {
-            Active = true;
-            ApplyDirection();
-        }
-
-        public override void Exit()
-        {
-            Active = false;
-        }
+        public override void Enter() => Active = true;
+        public override void Exit() => Active = false;
 
         public override void PhysicsUpdate(double delta)
         {
-            ApplyDirection();
-
             if (ray.IsColliding())
             {
                 var collider = ray.GetCollider();
@@ -180,15 +193,7 @@ public partial class MissileMorty : Enemy
             morty.Position += new Vector2(morty.DirectionSign * morty.missileSpeed, 0) * (float)delta;
         }
 
-        private void ApplyDirection()
-        {
-            morty.Scale = new Vector2(morty.DirectionSign, 1f);
-        }
-
-        public void OnLaunchFinished()
-        {
-            flameSprite.Play("flame_on");
-        }
+        public void OnLaunchFinished() => flameSprite.Play("flame_on");
 
         public void OnFlameOn()
         {
@@ -216,10 +221,7 @@ public partial class MissileMorty : Enemy
             DisableCollision();
         }
 
-        public override void Exit()
-        {
-            active = false;
-        }
+        public override void Exit() => active = false;
 
         public void OnAnimationFinished()
         {
@@ -235,9 +237,7 @@ public partial class MissileMorty : Enemy
 
             delayTimer -= (float)delta;
             if (delayTimer <= 0f)
-            {
                 morty.SwitchState(morty.crashFallState);
-            }
         }
     }
 
@@ -248,16 +248,14 @@ public partial class MissileMorty : Enemy
 
         public override void Enter()
         {
-            bool facingRight = morty.missileDirection == Directions.Right;
-
-            morty.fallMotion.Start(velocityX: 0f, spinDirection: facingRight ? -1f : 1f, spinSpeedOverride: morty.crashSpinSpeed);
+            morty.fallMotion.Start(
+                velocityX: 0f,
+                spinDirection: morty.FacingRight ? -1f : 1f,
+                spinSpeedOverride: morty.crashSpinSpeed);
             DisableCollision();
         }
 
-        public override void PhysicsUpdate(double delta)
-        {
-            morty.fallMotion.Tick(delta);
-        }
+        public override void PhysicsUpdate(double delta) => morty.fallMotion.Tick(delta);
     }
 
     // Stomped or killed: plays "death", keeps some momentum
@@ -267,18 +265,17 @@ public partial class MissileMorty : Enemy
 
         public override void Enter()
         {
-            bool facingRight = morty.missileDirection == Directions.Right;
+            bool facingRight = morty.FacingRight;
 
-            morty.fallMotion.Start(velocityX: morty.DirectionSign * morty.missileSpeed * morty.stompMomentumRetention, spinDirection: facingRight ? 1f : -1f);
+            morty.fallMotion.Start(
+                velocityX: morty.DirectionSign * morty.missileSpeed * morty.stompMomentumRetention,
+                spinDirection: facingRight ? 1f : -1f);
             sprite.Play("death");
             flameSprite.Play("default");
             Effect.SpawnEffect(morty, morty.flameOffEffect, morty.flameSprite.GlobalPosition, !facingRight);
             DisableCollision();
         }
 
-        public override void PhysicsUpdate(double delta)
-        {
-            morty.fallMotion.Tick(delta);
-        }
+        public override void PhysicsUpdate(double delta) => morty.fallMotion.Tick(delta);
     }
 }
