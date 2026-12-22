@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ymf260f5eiqf"
-path="res://.godot/imported/item_turn_right.png-36c3a0e799dc61686c6d19bbe3430214.ctex"
+uid="uid://bcvbthlyf5eb3"
+path="res://.godot/imported/flimsy_leaf_stemless.png-bc057b062aad375d62348f435798a29e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Level Assets/Clones/item_turn_right.png"
-dest_files=["res://.godot/imported/item_turn_right.png-36c3a0e799dc61686c6d19bbe3430214.ctex"]
+source_file="res://assets/Sprites/World/World 2/flimsy_leaf_stemless.png"
+dest_files=["res://.godot/imported/flimsy_leaf_stemless.png-bc057b062aad375d62348f435798a29e.ctex"]
 
 [params]
 

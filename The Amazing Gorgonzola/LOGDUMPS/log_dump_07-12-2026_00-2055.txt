@@ -1,0 +1,4 @@
+◀SettingsService▶: Invalid value for setting "ScrollingAssetsBG". Using default value.
+
+STACK TRACE:
+GetValueFromSettings<T> at offset 539 in file:line:column /home/titansrule3035/Documents/repos/the-amazing-gorgonzola/assets/Scripts/Program/Runtime.cs:643:9

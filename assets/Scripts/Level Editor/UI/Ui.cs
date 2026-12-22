@@ -25,8 +25,8 @@ public partial class Ui : Control
             Color.FromHtml("32324b") // enabled dark
         },
         new List<Color> {
-            Color.FromHtml("838383"), //disabled light
-            Color.FromHtml("6d6d6d") // disabled dark
+            Color.FromHtml("545454"), //disabled light
+            Color.FromHtml("4d4d4d") // disabled dark
         }
     };
 
@@ -152,5 +152,16 @@ public partial class Ui : Control
         }
 
         toolBarLabel.Text = main.levelName + trail;
+    }
+
+    public void SetBGTransparent(bool state)
+    {
+        GetNode<CanvasLayer>("../../level/BackgroundCanvasLayer").Visible = state;
+    }
+
+    public void SetBGParallax(float backgroundFactor, float foregroundFactor)
+    {
+        GetNode<WorldAnchoredBg>("../../level/BackgroundCanvasLayer/WorldAnchoredBg1").parallaxFactor = backgroundFactor;
+        GetNode<WorldAnchoredBg>("../../level/BackgroundCanvasLayer/WorldAnchoredBg2").parallaxFactor = foregroundFactor;
     }
 }

@@ -7,9 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://bpr24iw2b4j2t" path="res://assets/Scenes/Level Assets/Layout/level_assets.tscn" id="5_w41ii"]
 [ext_resource type="Texture2D" uid="uid://d0svfio3mqfe6" path="res://assets/Sprites/World/Hub/worldHUB_bg_2_2.png" id="9_yyvtn"]
 [ext_resource type="Texture2D" uid="uid://ctjfy4d5vkxg0" path="res://assets/Sprites/World/Hub/worldHUB_bg_1_2.png" id="10_miqjo"]
-[ext_resource type="Texture2D" uid="uid://dbfl4quscunxt" path="res://assets/Sprites/Level Editor/leveleditor_UI.png" id="13_mgmnv"]
+[ext_resource type="Texture2D" uid="uid://oqcksclbhhd4" path="res://assets/Sprites/Level Editor/leveleditor_UI.png" id="13_mgmnv"]
 [ext_resource type="Script" uid="uid://bv7bfobi7ndpy" path="res://assets/Scripts/Level Editor/UI/CameraDrag.cs" id="17_yuieu"]
-[ext_resource type="Texture2D" uid="uid://dqc5xvjdgxen5" path="res://assets/Sprites/Level Editor/course_elements_bg.png" id="18_dscuk"]
+[ext_resource type="Texture2D" uid="uid://coax645ptkww6" path="res://assets/Sprites/Level Editor/course_elements_bg.png" id="18_dscuk"]
 [ext_resource type="Script" uid="uid://decn0trfeo5dx" path="res://assets/Scripts/Persistent/EditorGameManager.cs" id="18_xuh87"]
 [ext_resource type="Script" uid="uid://c0w44nqle4lgc" path="res://assets/Scripts/Level Editor/UI/AssetMenu.cs" id="19_mgmnv"]
 [ext_resource type="PackedScene" uid="uid://bc8rxj4w6dd3f" path="res://assets/Scenes/Level Editor/Items/Clones/item_rev_upside_clone.tscn" id="20_fm07t"]
@@ -47,7 +47,7 @@
 [ext_resource type="PackedScene" uid="uid://daw8b8yyqitqu" path="res://assets/Scenes/Level Editor/Items/Tiles/ID1/Hazards/item_tile_spike_left.tscn" id="46_16gwb"]
 [ext_resource type="Texture2D" uid="uid://0tq3gjxwc2yj" path="res://assets/Sprites/UI/Debug Console/box_small.png" id="46_tiove"]
 [ext_resource type="PackedScene" uid="uid://h7juj7n2816b" path="res://assets/Scenes/Level Editor/Items/Tiles/ID2/item_tile_07_18.tscn" id="47_upxro"]
-[ext_resource type="Texture2D" uid="uid://c6ud1capgafgr" path="res://assets/Sprites/UI/Dialogue/speechbubble_transparent_thicc.png" id="48_3eqs7"]
+[ext_resource type="Texture2D" uid="uid://by74set26x4dn" path="res://assets/Sprites/UI/Dialogue/speechbubble_transparent_thicc.png" id="48_3eqs7"]
 [ext_resource type="PackedScene" uid="uid://ck86k773p7lc7" path="res://assets/Scenes/Level Editor/Items/Tiles/ID1/Hazards/item_tile_spike_right.tscn" id="48_gwxgc"]
 [ext_resource type="PackedScene" uid="uid://bwjeam3o5kvn5" path="res://assets/Scenes/Level Editor/Items/Tiles/ID1/Hazards/item_tile_spike_down.tscn" id="49_n2ci5"]
 [ext_resource type="PackedScene" uid="uid://1gscoiqbtax4" path="res://assets/Scenes/Level Editor/Items/Level Assets/item_key_card.tscn" id="50_t3qxf"]
@@ -338,7 +338,7 @@ colors = PackedColorArray(0.21960784, 0.21960784, 0.32156864, 1, 0.19607843, 0.1
 gradient = SubResource("Gradient_pw0c8")
 
 [sub_resource type="Gradient" id="Gradient_w41ii"]
-colors = PackedColorArray(0.5137255, 0.5137255, 0.5137255, 1, 0.427493, 0.42749307, 0.42749295, 1)
+colors = PackedColorArray(0.32941177, 0.32941177, 0.32941177, 1, 0.3019608, 0.3019608, 0.3019608, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_m3wbr"]
 gradient = SubResource("Gradient_w41ii")
@@ -358,7 +358,7 @@ colors = PackedColorArray(0.21960784, 0.21960784, 0.32156864, 1, 0.19607843, 0.1
 gradient = SubResource("Gradient_ovo5j")
 
 [sub_resource type="Gradient" id="Gradient_s2quw"]
-colors = PackedColorArray(0.5137255, 0.5137255, 0.5137255, 1, 0.427493, 0.42749307, 0.42749295, 1)
+colors = PackedColorArray(0.32941177, 0.32941177, 0.32941177, 1, 0.3019608, 0.3019608, 0.3019608, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_ullss"]
 gradient = SubResource("Gradient_s2quw")
@@ -2259,6 +2259,7 @@ anchor_right = 0.093
 anchor_bottom = 1.0
 offset_right = -0.70401
 focus_mode = 0
+focus_behavior_recursive = 1
 theme_override_styles/hover = SubResource("StyleBoxEmpty_qdlv5")
 script = ExtResource("28_vthxm")
 menu = NodePath("../../FileMenu")
@@ -2284,6 +2285,7 @@ anchor_bottom = 1.0
 offset_left = 1.0239868
 offset_right = 22.783997
 focus_mode = 0
+focus_behavior_recursive = 1
 theme_override_styles/hover = SubResource("StyleBoxEmpty_qdlv5")
 script = ExtResource("29_6g7ay")
 menu = NodePath("../../WindowMenu")
@@ -2309,6 +2311,7 @@ anchor_bottom = 1.0
 offset_left = 0.32000732
 offset_right = -0.3840332
 focus_mode = 0
+focus_behavior_recursive = 1
 theme_override_styles/hover = SubResource("StyleBoxEmpty_qdlv5")
 script = ExtResource("30_ll6sc")
 menu = NodePath("../../EditorMenu")
@@ -2683,6 +2686,7 @@ anchor_bottom = 1.067
 offset_right = -0.15999985
 offset_bottom = -0.010002136
 focus_mode = 0
+focus_behavior_recursive = 1
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
@@ -2703,6 +2707,7 @@ anchor_bottom = 1.0
 offset_left = 0.15997314
 offset_top = 0.30200028
 focus_mode = 0
+focus_behavior_recursive = 1
 
 [node name="Sprite" type="TextureRect" parent="CanvasLayer/UI/ScrollButton" unique_id=1266376522]
 layout_mode = 0
@@ -2844,6 +2849,7 @@ offset_bottom = 688.0
 layout_mode = 0
 offset_right = 32.0
 offset_bottom = 30.0
+focus_behavior_recursive = 1
 texture_normal = SubResource("AtlasTexture_1hol1")
 texture_pressed = SubResource("AtlasTexture_2h3ye")
 texture_hover = SubResource("AtlasTexture_dscuk")
@@ -2870,6 +2876,7 @@ layout_mode = 0
 offset_top = 658.0
 offset_right = 32.0
 offset_bottom = 688.0
+focus_behavior_recursive = 1
 texture_normal = SubResource("AtlasTexture_5j6bi")
 texture_pressed = SubResource("AtlasTexture_pw0c8")
 texture_hover = SubResource("AtlasTexture_w41ii")
@@ -2966,6 +2973,7 @@ offset_bottom = 688.0
 layout_mode = 0
 offset_right = 32.0
 offset_bottom = 30.0
+focus_behavior_recursive = 1
 texture_normal = SubResource("AtlasTexture_1hol1")
 texture_pressed = SubResource("AtlasTexture_2h3ye")
 texture_hover = SubResource("AtlasTexture_dscuk")
@@ -2992,6 +3000,7 @@ layout_mode = 0
 offset_top = 658.0
 offset_right = 32.0
 offset_bottom = 688.0
+focus_behavior_recursive = 1
 texture_normal = SubResource("AtlasTexture_5j6bi")
 texture_pressed = SubResource("AtlasTexture_pw0c8")
 texture_hover = SubResource("AtlasTexture_w41ii")
@@ -3096,6 +3105,7 @@ offset_bottom = 688.0
 layout_mode = 0
 offset_right = 32.0
 offset_bottom = 30.0
+focus_behavior_recursive = 1
 texture_normal = SubResource("AtlasTexture_1hol1")
 texture_pressed = SubResource("AtlasTexture_2h3ye")
 texture_hover = SubResource("AtlasTexture_dscuk")
@@ -3122,6 +3132,7 @@ layout_mode = 0
 offset_top = 658.0
 offset_right = 32.0
 offset_bottom = 688.0
+focus_behavior_recursive = 1
 texture_normal = SubResource("AtlasTexture_5j6bi")
 texture_pressed = SubResource("AtlasTexture_pw0c8")
 texture_hover = SubResource("AtlasTexture_w41ii")
@@ -3141,7 +3152,7 @@ script = ExtResource("53_h4shr")
 [node name="Background" type="ColorRect" parent="CanvasLayer/UI/FileMenu" unique_id=1560260179]
 layout_mode = 0
 offset_right = 480.0
-offset_bottom = 190.0
+offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
@@ -3181,6 +3192,7 @@ layout_mode = 0
 offset_right = 480.0
 offset_bottom = 48.0
 focus_mode = 0
+focus_behavior_recursive = 1
 theme_override_styles/normal = SubResource("StyleBoxFlat_tkxyu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_fphxj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fphxj")
@@ -3197,11 +3209,11 @@ anchors_preset = -1
 anchor_left = 0.004
 anchor_top = 0.042000003
 anchor_right = 0.99600005
-anchor_bottom = 0.97900003
+anchor_bottom = 0.95800006
 offset_left = 0.07999992
 offset_top = -0.01600027
 offset_right = -0.08001709
-offset_bottom = 0.00799942
+offset_bottom = 0.01599884
 mouse_filter = 2
 color = Color(0, 0.53333336, 0, 1)
 
@@ -3222,6 +3234,7 @@ layout_mode = 0
 offset_right = 480.0
 offset_bottom = 48.0
 focus_mode = 0
+focus_behavior_recursive = 1
 theme_override_styles/normal = SubResource("StyleBoxFlat_tkxyu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_fphxj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fphxj")
@@ -3240,9 +3253,9 @@ anchor_top = 0.062000003
 anchor_right = 0.99600005
 anchor_bottom = 0.91700006
 offset_left = 0.07999992
-offset_top = 0.02399993
+offset_top = -0.9760001
 offset_right = -0.08001709
-offset_bottom = -0.016002655
+offset_bottom = 1.9839973
 mouse_filter = 2
 color = Color(0, 0.53333336, 0, 1)
 
@@ -3252,6 +3265,7 @@ layout_mode = 0
 offset_right = 480.0
 offset_bottom = 48.0
 focus_mode = 0
+focus_behavior_recursive = 1
 theme_override_styles/normal = SubResource("StyleBoxFlat_tkxyu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_fphxj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fphxj")
@@ -3282,9 +3296,9 @@ anchor_top = 0.042000003
 anchor_right = 0.99600005
 anchor_bottom = 0.95500004
 offset_left = 0.07999992
-offset_top = -0.01600027
+offset_top = 1.9839997
 offset_right = -0.08001709
-offset_bottom = -0.006011963
+offset_bottom = 1.993988
 mouse_filter = 2
 color = Color(0, 0.53333336, 0, 1)
 
@@ -3308,6 +3322,7 @@ anchor_right = 0.99600005
 anchor_bottom = 1.0
 offset_right = 1.9199829
 focus_mode = 0
+focus_behavior_recursive = 1
 theme_override_styles/normal = SubResource("StyleBoxFlat_tkxyu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_fphxj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fphxj")
@@ -3323,7 +3338,7 @@ script = ExtResource("53_h4shr")
 [node name="Background" type="ColorRect" parent="CanvasLayer/UI/WindowMenu" unique_id=1586759092]
 layout_mode = 0
 offset_right = 480.0
-offset_bottom = 48.0
+offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
@@ -3357,39 +3372,21 @@ text = "Fullscreen"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="CanvasLayer/UI/WindowMenu/FullscreenToggleButton" unique_id=453231592]
-process_mode = 3
+[node name="check_box" type="CheckBox" parent="CanvasLayer/UI/WindowMenu/FullscreenToggleButton" unique_id=303852404]
 layout_mode = 0
-offset_right = 480.0
-offset_bottom = 48.0
-focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_tkxyu")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_fphxj")
-theme_override_styles/hover = SubResource("StyleBoxFlat_fphxj")
+offset_left = 367.0
+offset_top = 12.0
+offset_right = 391.0
+offset_bottom = 36.0
+button_pressed = true
 
-[node name="EditorMenu" type="Control" parent="CanvasLayer/UI" unique_id=328785016]
-layout_mode = 1
-anchor_top = 0.037
-anchor_right = 0.27800003
-anchor_bottom = 0.31500003
-offset_top = 0.031999588
-offset_right = -0.3840332
-offset_bottom = -0.16003418
-script = ExtResource("53_h4shr")
-
-[node name="Background" type="ColorRect" parent="CanvasLayer/UI/EditorMenu" unique_id=1059990030]
-layout_mode = 0
+[node name="BgScrollToggleButton" type="Control" parent="CanvasLayer/UI/WindowMenu" unique_id=195153963]
+anchors_preset = 0
+offset_top = 48.0
 offset_right = 480.0
 offset_bottom = 96.0
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
 
-[node name="BgScrollToggleButton" type="Control" parent="CanvasLayer/UI/EditorMenu" unique_id=12434633]
-anchors_preset = 0
-offset_right = 480.0
-offset_bottom = 48.0
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/EditorMenu/BgScrollToggleButton" unique_id=747441831]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/WindowMenu/BgScrollToggleButton" unique_id=229165777]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.004
@@ -3403,7 +3400,7 @@ offset_bottom = 0.01599884
 mouse_filter = 2
 color = Color(0, 0.53333336, 0, 1)
 
-[node name="Label" type="Label" parent="CanvasLayer/UI/EditorMenu/BgScrollToggleButton" unique_id=773951049]
+[node name="Label" type="Label" parent="CanvasLayer/UI/WindowMenu/BgScrollToggleButton" unique_id=1931382106]
 layout_mode = 0
 offset_right = 480.0
 offset_bottom = 48.0
@@ -3414,7 +3411,7 @@ text = "Scrolling Asset BG"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="check_box" type="CheckBox" parent="CanvasLayer/UI/EditorMenu/BgScrollToggleButton" unique_id=1958179642]
+[node name="check_box" type="CheckBox" parent="CanvasLayer/UI/WindowMenu/BgScrollToggleButton" unique_id=124174442]
 layout_mode = 0
 offset_left = 367.0
 offset_top = 12.0
@@ -3422,11 +3419,117 @@ offset_right = 391.0
 offset_bottom = 36.0
 button_pressed = true
 
+[node name="TransparentBgToggleButton" type="Control" parent="CanvasLayer/UI/WindowMenu" unique_id=1015413515]
+anchors_preset = 0
+offset_top = 96.0
+offset_right = 480.0
+offset_bottom = 144.0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/WindowMenu/TransparentBgToggleButton" unique_id=737690894]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.004
+anchor_top = 0.042000003
+anchor_right = 0.99600005
+anchor_bottom = 0.95800006
+offset_left = 0.07999992
+offset_top = -0.01600027
+offset_right = -0.08001709
+offset_bottom = 0.01599884
+mouse_filter = 2
+color = Color(0, 0.53333336, 0, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/WindowMenu/TransparentBgToggleButton" unique_id=1079667542]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 29.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("27_v344w")
+theme_override_font_sizes/font_size = 12
+text = "Transparent BG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/UI/WindowMenu/TransparentBgToggleButton" unique_id=1216845719]
+layout_mode = 0
+offset_top = 19.0
+offset_right = 480.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("27_v344w")
+theme_override_font_sizes/font_size = 12
+text = "(Disable fullscreen)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="check_box" type="CheckBox" parent="CanvasLayer/UI/WindowMenu/TransparentBgToggleButton" unique_id=412861054]
+layout_mode = 0
+offset_left = 367.0
+offset_top = 12.0
+offset_right = 391.0
+offset_bottom = 36.0
+
+[node name="ParallaxBgToggleButton" type="Control" parent="CanvasLayer/UI/WindowMenu" unique_id=802301192]
+anchors_preset = 0
+offset_top = 144.0
+offset_right = 480.0
+offset_bottom = 192.0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/WindowMenu/ParallaxBgToggleButton" unique_id=1553055919]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.004
+anchor_top = 0.042000003
+anchor_right = 0.99600005
+anchor_bottom = 0.95800006
+offset_left = 0.07999992
+offset_top = -0.01600027
+offset_right = -0.08001709
+offset_bottom = 0.01599884
+mouse_filter = 2
+color = Color(0, 0.53333336, 0, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/WindowMenu/ParallaxBgToggleButton" unique_id=8545914]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("27_v344w")
+theme_override_font_sizes/font_size = 12
+text = "Parallax BG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="check_box" type="CheckBox" parent="CanvasLayer/UI/WindowMenu/ParallaxBgToggleButton" unique_id=963060380]
+layout_mode = 0
+offset_left = 367.0
+offset_top = 12.0
+offset_right = 391.0
+offset_bottom = 36.0
+button_pressed = true
+
+[node name="EditorMenu" type="Control" parent="CanvasLayer/UI" unique_id=328785016]
+visible = false
+layout_mode = 1
+anchor_top = 0.037
+anchor_right = 0.27800003
+anchor_bottom = 0.31500003
+offset_top = 0.031999588
+offset_right = -0.3840332
+offset_bottom = -0.16003418
+script = ExtResource("53_h4shr")
+
+[node name="Background" type="ColorRect" parent="CanvasLayer/UI/EditorMenu" unique_id=1059990030]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="QuitButton" type="Control" parent="CanvasLayer/UI/EditorMenu" unique_id=1168261169]
 anchors_preset = 0
-offset_top = 48.0
 offset_right = 480.0
-offset_bottom = 96.0
+offset_bottom = 48.0
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/EditorMenu/QuitButton" unique_id=1642939978]
 layout_mode = 1
@@ -3459,6 +3562,7 @@ layout_mode = 0
 offset_right = 480.0
 offset_bottom = 48.0
 focus_mode = 0
+focus_behavior_recursive = 1
 theme_override_styles/normal = SubResource("StyleBoxFlat_tkxyu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_fphxj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fphxj")
@@ -3505,6 +3609,7 @@ offset_left = 62.0
 offset_top = 42.0
 offset_right = 126.0
 offset_bottom = 106.0
+focus_behavior_recursive = 1
 texture_normal = SubResource("GradientTexture2D_iq7ac")
 
 [node name="ClapboardTexture" type="TextureRect" parent="CanvasLayer/UI/GameControlsMenu/PlayButtonControl" unique_id=1672640176]
@@ -3548,6 +3653,7 @@ layout_mode = 2
 [node name="HelpButton" type="TextureButton" parent="CanvasLayer/UI/GameControlsMenu/EditorToolsControl/CenterContainer2/VBoxContainer/HBoxContainer" unique_id=305745557]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+focus_behavior_recursive = 1
 toggle_mode = true
 texture_normal = SubResource("AtlasTexture_bwatk")
 texture_pressed = SubResource("AtlasTexture_tvert")
@@ -3558,6 +3664,7 @@ texture_focused = SubResource("AtlasTexture_bwatk")
 [node name="UndoButton" type="TextureButton" parent="CanvasLayer/UI/GameControlsMenu/EditorToolsControl/CenterContainer2/VBoxContainer/HBoxContainer" unique_id=389824997]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+focus_behavior_recursive = 1
 texture_normal = SubResource("AtlasTexture_qby8e")
 texture_pressed = SubResource("AtlasTexture_sn2hh")
 texture_hover = SubResource("AtlasTexture_d3lrl")
@@ -3567,6 +3674,7 @@ texture_focused = SubResource("AtlasTexture_qby8e")
 [node name="RedoButton" type="TextureButton" parent="CanvasLayer/UI/GameControlsMenu/EditorToolsControl/CenterContainer2/VBoxContainer/HBoxContainer" unique_id=1636084888]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+focus_behavior_recursive = 1
 texture_normal = SubResource("AtlasTexture_xx6vq")
 texture_pressed = SubResource("AtlasTexture_riogd")
 texture_hover = SubResource("AtlasTexture_3uxtx")
@@ -3579,6 +3687,7 @@ layout_mode = 2
 [node name="MuteButton" type="TextureButton" parent="CanvasLayer/UI/GameControlsMenu/EditorToolsControl/CenterContainer2/VBoxContainer/HBoxContainer2" unique_id=1537037548]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+focus_behavior_recursive = 1
 toggle_mode = true
 texture_normal = SubResource("AtlasTexture_q661f")
 texture_pressed = SubResource("AtlasTexture_8662r")
@@ -3589,6 +3698,7 @@ texture_focused = SubResource("AtlasTexture_q661f")
 [node name="BrushButton" type="TextureButton" parent="CanvasLayer/UI/GameControlsMenu/EditorToolsControl/CenterContainer2/VBoxContainer/HBoxContainer2" unique_id=226348857]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+focus_behavior_recursive = 1
 toggle_mode = true
 texture_normal = SubResource("AtlasTexture_khjdg")
 texture_pressed = SubResource("AtlasTexture_thvp2")
@@ -3599,6 +3709,7 @@ texture_focused = SubResource("AtlasTexture_khjdg")
 [node name="EraseButton" type="TextureButton" parent="CanvasLayer/UI/GameControlsMenu/EditorToolsControl/CenterContainer2/VBoxContainer/HBoxContainer2" unique_id=1450751659]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+focus_behavior_recursive = 1
 toggle_mode = true
 texture_normal = SubResource("AtlasTexture_wjd6l")
 texture_pressed = SubResource("AtlasTexture_7osbc")
@@ -3656,7 +3767,7 @@ metadata/_edit_use_anchors_ = true
 canvas_item_default_texture_filter = 0
 oversampling_override = 1.0
 title = "Open a File"
-position = Vector2i(490, 252)
+initial_position = 1
 unresizable = true
 borderless = true
 extend_to_title = true
@@ -3695,11 +3806,11 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Dialog" type="FileDialog" parent="CanvasLayer/UI/ExportScreen" unique_id=388796861]
+[node name="Dialog" type="FileDialog" parent="CanvasLayer/UI/ExportScreen" unique_id=378383444]
 canvas_item_default_texture_filter = 0
 oversampling_override = 1.0
-title = "Save Level As File"
-position = Vector2i(490, 252)
+title = "Save Level"
+initial_position = 1
 unresizable = true
 borderless = true
 extend_to_title = true
@@ -3707,9 +3818,10 @@ force_native = true
 theme_override_colors/folder_icon_color = Color(0, 0.30980393, 0, 1)
 theme_override_colors/file_icon_color = Color(0, 0.7294118, 0, 1)
 theme_override_colors/file_disabled_color = Color(0.40784314, 0, 0, 1)
-ok_button_text = "Save File"
+ok_button_text = "Save Level"
 dialog_close_on_escape = false
 access = 2
+filters = PackedStringArray("*.taglevel ; TAGLEVEL Files")
 hidden_files_toggle_enabled = false
 file_filter_toggle_enabled = false
 layout_toggle_enabled = false
@@ -3737,11 +3849,11 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Dialog" type="FileDialog" parent="CanvasLayer/UI/ExportAsScreen" unique_id=378383444]
+[node name="Dialog" type="FileDialog" parent="CanvasLayer/UI/ExportAsScreen" unique_id=388796861]
 canvas_item_default_texture_filter = 0
 oversampling_override = 1.0
-title = "Save Level"
-position = Vector2i(490, 252)
+title = "Save Level As File"
+initial_position = 1
 unresizable = true
 borderless = true
 extend_to_title = true
@@ -3749,10 +3861,9 @@ force_native = true
 theme_override_colors/folder_icon_color = Color(0, 0.30980393, 0, 1)
 theme_override_colors/file_icon_color = Color(0, 0.7294118, 0, 1)
 theme_override_colors/file_disabled_color = Color(0.40784314, 0, 0, 1)
-ok_button_text = "Save Level"
+ok_button_text = "Save File"
 dialog_close_on_escape = false
 access = 2
-filters = PackedStringArray("*.taglevel ; TAGLEVEL Files")
 hidden_files_toggle_enabled = false
 file_filter_toggle_enabled = false
 layout_toggle_enabled = false
@@ -4003,6 +4114,7 @@ offset_top = 8.0
 offset_right = 284.0
 offset_bottom = 56.0
 focus_mode = 0
+focus_behavior_recursive = 1
 theme_override_styles/normal = SubResource("StyleBoxFlat_fni2r")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_vqaxa")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vqaxa")
@@ -4050,6 +4162,7 @@ offset_top = 8.0
 offset_right = 284.0
 offset_bottom = 56.0
 focus_mode = 0
+focus_behavior_recursive = 1
 theme_override_styles/normal = SubResource("StyleBoxFlat_d5mxk")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_fphxj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fphxj")

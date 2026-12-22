@@ -4,6 +4,7 @@
 
 .godot/
 .vs/
+.idea
 builds/win
 builds/mac
 builds/build tools/godot_build_templates_dotnet

@@ -4,10 +4,16 @@ using FileAccess = Godot.FileAccess;
 
 internal class SettingsData
 {
+    // accessed by program/shared
     public float MasterVolume { get; set; } = 1.0f;
     public float MusicVolume { get; set; } = 1.0f;
     public bool Fullscreen { get; set; } = true;
+
+    // level editor
+    // - window
     public bool ScrollingAssetsBG { get; set; } = true;
+    public bool TransparentBG { get; set; } = false;
+    public bool ParallaxBG { get; set; } = true;
 
     public SettingsData DeserializeFromJson()
     {
@@ -18,6 +24,8 @@ internal class SettingsData
             MusicVolume = data.MusicVolume;
             Fullscreen = data.Fullscreen;
             ScrollingAssetsBG = data.ScrollingAssetsBG;
+            TransparentBG = data.TransparentBG;
+            ParallaxBG = data.ParallaxBG;
         }
 
         return this;
