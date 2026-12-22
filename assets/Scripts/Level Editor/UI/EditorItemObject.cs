@@ -92,7 +92,7 @@ public partial class EditorItemObject : TextureRect
 
         ChangeTexture += SetActiveItem;
         main.OnGamePaused += OnGamePaused;
-        button.Pressed += OnPressed;
+        button.GuiInput += OnButtonGuiInput;
 
         MouseDefaultCursorShape = disabled ? Control.CursorShape.Arrow : Control.CursorShape.PointingHand;
     }
@@ -105,7 +105,7 @@ public partial class EditorItemObject : TextureRect
         // The sibling nodes can already be freed (or never found) by the time this runs.
         if (IsInstanceValid(button))
         {
-            button.Pressed -= OnPressed;
+            button.GuiInput -= OnButtonGuiInput;
         }
 
         if (IsInstanceValid(main))
@@ -156,7 +156,22 @@ public partial class EditorItemObject : TextureRect
     // Input
     // ------------------------------------------------------------------
 
-    void OnPressed()
+    private void OnButtonGuiInput(InputEvent @event)
+    {
+        if (@event is InputEventMouseButton mouseEvent && mouseEvent.Pressed)
+        {
+            if (mouseEvent.ButtonIndex == MouseButton.Left)
+            {
+                OnLeftClick();
+            }
+            else if (mouseEvent.ButtonIndex == MouseButton.Right)
+            {
+                OnRightClick();
+            }
+        }
+    }
+
+    protected virtual void OnLeftClick()
     {
         if (IsIdle || disabled)
         {
@@ -165,6 +180,8 @@ public partial class EditorItemObject : TextureRect
 
         UpdateTextures(Texture, FlipH, !selected);
     }
+
+    protected virtual void OnRightClick() { }
 
     // ------------------------------------------------------------------
     // Selection
