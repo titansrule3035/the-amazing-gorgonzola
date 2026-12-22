@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using FileAccess = Godot.FileAccess;
+using Json = System.Text.Json;
 
 internal class SettingsData
 {
@@ -17,7 +18,7 @@ internal class SettingsData
 
     public SettingsData DeserializeFromJson()
     {
-        var data = System.Text.Json.JsonSerializer.Deserialize<SettingsData>(Runtime.GetSettingsPath());
+        var data = Json.JsonSerializer.Deserialize<SettingsData>(Runtime.GetSettingsPath());
         if (data != null)
         {
             MasterVolume = data.MasterVolume;
@@ -46,9 +47,9 @@ internal class SettingsData
                 {
                     try
                     {
-                        data = System.Text.Json.JsonSerializer.Deserialize<SettingsData>(json);
+                        data = Json.JsonSerializer.Deserialize<SettingsData>(json);
                     }
-                    catch (System.Text.Json.JsonException)
+                    catch (Json.JsonException)
                     {
                         DebugManager.Log("Settings file is corrupted. Generating a new settings file.", "SettingsDeserializationService", true, true);
                     }
@@ -67,7 +68,7 @@ internal class SettingsData
 
             property.SetValue(data, value);
 
-            string updatedJson = System.Text.Json.JsonSerializer.Serialize(data, new System.Text.Json.JsonSerializerOptions
+            string updatedJson = Json.JsonSerializer.Serialize(data, new Json.JsonSerializerOptions
             {
                 WriteIndented = true
             });
@@ -106,7 +107,7 @@ internal class SettingsData
                 return null;
             }
 
-            SettingsData data = System.Text.Json.JsonSerializer.Deserialize<SettingsData>(json);
+            SettingsData data = Json.JsonSerializer.Deserialize<SettingsData>(json);
 
             if (data == null)
             {
