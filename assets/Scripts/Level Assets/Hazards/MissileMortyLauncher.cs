@@ -8,10 +8,9 @@ public partial class MissileMortyLauncher : Node2D
 
     [Export] float shotRate = 2;
 
-    Directions _direction = Directions.Right;
+    private Directions _direction = Directions.Right;
 
-    [Export]
-    public Directions Direction = Directions.Right;
+    [ExportableProp] [Export] public Directions Direction { get; set; } = Directions.Right;
 
     Sprite2D sprite;
     Marker2D muzzle;
@@ -31,7 +30,7 @@ public partial class MissileMortyLauncher : Node2D
 
         if (Engine.IsEditorHint()) return;
 
-        Enemy.KillAll += OnKillAll; 
+        Enemy.KillAll += OnKillAll;
 
         _direction = Direction;
 
@@ -42,7 +41,9 @@ public partial class MissileMortyLauncher : Node2D
     public override void _ExitTree()
     {
         if (!Engine.IsEditorHint())
+        {
             Enemy.KillAll -= OnKillAll;
+        }
     }
 
     void OnKillAll() => stopShooting = true;
@@ -96,7 +97,10 @@ public partial class MissileMortyLauncher : Node2D
 
     void AdjustForDirection()
     {
-        if (Direction == _direction) return;
+        if (Direction == _direction)
+        {
+            return;
+        }
 
         _direction = Direction;
 

@@ -1,13 +1,10 @@
 using Godot;
-using Ink.Runtime;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.Metrics;
 using System.IO;
+using System.Linq;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Text.Json;
-using System.Threading.Tasks;
 using static EditorObject;
 using FileAccess = Godot.FileAccess;
 using LayerData = LevelData.LayerData;
@@ -100,9 +97,7 @@ public partial class Runtime : Node2D
     private static string logFilePath = "LOG", logFile = "console_log.txt";
 
     // - program flags
-    private static string progFlagsPath = "PROGFLAGS",
-        debugFile =
-            "supersecretdebugvariablenobodyknowsaboutexceptmeakathedeveloperwhoissuperawesomeandcool.youllneverguesswhatvalueissupposedtobeinheremwahahahahaha";
+    private static string progFlagsPath = "PROGFLAGS", debugFile = "supersecretdebugvariablenobodyknowsaboutexceptmeakathedeveloperwhoissuperawesomeandcool.youllneverguesswhatvalueissupposedtobeinheremwahahahahaha";
 
     // - program settings
     private static string progSettingsPath = "PROGSETTINGS", settingsFile = "settings.json";
@@ -162,8 +157,7 @@ public partial class Runtime : Node2D
     {
         levelRootPath = _editorMode ? "editor/main/level" : "game/main/level";
 
-        if (hoveredButton != null &&
-            (!IsInstanceValid(hoveredButton) || hoveredButton.Disabled || !hoveredButton.IsVisibleInTree()))
+        if (hoveredButton != null && (!IsInstanceValid(hoveredButton) || hoveredButton.Disabled || !hoveredButton.IsVisibleInTree()))
         {
             hoveredButton = null;
 
@@ -511,8 +505,7 @@ public partial class Runtime : Node2D
             }
             catch (Exception e)
             {
-                DebugManager.Log($"Failed to create user data log directory '{logDirectory}': {e.Message}", "Runtime",
-                    true, true);
+                DebugManager.Log($"Failed to create user data log directory '{logDirectory}': {e.Message}", "Runtime", true, true);
                 return string.Empty;
             }
         }
@@ -536,8 +529,7 @@ public partial class Runtime : Node2D
             }
             catch (Exception e)
             {
-                DebugManager.Log($"Failed to create documents log directory '{logDirectory}': {e.Message}", "Runtime",
-                    true, true);
+                DebugManager.Log($"Failed to create documents log directory '{logDirectory}': {e.Message}", "Runtime", true, true);
                 return string.Empty;
             }
         }
@@ -635,8 +627,7 @@ public partial class Runtime : Node2D
 
         if (property == null || !property.CanWrite)
         {
-            DebugManager.Log($"Setting \"{propertyName}\" does not exist or cannot be modified.", "SettingsService",
-                true, true);
+            DebugManager.Log($"Setting \"{propertyName}\" does not exist or cannot be modified.", "SettingsService", true, true);
             return;
         }
 
@@ -656,8 +647,7 @@ public partial class Runtime : Node2D
 
         if (property == null || !property.CanRead)
         {
-            DebugManager.Log($"Setting \"{propertyName}\" does not exist or cannot be read.", "SettingsService", true,
-                true);
+            DebugManager.Log($"Setting \"{propertyName}\" does not exist or cannot be read.", "SettingsService", true, true);
             return defaultValue;
         }
 
@@ -669,8 +659,7 @@ public partial class Runtime : Node2D
             return validValue;
         }
 
-        DebugManager.Log($"Invalid value for setting \"{propertyName}\". Using default value.", "SettingsService", true,
-            true);
+        DebugManager.Log($"Invalid value for setting \"{propertyName}\". Using default value.", "SettingsService", true, true);
 
         SetValueToSettings(propertyName, defaultValue);
 
@@ -691,8 +680,7 @@ public partial class Runtime : Node2D
             }
             catch (Exception e)
             {
-                DebugManager.Log($"Failed to create levels directory '{levelsDirectory}': {e.Message}", "Runtime", true,
-                    true);
+                DebugManager.Log($"Failed to create levels directory '{levelsDirectory}': {e.Message}", "Runtime", true, true);
                 return string.Empty;
             }
         }
@@ -714,7 +702,14 @@ public partial class Runtime : Node2D
             //replace forward slashes with back slashes for valid path recognition
             tmpPath = tmpPath.Replace("/", "\\");
 
-            File.Copy(tmpPath, filePath, true);
+            try
+            {
+                File.Copy(tmpPath, filePath, true);
+            }
+            catch (Exception e)
+            {
+                DebugManager.Log($"Error copying tmp file to directory: {e.Message}", "RuntimeScriptService", true, true);
+            }
         }
         else
         {
@@ -749,120 +744,119 @@ public partial class Runtime : Node2D
             }
 
             Node2D assetsRoot = levelRoot.GetNode<Node2D>("level_assets");
-            Node2D level_mechanics = assetsRoot.GetNodeOrNull<Node2D>("level_mechanics");
-            Node2D clones = assetsRoot.GetNodeOrNull<Node2D>("clones");
-            Node2D hazards = assetsRoot.GetNodeOrNull<Node2D>("hazards");
-            Node2D on_off_assets = assetsRoot.GetNodeOrNull<Node2D>("on_off_assets");
-            Node2D npcs = assetsRoot.GetNodeOrNull<Node2D>("npcs");
-            Node2D semi_solid_tiles = assetsRoot.GetNodeOrNull<Node2D>("semi_solid_tiles");
 
-            if (level_mechanics != null)
+            Node2D[] levelCategories = new Node2D[]
             {
-                foreach (Node2D level_essential in level_mechanics.GetChildren())
-                {
-                    data.LevelMechanics.Add(new ObjectData(level_essential.GetType().Name,
-                        level_essential.GlobalPosition));
-                }
-            }
+                assetsRoot.GetNodeOrNull<Node2D>("level_mechanics"),
+                assetsRoot.GetNodeOrNull<Node2D>("clones"),
+                assetsRoot.GetNodeOrNull<Node2D>("hazards"),
+                assetsRoot.GetNodeOrNull<Node2D>("on_off_assets"),
+                assetsRoot.GetNodeOrNull<Node2D>("npcs"),
+                assetsRoot.GetNodeOrNull<Node2D>("semi_solid_tiles")
+            };
 
-            if (clones != null)
+            foreach (Node2D parent in levelCategories)
             {
-                foreach (Node2D node in clones.GetChildren())
+                if (parent != null)
                 {
-                    if (node is BasePlayerController clone)
+                    if (parent.Name == "level_mechanics")
                     {
-                        data.Clones.Add(new ObjectData(clone.cloneType.ToString(), clone.GlobalPosition));
-                    }
-                    else if (node is ShadowCloneSpawn shadowCloneSpawn)
-                    {
-                        data.Clones.Add(
-                            new ObjectData(shadowCloneSpawn.GetType().Name, shadowCloneSpawn.GlobalPosition));
-                    }
-                }
-            }
-
-            if (on_off_assets != null)
-            {
-                bool foundMasterSwitch = false;
-                Godot.Collections.Array<Node> assets = on_off_assets.GetChildren();
-                Godot.Collections.Array<OnOffSwitch> switches = new();
-                for (int i = 0; i < assets.Count; i++)
-                {
-                    Node asset = assets[i];
-                    if (asset is OnOffBlock onOffBlock)
-                    {
-                        data.OnOffs.OnOffBlocks.Add(new OnOffBlockData(
-                            onOffBlock.green ? OnOffBlockData.blockTypes.green : OnOffBlockData.blockTypes.red,
-                            onOffBlock.GlobalPosition));
-                    }
-                    else if (asset is OnOffSwitchMaster masterSwitch)
-                    {
-                        data.OnOffs.OnOffSwitchMaster = new OnOffSwitchMasterData(masterSwitch.GetType().ToString(),
-                            masterSwitch.GlobalPosition, masterSwitch.opened);
-                        foundMasterSwitch = true;
-                    }
-                    else if (asset is OnOffSwitch onOffSwitch && asset is not OnOffSwitchMaster)
-                    {
-                        switches.Add(onOffSwitch);
-                    }
-                }
-
-                for (int j = 0; j < switches.Count; j++)
-                {
-                    if (j == switches.Count - 1)
-                    {
-                        if (foundMasterSwitch)
+                        foreach (Node2D child in parent.GetChildren())
                         {
-                            data.OnOffs.OnOffSwitches.Add(new ObjectData(switches[j].GetType().ToString(),
-                                switches[j].GlobalPosition));
-                        }
-                        else
-                        {
-                            data.OnOffs.OnOffSwitchMaster = new OnOffSwitchMasterData(nameof(OnOffSwitchMaster),
-                                switches[j].GlobalPosition, switches[j].opened);
+                            ObjectData objData = new ObjectData(child.GetType().Name, child.GlobalPosition);
+                            data.LevelMechanics.Add(objData);
+                            SavePropsToData(child, ref objData);
                         }
                     }
-                    else
+                    else if (parent.Name == "clones")
                     {
-                        data.OnOffs.OnOffSwitches.Add(new ObjectData(switches[j].GetType().ToString(),
-                            switches[j].GlobalPosition));
+                        foreach (Node2D child in parent.GetChildren())
+                        {
+                            ObjectData objData = new ObjectData(child.GetType().Name, child.GlobalPosition);
+                            data.Clones.Add(objData);
+                            SavePropsToData(child, ref objData);
+                        }
+                    }
+                    else if (parent.Name == "hazards")
+                    {
+                        foreach (Node2D child in parent.GetChildren())
+                        {
+                            
+                            ObjectData objData = new ObjectData(child.GetType().Name, child.GlobalPosition);
+                            data.Hazards.Add(objData);
+                            SavePropsToData(child, ref objData);
+                            GD.Print($"Collection Direction: {data.Hazards[^1].Properties["Direction"].AsInt32()}");
+                            GD.Print($"Stored Direction: {objData.Properties["Direction"].AsInt32()}");
+                        }
+                    }
+                    else if (parent.Name == "on_off_assets")
+                    {
+                        bool foundMasterSwitch = false;
+                        Godot.Collections.Array<Node> assets = parent.GetChildren();
+                        Godot.Collections.Array<OnOffSwitch> switches = new();
+                        for (int i = 0; i < assets.Count; i++)
+                        {
+                            Node asset = assets[i];
+                            if (asset is OnOffBlock onOffBlock)
+                            {
+                                data.OnOffs.OnOffBlocks.Add(new OnOffBlockData(onOffBlock.green ? OnOffBlockData.blockTypes.green : OnOffBlockData.blockTypes.red, onOffBlock.GlobalPosition));
+                            }
+                            else if (asset is OnOffSwitchMaster masterSwitch)
+                            {
+                                data.OnOffs.OnOffSwitchMaster = new OnOffSwitchMasterData(masterSwitch.GetType().ToString(), masterSwitch.GlobalPosition, masterSwitch.opened);
+                                foundMasterSwitch = true;
+                            }
+                            else if (asset is OnOffSwitch onOffSwitch && asset is not OnOffSwitchMaster)
+                            {
+                                switches.Add(onOffSwitch);
+                            }
+                        }
+
+                        for (int j = 0; j < switches.Count; j++)
+                        {
+                            if (j == switches.Count - 1)
+                            {
+                                if (foundMasterSwitch)
+                                {
+                                    data.OnOffs.OnOffSwitches.Add(new ObjectData(switches[j].GetType().ToString(), switches[j].GlobalPosition));
+                                }
+                                else
+                                {
+                                    data.OnOffs.OnOffSwitchMaster = new OnOffSwitchMasterData(nameof(OnOffSwitchMaster), switches[j].GlobalPosition, switches[j].opened);
+                                }
+                            }
+                            else
+                            {
+                                data.OnOffs.OnOffSwitches.Add(new ObjectData(switches[j].GetType().ToString(), switches[j].GlobalPosition));
+                            }
+                        }
+
+                        data.OnOffs.State = OnOffManager.GetState();
+                    }
+                    else if (parent.Name == "npcs")
+                    {
+                        foreach (Npc npc in parent.GetChildren())
+                        {
+                            data.NPCs.Add(new ObjectData(npc.npcType.ToString(), npc.GlobalPosition));
+                        }
+                    }
+                    else if (parent.Name == "semi_solid_tiles")
+                    {
+                        foreach (Node2D child in parent.GetChildren())
+                        {
+                            ObjectData objData = new ObjectData(child.GetType().Name, child.GlobalPosition);
+                            data.SemiSolidTiles.Add(objData);
+                            SavePropsToData(child, ref objData);
+                        }
                     }
                 }
-
-                data.OnOffs.State = OnOffManager.GetState();
             }
 
-            if (npcs != null)
+            string json = JsonSerializer.Serialize(data, new JsonSerializerOptions
             {
-                foreach (Npc npc in npcs.GetChildren())
-                {
-                    data.NPCs.Add(new ObjectData(npc.npcType.ToString(), npc.GlobalPosition));
-                }
-            }
-
-            if (hazards != null)
-            {
-                foreach (Node2D hazard in hazards.GetChildren())
-                {
-                    data.Hazards.Add(new ObjectData(hazard.GetType().Name, hazard.GlobalPosition));
-                }
-            }
-
-            if (semi_solid_tiles != null)
-            {
-                foreach (Node2D semi_solid_tile in semi_solid_tiles.GetChildren())
-                {
-                    data.SemiSolidTiles.Add(new ObjectData(semi_solid_tile.GetType().Name,
-                        semi_solid_tile.GlobalPosition));
-                }
-            }
-
-            string json = JsonSerializer.Serialize(data,
-                new JsonSerializerOptions
-                {
-                    WriteIndented = true,
-                    IncludeFields = true
-                });
+                WriteIndented = true,
+                IncludeFields = true
+            });
 
             using FileAccess file = FileAccess.Open(filePath, FileAccess.ModeFlags.Write);
 
@@ -906,8 +900,14 @@ public partial class Runtime : Node2D
 
     public void ImportLevel(Node levelRoot, string json)
     {
-        LevelData data =
-            JsonSerializer.Deserialize<LevelData>(json, new JsonSerializerOptions { IncludeFields = true });
+        JsonSerializerOptions options = new()
+        {
+            IncludeFields = true
+        };
+
+        options.Converters.Add(new VariantJsonConverter());
+
+        LevelData data = JsonSerializer.Deserialize<LevelData>(json, options);
 
         if (data == null)
         {
@@ -943,13 +943,10 @@ public partial class Runtime : Node2D
             return;
         }
 
-        Node levelRoot = _editorMode
-            ? GetNode($"{levelRootPath}/level_assets")
-            : GetNode($"{levelRootPath}/level_assets");
+        Node levelRoot = _editorMode ? GetNode($"{levelRootPath}/level_assets") : GetNode($"{levelRootPath}/level_assets");
         foreach (Node node in levelRoot.GetChildren())
         {
-            if (node.Name == "clones" || node.Name == "hazards" || node.Name == "on_off_assets" ||
-                node.Name == "level_mechanics" || node.Name == "npcs" || node.Name == "semi_solid_tiles")
+            if (node.Name == "clones" || node.Name == "hazards" || node.Name == "on_off_assets" || node.Name == "level_mechanics" || node.Name == "npcs" || node.Name == "semi_solid_tiles")
             {
                 foreach (Node node2 in node.GetChildren())
                 {
@@ -979,15 +976,13 @@ public partial class Runtime : Node2D
         ImportObjectGroup(assetsRoot, "level_mechanics", data.SemiSolidTiles, LevelMechanicScenes);
     }
 
-    private void ImportObjectGroup(Node2D assetsRoot, string groupNodeName, List<ObjectData> objects,
-        Godot.Collections.Dictionary<string, PackedScene> sceneMap)
+    private void ImportObjectGroup(Node2D assetsRoot, string groupNodeName, List<ObjectData> objects, Godot.Collections.Dictionary<string, PackedScene> sceneMap)
     {
         Node2D groupNode = assetsRoot.GetNodeOrNull<Node2D>(groupNodeName);
 
         if (groupNode == null)
         {
-            DebugManager.Log($"No node named '{groupNodeName}' found under 'level_assets'. Skipping.",
-                "RuntimeLevelService");
+            DebugManager.Log($"No node named '{groupNodeName}' found under 'level_assets'. Skipping.", "RuntimeLevelService");
             return;
         }
 
@@ -995,14 +990,13 @@ public partial class Runtime : Node2D
         {
             if (!sceneMap.TryGetValue(obj.Type, out PackedScene scene) || scene == null)
             {
-                DebugManager.Log($"No scene mapped for type '{obj.Type}' in group '{groupNodeName}'. Skipping.",
-                    "RuntimeLevelService");
+                DebugManager.Log($"No scene mapped for type '{obj.Type}' in group '{groupNodeName}'. Skipping.", "RuntimeLevelService");
                 continue;
             }
 
             Node2D instance = scene.Instantiate<Node2D>();
 
-            LoadFieldsFromData(instance, obj);
+            LoadPropsFromData(instance, obj);
 
             groupNode.AddChild(instance);
 
@@ -1010,20 +1004,19 @@ public partial class Runtime : Node2D
         }
     }
 
-    public void LoadFieldsFromData(Node2D target, ObjectData objData)
+    public void LoadPropsFromData(Node2D target, ObjectData objData)
     {
         target.GlobalPosition = new Vector2(objData.Position.X, objData.Position.Y);
 
         target.Name = objData.Type;
 
-        Type targetType = Type.GetType(objData.Type);
-
+        Type targetType = target.GetType();
+        
         foreach (string fieldName in objData.Properties.Keys)
         {
             Variant value = objData.Properties[fieldName];
 
-            PropertyInfo property = targetType.GetProperty(fieldName,
-                BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            PropertyInfo property = targetType.GetProperty(fieldName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
 
             if (property == null)
             {
@@ -1042,21 +1035,32 @@ public partial class Runtime : Node2D
             {
                 try
                 {
-                    object convertedValue = typeof(Variant).GetMethod(nameof(Variant.As))
-                        .MakeGenericMethod(property.PropertyType).Invoke(value, null);
+                    object convertedValue = typeof(Variant).GetMethod(nameof(Variant.As)).MakeGenericMethod(property.PropertyType).Invoke(value, null);
 
                     property.SetValue(target, convertedValue);
+
+                    if (target.GetType() == typeof(MissileMortyLauncher))
+                    {
+                            if (objData.Properties.TryGetValue("Direction", out Variant direction))
+                            {
+                                GD.Print($"After JSON deserialization: {direction.AsInt32()}");
+                                GD.Print($"Variant type: {direction.VariantType}");
+                            }
+                            else
+                            {
+                                GD.Print("Direction is missing after JSON deserialization.");
+                            }
+                    }
                 }
                 catch (Exception e)
                 {
-                    DebugManager.Log($"Failed to load property '{fieldName}' into type {targetType.Name}: {e.Message}",
-                        "Runtime", true, true);
+                    DebugManager.Log($"Failed to load property \"{fieldName}\" into type {targetType.Name}: {e.Message}", "Runtime", true, true);
                 }
             }
         }
     }
 
-    public void SaveFieldsToData(Node2D target, ref ObjectData objData)
+    public void SavePropsToData(Node2D target, ref ObjectData objData)
     {
         Type targetType = target.GetType();
 
@@ -1064,27 +1068,30 @@ public partial class Runtime : Node2D
 
         foreach (PropertyInfo property in properties)
         {
-            if (property.GetCustomAttribute<ExportableProp>() == null) 
+            if (property.GetCustomAttribute<ExportableProp>() == null)
             {
                 continue;
             }
 
             object value = property.GetValue(target);
-            
+
             try
             {
-                objData.Properties[property.Name] = Variant.From(value);
+                MethodInfo fromMethod = typeof(Variant).GetMethods().First(method => method.Name == nameof(Variant.From) && method.IsGenericMethod && method.GetParameters().Length == 1);
+
+                Variant variant = (Variant)fromMethod.MakeGenericMethod(property.PropertyType).Invoke(null, new[] { value });
+
+                objData.Properties[property.Name] = variant;
             }
             catch (Exception e)
             {
-                DebugManager.Log($"Failed to load property '{property.Name}' into type {targetType.Name}: {e.Message}", "Runtime", true, true);
+                DebugManager.Log($"Failed to save property '{property.Name}' from type {targetType.Name}: {e.Message}", "Runtime", true, true);
             }
         }
     }
 
 
-    private void ImportOnOffGroup(Node2D assetsRoot, string groupNodeName, OnOffAssetData asset,
-        Godot.Collections.Dictionary<string, PackedScene> sceneMap)
+    private void ImportOnOffGroup(Node2D assetsRoot, string groupNodeName, OnOffAssetData asset, Godot.Collections.Dictionary<string, PackedScene> sceneMap)
     {
         Node2D groupNode = assetsRoot.GetNodeOrNull<Node2D>(groupNodeName);
         bool foundMasterSwitch = false;
@@ -1107,8 +1114,7 @@ public partial class Runtime : Node2D
         }
 
         // Master
-        if (asset.OnOffSwitchMaster != null &&
-            sceneMap.TryGetValue(nameof(OnOffSwitchMaster), out PackedScene masterScene))
+        if (asset.OnOffSwitchMaster != null && sceneMap.TryGetValue(nameof(OnOffSwitchMaster), out PackedScene masterScene))
         {
             foundMasterSwitch = true;
 
@@ -1136,8 +1142,7 @@ public partial class Runtime : Node2D
                 {
                     if (!sceneMap.TryGetValue(nameof(OnOffSwitchMaster), out PackedScene backupScene))
                     {
-                        DebugManager.Log($"No scene mapped for type '{nameof(OnOffSwitchMaster)}'.",
-                            "RuntimeLevelService");
+                        DebugManager.Log($"No scene mapped for type '{nameof(OnOffSwitchMaster)}'.", "RuntimeLevelService");
                         continue;
                     }
 
@@ -1199,8 +1204,7 @@ public partial class Runtime : Node2D
             {
                 if (!sceneMap.TryGetValue(blockData.blockType.ToString(), out PackedScene blockScene))
                 {
-                    DebugManager.Log($"No scene mapped for type '{blockData.blockType.ToString()}'.",
-                        "RuntimeLevelService");
+                    DebugManager.Log($"No scene mapped for type '{blockData.blockType.ToString()}'.", "RuntimeLevelService");
                     continue;
                 }
 
@@ -1238,16 +1242,14 @@ public partial class Runtime : Node2D
 
             foreach (TileData tile in layerData.Tiles)
             {
-                layer.SetCell(new Vector2I(tile.X, tile.Y), tile.SourceId, new Vector2I(tile.AtlasX, tile.AtlasY),
-                    tile.Alternative);
+                layer.SetCell(new Vector2I(tile.X, tile.Y), tile.SourceId, new Vector2I(tile.AtlasX, tile.AtlasY), tile.Alternative);
             }
         }
     }
 
     public void ExportLevelAsScene(string folderPath)
     {
-        Node duplicatedRoot = GetNode<Node>(levelRootPath)
-            .Duplicate((int)(Node.DuplicateFlags.Signals | Node.DuplicateFlags.Groups | Node.DuplicateFlags.Scripts));
+        Node duplicatedRoot = GetNode<Node>(levelRootPath).Duplicate((int)(Node.DuplicateFlags.Signals | Node.DuplicateFlags.Groups | Node.DuplicateFlags.Scripts));
 
         // Make every descendant owned by the new root so Pack() includes it
         SetOwnerRecursive(duplicatedRoot, duplicatedRoot);
