@@ -98,7 +98,7 @@ public partial class GameControlsMenu : Control
                 DirAccess.MakeDirAbsolute("user://tmp");
             }
 
-            runtime.FileSaved(Path.Combine(OS.GetUserDataDir(), "tmp", ".taglevel"));
+            runtime.SaveLevel(Path.Combine(OS.GetUserDataDir(), "tmp", ".taglevel"));
         }
 
         main.ToggleGameState();

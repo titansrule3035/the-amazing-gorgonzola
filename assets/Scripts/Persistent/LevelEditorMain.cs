@@ -84,8 +84,8 @@ public partial class LevelEditorMain : Node2D
 
         fileButton.filePicked += runtime.FilePicked;
         runtime.OnFilePicked += FilePicked;
-        fileButton.fileSaved += runtime.FileSaved;
-        runtime.OnFileSaved += FileSaved;
+        fileButton.fileSaved += runtime.SaveLevel;
+        runtime.OnLevelSaved += FileSaved;
         runtime.OnLevelImported += ImportLevel;
 
         OnGameStarted += OnGameStart;
@@ -207,8 +207,8 @@ public partial class LevelEditorMain : Node2D
         KillPanel.GetInstance()?.OnFadeOut -= OnFadeOut;
         fileButton.filePicked -= runtime.FilePicked;
         runtime.OnFilePicked -= FilePicked;
-        fileButton.fileSaved -= runtime.FileSaved;
-        runtime.OnFileSaved -= FileSaved;
+        fileButton.fileSaved -= runtime.SaveLevel;
+        runtime.OnLevelSaved -= FileSaved;
         runtime.OnLevelImported -= ImportLevel;
     }
 }

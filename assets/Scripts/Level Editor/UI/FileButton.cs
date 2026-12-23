@@ -36,7 +36,7 @@ public partial class FileButton : ToolBarButton
         exportDialog = scene.GetNode<FileDialog>("editor/main/CanvasLayer/UI/ExportScreen/Dialog");
         exportAsDialog = scene.GetNode<FileDialog>("editor/main/CanvasLayer/UI/ExportAsScreen/Dialog");
 
-        importDialog.FileSelected += OnFileSelected;
+        importDialog.FileSelected += OnLevelFilePicked;
         exportDialog.FileSelected += OnFileSaved;
         exportAsDialog.FileSelected += OnFileSaved;
 
@@ -134,7 +134,7 @@ public partial class FileButton : ToolBarButton
         main.GetNode<EditorObject>("EditorObject").itemObject?.SetActiveItem(null);
     }
 
-    private void OnFileSelected(string path)
+    private void OnLevelFilePicked(string path)
     {
         filePicked?.Invoke(path);
     }
