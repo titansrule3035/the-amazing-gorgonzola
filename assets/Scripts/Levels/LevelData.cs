@@ -4,6 +4,8 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 public class LevelData
 {
@@ -189,5 +191,60 @@ public class LevelData
         public List<ObjectData> OnOffSwitches { get; set; } = new();
 
         public List<OnOffBlockData> OnOffBlocks { get; set; } = new();
+    }
+}
+
+public class VariantJsonConverter : JsonConverter<Variant>
+{
+    public override Variant Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        using JsonDocument document = JsonDocument.ParseValue(ref reader);
+
+        JsonElement root = document.RootElement;
+
+        int variantType = root.GetProperty("VariantType").GetInt32();
+        JsonElement obj = root.GetProperty("Obj");
+
+        return (Variant.Type)variantType switch
+        {
+            Variant.Type.Int => Variant.From(obj.GetInt64()),
+            Variant.Type.Float => Variant.From(obj.GetDouble()),
+            Variant.Type.Bool => Variant.From(obj.GetBoolean()),
+            Variant.Type.String => Variant.From(obj.GetString() ?? ""),
+            _ => default
+        };
+    }
+
+    public override void Write(Utf8JsonWriter writer, Variant value, JsonSerializerOptions options)
+    {
+        writer.WriteStartObject();
+        writer.WriteNumber("VariantType", (int)value.VariantType);
+
+        writer.WritePropertyName("Obj");
+
+        switch (value.VariantType)
+        {
+            case Variant.Type.Int:
+                writer.WriteNumberValue(value.AsInt64());
+                break;
+
+            case Variant.Type.Float:
+                writer.WriteNumberValue(value.AsDouble());
+                break;
+
+            case Variant.Type.Bool:
+                writer.WriteBooleanValue(value.AsBool());
+                break;
+
+            case Variant.Type.String:
+                writer.WriteStringValue(value.AsString());
+                break;
+
+            default:
+                writer.WriteNullValue();
+                break;
+        }
+
+        writer.WriteEndObject();
     }
 }
