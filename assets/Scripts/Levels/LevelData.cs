@@ -148,14 +148,9 @@ public class LevelData
         }
 
         public bool HasNoProps() => Properties.Count == 0;
-
-        [AttributeUsage(AttributeTargets.Property)]
-        public class ObjectDataFieldAttribute : Attribute
-        {
-        }
     }
 
-    // we can soon replace this with a generic ObjectData class with a "State" property!!!!
+    // we can soon replace this with a generic ObjectData class with a property!!!!
     public class OnOffSwitchMasterData : ObjectData
     {
         public bool Opened { get; set; } = false;

@@ -28,8 +28,7 @@ public partial class Runtime : Node2D
 	public bool ranWithSplash = false;
 	public bool fullscreen = true;
 	public static bool editorMode = false;
-	[Export]
-	public bool _editorMode
+	[Export] public bool _editorMode
 	{
 		get => editorMode;
 		set
@@ -48,7 +47,7 @@ public partial class Runtime : Node2D
 	Vector2I gameRes = new(1248, 832);
 
 	// editor mode references
-	public Node2D editorContainer;
+	[ExportableProp] public Node2D editorContainer { get; set; }
 	[Export] PackedScene editorScene;
 	Vector2I editorRes = new(1728, 864);
 
@@ -88,7 +87,6 @@ public partial class Runtime : Node2D
 	Input.CursorShape.Hsplit,
 	Input.CursorShape.Help
 	};
-	BaseButton hoveredButton;
 
 	// game directories and log file
 	// user data
@@ -108,6 +106,7 @@ public partial class Runtime : Node2D
 
 	// cache
 	bool wasOpen;
+	BaseButton hoveredButton;
 
 
 	public override void _Ready()
@@ -1154,6 +1153,47 @@ public partial class Runtime : Node2D
 		if (saveError != Error.Ok)
 		{
 			DebugManager.Log($"Failed to save: {saveError}, ", "Runtime", true);
+		}
+	}
+
+	public void LoadFieldsFromData(object target, Dictionary<string, Variant> properties)
+	{
+		Type targetType = target.GetType();
+
+		foreach (string fieldName in properties.Keys)
+		{
+			Variant value = properties[fieldName];
+
+			PropertyInfo property = targetType.GetProperty(fieldName,
+				BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+
+			if (property == null)
+			{
+				DebugManager.Log($"Property '{fieldName}' does not exist in {targetType.Name}.", "Runtime", true, true);
+				continue;
+			}
+
+			// Check for our attribute
+			if (property.GetCustomAttribute<ExportableProp>() == null)
+			{
+				continue;
+			}
+
+			if (property.CanWrite)
+			{
+				try
+				{
+					object convertedValue = typeof(Variant).GetMethod(nameof(Variant.As))
+						.MakeGenericMethod(property.PropertyType)
+						.Invoke(value, null);
+
+					property.SetValue(target, convertedValue);
+				}
+				catch (Exception e)
+				{
+					DebugManager.Log($"Failed to load property '{fieldName}' into type {targetType.Name}: {e.Message}", "Runtime", true, true);
+				}
+			}
 		}
 	}
 

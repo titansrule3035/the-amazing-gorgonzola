@@ -3608,6 +3608,7 @@ anchor_bottom = 1.4360001
 offset_top = -34.0
 offset_bottom = -34.00801
 texture = SubResource("AtlasTexture_ku4rv")
+metadata/_edit_use_anchors_ = true
 
 [node name="PlayButtonControl" type="Control" parent="CanvasLayer/UI/GameControlsMenu" unique_id=2061604047]
 layout_mode = 1
