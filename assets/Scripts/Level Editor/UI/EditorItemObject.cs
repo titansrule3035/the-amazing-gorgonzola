@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 using System;
 
 /// <summary>
@@ -182,6 +183,11 @@ public partial class EditorItemObject : TextureRect
     }
 
     protected virtual void OnRightClick() { }
+
+    protected void SendDataToEditor(Dictionary<string, Variant> props) 
+    {
+        EditorObject.GetInstance().SetCurrentItemProps(props);
+    }
 
     // ------------------------------------------------------------------
     // Selection

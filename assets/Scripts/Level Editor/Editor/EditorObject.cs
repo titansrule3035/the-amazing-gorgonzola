@@ -96,7 +96,8 @@ public partial class EditorObject : Node2D
     [ExportGroup("Editor")]
     [Export] public bool canPlace = false; // set by your UI: true while the mouse is over the level
     [Export] public Node2D level;
-    [Export] public PackedScene? currentItem = null;
+    [Export] public PackedScene? currentItem;
+    public Godot.Collections.Dictionary<string, Variant> currentItemProps = new();
     [Export] public Texture2D? currentTile = null;
     [Export] public CursorMode lastCursorMode = CursorMode.Null;
     [Export] public int maxUndoSteps = 200;
@@ -397,6 +398,11 @@ public partial class EditorObject : Node2D
         }
 
         hideCursor = !(active && !inputBlocked && tool.cursorVisible);
+
+        if (currentItem == null)
+        {
+            currentItemProps.Clear();
+        }
     }
 
     LevelEditorMain? GetEditorMain()
@@ -866,6 +872,10 @@ public partial class EditorObject : Node2D
         node.SetMeta(metaType, (int)itemType);
         // The command sets GlobalPosition AFTER adding the node, so a container that is offset
         // or scaled doesn't shift the item.
+        if (currentItemProps.Count > 0)
+        {
+            Runtime.GetInstance().LoadPropsFromData(ref node, currentItemProps);
+        }
         Vector2 globalPos = snappedWorld + halfTileDown;
         history.Execute(ObjectAttachCommand.Add(parent, node, globalPos));
         return true;
@@ -1162,5 +1172,9 @@ public partial class EditorObject : Node2D
     {
         currentTile = null;
         currentItem = newScene;
+    }
+    public void SetCurrentItemProps(Godot.Collections.Dictionary<string, Variant> props)
+    {
+        currentItemProps = props;
     }
 }

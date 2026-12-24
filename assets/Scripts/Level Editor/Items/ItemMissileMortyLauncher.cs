@@ -1,16 +1,32 @@
 using Godot;
+using Godot.Collections;
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading.Tasks.Dataflow;
-
+using Directions = MissileMorty.Directions;
 public partial class ItemMissileMortyLauncher : EditorItemObject
 {
-    // If right clicked, MssileMortyLauncher will be instantiated with its direction set to left
+    // If right clicked, MissileMortyLauncher will be instantiated with its direction set to left
     bool rightClicked = false;
+
+    string[] propNames = new string[]
+    {
+        "Direction"
+    };
+    Dictionary<string, Variant> Properties = new()
+    {
+        {
+            "Direction", Variant.From(Directions.Right) 
+        }
+    };
+
     protected override void OnRightClick()
     {
         rightClicked = !rightClicked;
+
+        Properties[propNames[0]] = Variant.From(rightClicked ? Directions.Left : Directions.Right);
+
+        SendDataToEditor(Properties);
     }
 
     public override void _Process(double delta)

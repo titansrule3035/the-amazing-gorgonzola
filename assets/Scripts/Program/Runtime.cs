@@ -785,8 +785,6 @@ public partial class Runtime : Node2D
                             ObjectData objData = new ObjectData(child.GetType().Name, child.GlobalPosition);
                             data.Hazards.Add(objData);
                             SavePropsToData(child, ref objData);
-                            GD.Print($"Collection Direction: {data.Hazards[^1].Properties["Direction"].AsInt32()}");
-                            GD.Print($"Stored Direction: {objData.Properties["Direction"].AsInt32()}");
                         }
                     }
                     else if (parent.Name == "on_off_assets")
@@ -1004,7 +1002,7 @@ public partial class Runtime : Node2D
         }
     }
 
-    public void LoadPropsFromData(Node2D target, Godot.Collections.Dictionary<string, Variant> properties)
+    public void LoadPropsFromData(ref Node2D target, Godot.Collections.Dictionary<string, Variant> properties)
     {
         Type targetType = target.GetType();
         
@@ -1077,19 +1075,6 @@ public partial class Runtime : Node2D
                     object convertedValue = typeof(Variant).GetMethod(nameof(Variant.As)).MakeGenericMethod(property.PropertyType).Invoke(value, null);
 
                     property.SetValue(target, convertedValue);
-
-                    if (target.GetType() == typeof(MissileMortyLauncher))
-                    {
-                            if (objData.Properties.TryGetValue("Direction", out Variant direction))
-                            {
-                                GD.Print($"After JSON deserialization: {direction.AsInt32()}");
-                                GD.Print($"Variant type: {direction.VariantType}");
-                            }
-                            else
-                            {
-                                GD.Print("Direction is missing after JSON deserialization.");
-                            }
-                    }
                 }
                 catch (Exception e)
                 {
