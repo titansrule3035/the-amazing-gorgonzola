@@ -163,18 +163,22 @@ public class PlaceTool : EditorTool
         {
             EndStroke();
             lastPlacedCell = noCell;
+            GD.Print("cannot interact/primary released");
             return;
         }
         if (!editor.hasPlaceableItem)
         {
+            GD.Print("No placeable item available.");
             return;
         }
         if (editor.cell == lastPlacedCell)
         {
+            GD.Print("cell not changed");
             return;
         }
         if (editor.IsHoveredCellBlocked())
         {
+            GD.Print("hovered cell is blocked");
             return;
         }
         if (!stroke)
@@ -183,6 +187,9 @@ public class PlaceTool : EditorTool
             stroke = true;
         }
         lastPlacedCell = editor.cell;
+
+        GD.Print("placing an item");
+
         editor.PlaceCurrentItem();
     }
 

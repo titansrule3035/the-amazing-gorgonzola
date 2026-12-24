@@ -110,7 +110,7 @@ public class LevelData
 
         public Godot.Vector2 Position { get; set; } = Godot.Vector2.Zero;
         public Godot.Collections.Dictionary<string, Variant> Properties { get; set; } = new();
-        //remember, tag exportable properties with [ObjectDataField] attribute to make them locatable!
+        //remember, tag exportable properties with [ExportableProp] attribute to make them locatable!
 
         public ObjectData(string type, Godot.Vector2 position)
         {

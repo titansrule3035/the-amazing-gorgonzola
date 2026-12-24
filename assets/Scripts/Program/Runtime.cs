@@ -1004,7 +1004,7 @@ public partial class Runtime : Node2D
         }
     }
 
-    public void LoadPropsFromData(Node2D target, Dictionary<string, Variant> properties)
+    public void LoadPropsFromData(Node2D target, Godot.Collections.Dictionary<string, Variant> properties)
     {
         Type targetType = target.GetType();
         
