@@ -1004,7 +1004,46 @@ public partial class Runtime : Node2D
         }
     }
 
-    public void LoadPropsFromData(Node2D target, ObjectData objData)
+    public void LoadPropsFromData(Node2D target, Dictionary<string, Variant> properties)
+    {
+        Type targetType = target.GetType();
+        
+        foreach (string fieldName in properties.Keys)
+        {
+            Variant value = properties[fieldName];
+
+            PropertyInfo property = targetType.GetProperty(fieldName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+
+            if (property == null)
+            {
+                DebugManager.Log($"Property '{fieldName}' does not exist in {targetType.Name}.", "Runtime", true, true);
+
+                continue;
+            }
+
+            // Check for our attribute
+            if (property.GetCustomAttribute<ExportableProp>() == null)
+            {
+                continue;
+            }
+
+            if (property.CanWrite)
+            {
+                try
+                {
+                    object convertedValue = typeof(Variant).GetMethod(nameof(Variant.As)).MakeGenericMethod(property.PropertyType).Invoke(value, null);
+
+                    property.SetValue(target, convertedValue);
+                }
+                catch (Exception e)
+                {
+                    DebugManager.Log($"Failed to load property \"{fieldName}\" into type {targetType.Name}: {e.Message}", "Runtime", true, true);
+                }
+            }
+        }
+    }
+
+        public void LoadPropsFromData(Node2D target, ObjectData objData)
     {
         target.GlobalPosition = new Vector2(objData.Position.X, objData.Position.Y);
 
@@ -1060,6 +1099,7 @@ public partial class Runtime : Node2D
         }
     }
 
+    
     public void SavePropsToData(Node2D target, ref ObjectData objData)
     {
         Type targetType = target.GetType();
