@@ -4,7 +4,7 @@ using System;
 public partial class ScrollButtonMenusController : Control
 {
     [Export] public int assetsMenuMode = 1;
-
+    
     [Export] Godot.Collections.Array<Control> scrollButtonMenus;
     [Export] Godot.Collections.Array<string> scrollButtonMenuNames;
 
@@ -35,6 +35,7 @@ public partial class ScrollButtonMenusController : Control
         {
             assetsMenuMode = scrollButtonMenus.Count;
         }
+
         if (assetsMenuMode > scrollButtonMenus.Count)
         {
             assetsMenuMode = 1;
@@ -54,9 +55,20 @@ public partial class ScrollButtonMenusController : Control
             }
         }
 
+        if (Input.IsActionJustPressed(("page_left")))
+        {
+            LeftButtonPressed();
+        }
+
+        if (Input.IsActionJustPressed(("page_right")))
+        {
+            RightButtonPressed();
+        }
+
         leftPlayer.Play(leftButton.ButtonPressed ? "pressed" : "default");
         rightPlayer.Play(rightButton.ButtonPressed ? "pressed" : "default");
     }
+
     void LeftButtonPressed()
     {
         assetsMenuMode--;
