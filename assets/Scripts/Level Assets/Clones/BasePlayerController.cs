@@ -66,6 +66,15 @@ public partial class BasePlayerController : CharacterBody2D
     // Events
     public static event Action MainPlayerKilled;
 
+    // states
+    private PlayerState currentState;
+    private IdleState idleState;
+    private MoveState moveState;
+    private JumpState jumpState;
+    private FallState fallState;
+    private LevelCompleteState levelCompleteState;
+    private DeathState deathState;
+
     // ------------------------------------------------------------------
     // Scale-driven orientation
     // ------------------------------------------------------------------
@@ -155,7 +164,7 @@ public partial class BasePlayerController : CharacterBody2D
 
     /// <summary>
     /// Called when the node is added to the scene. Initializes node references, wires signals,
-    /// and sets up animation and event subscriptions.
+    /// and sets up animation, states and event subscriptions.
     /// </summary>
     public override void _Ready()
     {
@@ -180,10 +189,21 @@ public partial class BasePlayerController : CharacterBody2D
         {
             animationTree.AnimationFinished += OnAnimationFinished;
         }
+
         indicator = GetNode<AnimatedSprite2D>("indicator");
 
         // Make floor/ceiling detection match the gravity direction from the start.
         UpDirection = new Vector2(0, -GravitySign);
+
+        // States must exist before anything can call Kill().
+        idleState = new IdleState(this);
+        moveState = new MoveState(this);
+        jumpState = new JumpState(this);
+        fallState = new FallState(this);
+        levelCompleteState = new LevelCompleteState(this);
+        deathState = new DeathState(this);
+
+        SwitchState(idleState);
 
         _ = WireSignalsAsync();
 
@@ -199,57 +219,12 @@ public partial class BasePlayerController : CharacterBody2D
     }
 
     /// <summary>
-    /// Physics update loop. Handles input, movement, gravity application, and animation updates.
+    /// Physics update loop. Delegates to the current state.
     /// </summary>
     /// <param name="delta">Frame time in seconds.</param>
     public override void _PhysicsProcess(double delta)
     {
-        float dt = (float)delta;
-        float g = GravitySign;
-
-        // Gravity direction comes from the vertical flip, so "up" for floor/ceiling checks must follow it.
-        UpDirection = new Vector2(0, -g);
-
-        Vector2 velocity = Velocity;
-
-        if (!IsLevelCompleted() && !IsGamePaused())
-        {
-            // No input is read when the flag is off; direction stays 0 so the character stops horizontally.
-            // Multiplying by the horizontal sign makes mirrored nodes move as they look.
-            float direction = AllowPlayerInput ? GetMovementInput() * HorizontalSign : 0f;
-            HandleHorizontalMovement(ref velocity, direction);
-            HandleJump(ref velocity, dt);
-        }
-        else
-        {
-            velocity = new Vector2(0, velocity.Y);
-        }
-
-        ApplyGravity(ref velocity, dt);
-
-        Velocity = velocity;
-        MoveAndSlide();
-
-        if (!groundStateInitialized)
-        {
-            isLanded = IsOnFloor();
-            groundStateInitialized = true;
-        }
-
-        // Ceiling fix: when the head hits a ceiling, MoveAndSlide can leave residual velocity
-        // pushing into it (especially when also pressed into a wall / corner). Kill it so gravity
-        // starts pulling the character away on the very next frame.
-        // "Up" is relative to gravity, so multiply by g.
-        if (IsOnCeiling() && Velocity.Y * g < 0f)
-        {
-            Velocity = new Vector2(Velocity.X, 0f);
-        }
-
-        // Use the post-collision velocity so animations reflect what actually happened.
-        UpdateAnimation(Velocity);
-
-        // The indicator sits "above" the head, which is below on inverted characters.
-        indicator.GlobalPosition = new Vector2(GlobalPosition.X, GlobalPosition.Y - offset * g);
+        currentState?.PhysicsUpdate(delta);
     }
 
     /// <summary>
@@ -269,6 +244,244 @@ public partial class BasePlayerController : CharacterBody2D
         }
 
         base._ExitTree();
+    }
+
+    // ------------------------------------------------------------------
+    // State machine
+    // ------------------------------------------------------------------
+
+    /// <summary>Exits the current state and enters the next one. Death is final.</summary>
+    private void SwitchState(PlayerState next)
+    {
+        if (currentState == deathState && currentState != null)
+        {
+            return;
+        }
+
+        currentState?.Exit();
+        currentState = next;
+        currentState.Enter();
+    }
+
+    /// <summary>Switches only if the requested state isn't already active.</summary>
+    private void EnterOnce(PlayerState next)
+    {
+        if (currentState != next)
+        {
+            SwitchState(next);
+        }
+    }
+
+    /// <summary>Picks the state that matches the result of this frame's movement.</summary>
+    private void UpdateState()
+    {
+        if (IsLevelCompleted())
+        {
+            if (CanMoveNow())
+            {
+                EnterOnce(levelCompleteState);
+            }
+
+            return;
+        }
+
+        // Movement locked: hold the current state (and its animation).
+        if (!CanMoveNow())
+        {
+            return;
+        }
+
+        if (IsOnFloor())
+        {
+            EnterOnce(Mathf.Abs(Velocity.X) > 1f ? moveState : idleState);
+        }
+        else
+        {
+            // Falling is relative to gravity, not screen-down.
+            EnterOnce(Velocity.Y * GravitySign > 0f ? fallState : jumpState);
+        }
+    }
+
+    private abstract class PlayerState
+    {
+        protected readonly BasePlayerController player;
+
+        protected PlayerState(BasePlayerController player)
+        {
+            this.player = player;
+        }
+
+        public virtual void Enter()
+        {
+        }
+
+        public virtual void Exit()
+        {
+        }
+
+        public virtual void PhysicsUpdate(double delta)
+        {
+        }
+
+        public virtual void Animate()
+        {
+        }
+    }
+
+    /// <summary>Shared movement, gravity and collision handling for every living state.</summary>
+    private abstract class AliveState : PlayerState
+    {
+        protected AliveState(BasePlayerController player) : base(player)
+        {
+        }
+
+        public override void PhysicsUpdate(double delta)
+        {
+            float dt = (float)delta;
+            float g = player.GravitySign;
+
+            // Gravity direction comes from the vertical flip, so "up" for floor/ceiling checks must follow it.
+            player.UpDirection = new Vector2(0, -g);
+
+            Vector2 velocity = player.Velocity;
+
+            if (!IsLevelCompleted() && !IsGamePaused())
+            {
+                // No input is read when the flag is off; direction stays 0 so the character stops horizontally.
+                // Multiplying by the horizontal sign makes mirrored nodes move as they look.
+                float direction = player.AllowPlayerInput ? player.GetMovementInput() * player.HorizontalSign : 0f;
+                player.HandleHorizontalMovement(ref velocity, direction);
+                player.HandleJump(ref velocity, dt);
+            }
+            else
+            {
+                velocity = new Vector2(0, velocity.Y);
+            }
+
+            player.ApplyGravity(ref velocity, dt);
+
+            player.Velocity = velocity;
+            player.MoveAndSlide();
+
+            if (!player.groundStateInitialized)
+            {
+                player.isLanded = player.IsOnFloor();
+                player.groundStateInitialized = true;
+            }
+
+            // Ceiling fix: when the head hits a ceiling, MoveAndSlide can leave residual velocity
+            // pushing into it (especially when also pressed into a wall / corner). Kill it so gravity
+            // starts pulling the character away on the very next frame.
+            // "Up" is relative to gravity, so multiply by g.
+            if (player.IsOnCeiling() && player.Velocity.Y * g < 0f)
+            {
+                player.Velocity = new Vector2(player.Velocity.X, 0f);
+            }
+
+            // Use the post-collision velocity so the state reflects what actually happened.
+            player.UpdateState();
+
+            if (player.animationTree != null && player.autoAnimate && CanMoveNow())
+            {
+                player.currentState.Animate();
+            }
+
+            // The indicator sits "above" the head, which is below on inverted characters.
+            player.indicator.GlobalPosition = new Vector2(player.GlobalPosition.X, player.GlobalPosition.Y - player.offset * g);
+        }
+    }
+
+    private sealed class IdleState : AliveState
+    {
+        public IdleState(BasePlayerController player) : base(player)
+        {
+        }
+
+        public override void Animate() => player.PlayAnimation("idle");
+    }
+
+    private sealed class MoveState : AliveState
+    {
+        public MoveState(BasePlayerController player) : base(player)
+        {
+        }
+
+        public override void Animate() => player.PlayAnimation("isMoving");
+    }
+
+    private sealed class JumpState : AliveState
+    {
+        public JumpState(BasePlayerController player) : base(player)
+        {
+        }
+
+        public override void Animate() => player.PlayAnimation("jump");
+    }
+
+    private sealed class FallState : AliveState
+    {
+        public FallState(BasePlayerController player) : base(player)
+        {
+        }
+
+        public override void Animate() => player.PlayAnimation("isFalling");
+    }
+
+    private sealed class LevelCompleteState : AliveState
+    {
+        private bool doorTriggered;
+
+        public LevelCompleteState(BasePlayerController player) : base(player)
+        {
+        }
+
+        public override void Enter()
+        {
+            doorTriggered = false;
+        }
+
+        public override void Animate()
+        {
+            if (player is Gorgonzola gorgonzola)
+            {
+                player.PlayAnimation("enter_door");
+
+                // Trigger the walk to the door only once per level completion.
+                if (!doorTriggered)
+                {
+                    doorTriggered = true;
+                    gorgonzola.doorMoveTriggered = true;
+                }
+            }
+            else if (player.cloneType == CloneType.Shadow)
+            {
+                player.Kill();
+            }
+            else
+            {
+                player.PlayAnimation("levelCompleted");
+            }
+        }
+    }
+
+    private sealed class DeathState : PlayerState
+    {
+        public DeathState(BasePlayerController player) : base(player)
+        {
+        }
+
+        public override void Enter()
+        {
+            player.SpawnKillEffect();
+            player.QueueFree();
+
+            if (player.hasKey)
+            {
+                player.hasKey = false;
+                Door.GetInstance()?.Close();
+                Key.GetInstance()?.BlackenUIElement();
+            }
+        }
     }
 
     /// <summary>
@@ -385,6 +598,7 @@ public partial class BasePlayerController : CharacterBody2D
                 Effect.SpawnEffectOriented(this, landEffectScene);
                 isLanded = true;
             }
+
             return;
         }
 
@@ -442,49 +656,6 @@ public partial class BasePlayerController : CharacterBody2D
     }
 
     /// <summary>
-    /// Updates the animation state machine based on movement and game state.
-    /// </summary>
-    /// <param name="velocity">Current character velocity.</param>
-    private void UpdateAnimation(Vector2 velocity)
-    {
-        if (animationTree == null || !autoAnimate)
-        {
-            return;
-        }
-
-        bool canMove = CanMoveNow();
-
-        if (!IsLevelCompleted() && canMove)
-        {
-            if (IsOnFloor())
-            {
-                PlayAnimation(Mathf.Abs(velocity.X) > 1f ? "isMoving" : "idle");
-            }
-            else
-            {
-                // Falling is relative to gravity, not screen-down.
-                PlayAnimation(velocity.Y * GravitySign > 0f ? "isFalling" : "jump");
-            }
-        }
-        else if (canMove)
-        {
-            if (this is Gorgonzola gorgonzola)
-            {
-                PlayAnimation("enter_door");
-                gorgonzola.doorMoveTriggered = true;
-            }
-            else if (cloneType == CloneType.Shadow)
-            {
-                Kill();
-            }
-            else
-            {
-                PlayAnimation("levelCompleted");
-            }
-        }
-    }
-
-    /// <summary>
     /// Activates the named animation parameter while deactivating others.
     /// </summary>
     /// <param name="activeParam">The animation parameter to set active.</param>
@@ -506,7 +677,7 @@ public partial class BasePlayerController : CharacterBody2D
     /// enter door and level completed animations.
     /// </summary>
     /// <param name="animName">Name of the finished animation.</param>
-    private async void OnAnimationFinished(StringName animName)
+    private void OnAnimationFinished(StringName animName)
     {
         if (animName == "enter_door")
         {
@@ -522,7 +693,6 @@ public partial class BasePlayerController : CharacterBody2D
                 }
 
                 Runtime.GetInstance().ImportLevel(GetTree().CurrentScene.GetNode("editor/main/level"), LevelData.Decode(File.ReadAllText(filePath)));
-
             }
             else
             {
@@ -531,6 +701,7 @@ public partial class BasePlayerController : CharacterBody2D
                 {
                     Visible = false;
                 }
+
                 ggm.canMove = false;
             }
         }
@@ -547,7 +718,7 @@ public partial class BasePlayerController : CharacterBody2D
     /// <returns>Horizontal input direction.</returns>
     protected virtual float GetMovementInput()
     {
-        // Always the raw player input. Reversal for a mirrored node is applied in _PhysicsProcess.
+        // Always the raw player input. Reversal for a mirrored node is applied in the state update.
         return !DebugConsole.focusedOnConsole ? Input.GetAxis("move_left", "move_right") : 0;
     }
 
@@ -575,7 +746,7 @@ public partial class BasePlayerController : CharacterBody2D
     }
 
     /// <summary>
-    /// Handles logic when this player/controller is killed. Releases keys and updates UI.
+    /// Handles logic when this player/controller is killed. Enters the death state.
     /// </summary>
     public virtual void Kill()
     {
@@ -585,42 +756,40 @@ public partial class BasePlayerController : CharacterBody2D
         }
 
         killed = true;
+        EnterOnce(deathState);
+    }
 
-        if (killEffectScene != null)
+    /// <summary>Spawns the death effect (or carcass) at the character's feet.</summary>
+    private void SpawnKillEffect()
+    {
+        if (killEffectScene == null)
         {
-            // Instantiate exactly once.
-            Node2D killEffect = killEffectScene.Instantiate<Node2D>();
-            bool isGorg = this is Gorgonzola;
-            GorgCarcass gorgCarcass = isGorg ? killEffect as GorgCarcass : null;
-            bool facingLeft = VisuallyFlipped;
-
-            // GorgCarcass reads flip in its _Ready, which runs as soon as it enters the tree,
-            // so flip must be set BEFORE AddChild. It is true when facing left on screen.
-            if (gorgCarcass != null)
-            {
-                gorgCarcass.flip = facingLeft;
-            }
-
-            GetTree().CurrentScene.AddChild(killEffect);
-            killEffect.GlobalPosition = FeetPosition;
-
-            if (!isGorg)
-            {
-                Effect.OrientEffect(this, killEffect);
-            }
-
-            // The shader is only ever applied to the death effect.
-            Effect.ApplyMaterial(killEffect, sprite.Material);
+            return;
         }
 
-        QueueFree();
+        // Instantiate exactly once.
+        Node2D killEffect = killEffectScene.Instantiate<Node2D>();
+        bool isGorg = this is Gorgonzola;
+        GorgCarcass gorgCarcass = isGorg ? killEffect as GorgCarcass : null;
+        bool facingLeft = VisuallyFlipped;
 
-        if (hasKey)
+        // GorgCarcass reads flip in its _Ready, which runs as soon as it enters the tree,
+        // so flip must be set BEFORE AddChild. It is true when facing left on screen.
+        if (gorgCarcass != null)
         {
-            hasKey = false;
-            Door.GetInstance()?.Close();
-            Key.GetInstance()?.BlackenUIElement();
+            gorgCarcass.flip = facingLeft;
         }
+
+        GetTree().CurrentScene.AddChild(killEffect);
+        killEffect.GlobalPosition = FeetPosition;
+
+        if (!isGorg)
+        {
+            Effect.OrientEffect(this, killEffect);
+        }
+
+        // The shader is only ever applied to the death effect.
+        Effect.ApplyMaterial(killEffect, sprite.Material);
     }
 
     /// <summary>
@@ -631,9 +800,15 @@ public partial class BasePlayerController : CharacterBody2D
         isLanded = false;
         groundStateInitialized = false;
         jumpBufferTimer = 0f;
+
         if (this is not Gorgonzola)
         {
             QueueFree();
+        }
+        else
+        {
+            // Ignored if already dead.
+            EnterOnce(idleState);
         }
     }
 
