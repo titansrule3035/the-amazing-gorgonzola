@@ -147,6 +147,7 @@ size = Vector2(32, 40)
 size = Vector2(32, 32)
 
 [node name="on_off_switch_master" type="Node2D" unique_id=1283040908]
+process_mode = 3
 script = ExtResource("1_41uos")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=919745402]

@@ -37,7 +37,8 @@ public partial class EditorItemObject : TextureRect
     [Export] public ItemType itemType;
 
     /// <summary>The scene to instantiate for non-tile items.</summary>
-    [Export] public PackedScene thisScene { get; set; }
+    [Export]
+    public PackedScene thisScene { get; set; }
 
     /// <summary>Extra offset (in pixels) added to the placement position. Only Y is used.</summary>
     [Export] public Vector2 cursorOffset = Vector2.Zero;
@@ -161,13 +162,16 @@ public partial class EditorItemObject : TextureRect
     {
         if (@event is InputEventMouseButton mouseEvent && mouseEvent.Pressed)
         {
-            if (mouseEvent.ButtonIndex == MouseButton.Left)
+            if (!disabled && !IsIdle)
             {
-                OnLeftClick();
-            }
-            else if (mouseEvent.ButtonIndex == MouseButton.Right)
-            {
-                OnRightClick();
+                if (mouseEvent.ButtonIndex == MouseButton.Left)
+                {
+                    OnLeftClick();
+                }
+                else if (mouseEvent.ButtonIndex == MouseButton.Right)
+                {
+                    OnRightClick();
+                }
             }
         }
     }
@@ -182,9 +186,11 @@ public partial class EditorItemObject : TextureRect
         UpdateTextures(Texture, FlipH, !selected);
     }
 
-    protected virtual void OnRightClick() { }
+    protected virtual void OnRightClick()
+    {
+    }
 
-    protected void SendDataToEditor(Dictionary<string, Variant> props) 
+    protected void SendDataToEditor(Dictionary<string, Variant> props)
     {
         EditorObject.GetInstance().SetCurrentItemProps(props);
     }
@@ -320,16 +326,17 @@ public partial class EditorItemObject : TextureRect
     // ------------------------------------------------------------------
 
     /// <summary>Name of the node under level_assets that placed instances are parented to.</summary>
-    public string GetGroupDestination() => itemType switch
-    {
-        ItemType.Clone => "clones",
-        ItemType.Enemy => "hazards", // change to "enemies" if enemies get their own container
-        ItemType.Hazard => "hazards",
-        ItemType.TileObj or ItemType.LevelMechanic => "level_mechanics",
-        ItemType.OnOff => "on_off_assets",
-        ItemType.NPC => "npcs",
-        _ => NoDestination()
-    };
+    public string GetGroupDestination() =>
+        itemType switch
+        {
+            ItemType.Clone => "clones",
+            ItemType.Enemy => "hazards", // change to "enemies" if enemies get their own container
+            ItemType.Hazard => "hazards",
+            ItemType.TileObj or ItemType.LevelMechanic => "level_mechanics",
+            ItemType.OnOff => "on_off_assets",
+            ItemType.NPC => "npcs",
+            _ => NoDestination()
+        };
 
     string NoDestination()
     {

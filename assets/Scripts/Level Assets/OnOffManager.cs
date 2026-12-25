@@ -23,6 +23,11 @@ public partial class OnOffManager : Node2D
         OnStateChanged?.Invoke(on);
     }
 
+    public static void ToggleState()
+    {
+        SetState(!on);
+    }
+
     public static void UpdateAllBlocks()
     {
         var nodes = OnOffSwitchMaster.GetInstance().GetParent().GetChildren();

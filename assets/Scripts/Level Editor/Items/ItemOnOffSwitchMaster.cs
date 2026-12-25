@@ -37,6 +37,11 @@ public partial class ItemOnOffSwitchMaster : EditorItemObject
         GetNode<AnimationPlayer>("TextureAnimationPlayer").Play(state ? "green" : "red");
     }
 
+    protected override void OnRightClick()
+    {
+        OnOffManager.ToggleState();
+    }
+
     public void RegisterMasterSwitch(OnOffSwitchMaster masterSwitch)
     {
         thisScene = normalSwitch;

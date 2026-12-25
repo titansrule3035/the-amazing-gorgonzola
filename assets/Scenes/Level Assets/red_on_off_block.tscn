@@ -143,6 +143,7 @@ animations = [{
 size = Vector2(32, 32)
 
 [node name="red_on_off_block" type="Node2D" unique_id=1697402141]
+process_mode = 3
 script = ExtResource("1_r0j76")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1284775789]

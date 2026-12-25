@@ -25,4 +25,9 @@ public partial class ItemRedOnOffBlock : EditorItemObject
     {
         OnOffManager.OnStateChanged -= OnStateChanged;
     }
+
+    protected override void OnRightClick()
+    {
+        OnOffManager.ToggleState();
+    }
 }
