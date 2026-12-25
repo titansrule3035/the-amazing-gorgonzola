@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dvqe3e3o1em4d"]
+
+[ext_resource type="PackedScene" uid="uid://beheqwali40kg" path="res://assets/Scenes/Level Editor/Items/item_template.tscn" id="1_mhgbd"]
+[ext_resource type="Texture2D" uid="uid://c7s0ogejj2yjq" path="res://assets/Sprites/World/World 1/world_1_tileset.png" id="2_qggkh"]
+[ext_resource type="Script" uid="uid://c0on5fyj6elx" path="res://assets/Scripts/Level Editor/Items/ItemSpike.cs" id="3_22vu2"]
+[ext_resource type="PackedScene" uid="uid://dv65cgaa385tt" path="res://assets/Scenes/Level Assets/Hazards/spike_up.tscn" id="4_s5tsn"]
+[ext_resource type="PackedScene" uid="uid://bv2ddx00m3f3w" path="res://assets/Scenes/Level Assets/Hazards/spike_right.tscn" id="5_0xq2g"]
+[ext_resource type="PackedScene" uid="uid://ca4kqof5r3uth" path="res://assets/Scenes/Level Assets/Hazards/spike_down.tscn" id="6_rtiwp"]
+[ext_resource type="PackedScene" uid="uid://cdjhcvnksu6fx" path="res://assets/Scenes/Level Assets/Hazards/spike_left.tscn" id="7_h4pjc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6eqmp"]
+atlas = ExtResource("2_qggkh")
+region = Rect2(384, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfbwr"]
+atlas = ExtResource("2_qggkh")
+region = Rect2(384, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4m7x"]
+atlas = ExtResource("2_qggkh")
+region = Rect2(384, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stm01"]
+atlas = ExtResource("2_qggkh")
+region = Rect2(384, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1u6k"]
+atlas = ExtResource("2_qggkh")
+region = Rect2(384, 256, 32, 32)
+
+[node name="ItemSpike" unique_id=1663939762 instance=ExtResource("1_mhgbd")]
+
+[node name="ItemTexture" parent="." index="0" unique_id=1896539650]
+texture = SubResource("AtlasTexture_6eqmp")
+script = ExtResource("3_22vu2")
+images = Array[Texture2D]([SubResource("AtlasTexture_tfbwr"), SubResource("AtlasTexture_v4m7x"), SubResource("AtlasTexture_stm01"), SubResource("AtlasTexture_w1u6k")])
+scenes = Array[PackedScene]([ExtResource("4_s5tsn"), ExtResource("5_0xq2g"), ExtResource("6_rtiwp"), ExtResource("7_h4pjc")])
+itemType = 0
+thisScene = ExtResource("4_s5tsn")
