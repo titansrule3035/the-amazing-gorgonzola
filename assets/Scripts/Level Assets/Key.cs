@@ -51,6 +51,7 @@ public partial class Key : Node2D
             GetTree().CurrentScene.GetNode<EditorGameManager>("editor/main/editor_game_manager").RegisterKey(this);
         }
     }
+
     private void OpenDoor()
     {
         var door = Door.GetInstance();
@@ -59,6 +60,7 @@ public partial class Key : Node2D
             door.Open();
         }
     }
+
     private void OnBodyEntered(Node2D body)
     {
         if (body is BasePlayerController)
@@ -70,6 +72,7 @@ public partial class Key : Node2D
             QueueFree();
         }
     }
+
     public override void _ExitTree()
     {
         if (displayInUI)

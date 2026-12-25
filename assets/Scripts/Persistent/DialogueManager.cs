@@ -17,7 +17,13 @@ public partial class DialogueManager : Node
     public bool useTriggerPersistant { get; set; }
     public DialogueTrigger dialogueTrigger { get; set; }
 
-    public enum DialogueMode { Script, Trigger, Null }
+    public enum DialogueMode
+    {
+        Script,
+        Trigger,
+        Null
+    }
+
     public DialogueMode currentDialogueMode { get; private set; } = DialogueMode.Null;
 
     public int dialogueNo { get; private set; }
@@ -80,6 +86,7 @@ public partial class DialogueManager : Node
     {
         StartDialogue(null, inkJson, null, null);
     }
+
     // Enter dialogue — Trigger mode
     public void EnterDialogueMode(DialogueTrigger dialogueTrigger, string inkJson, AudioStream audioClip)
     {
@@ -91,6 +98,7 @@ public partial class DialogueManager : Node
     {
         StartDialogue(dialogueTrigger, inkJson, audioClip, triggerArea);
     }
+
     private void StartDialogue(DialogueTrigger dialogueTrigger, string inkJson, AudioStream audioClip, Area2D triggerArea)
     {
         GlobalGameManager.GetInstance().canMove = false;
@@ -103,19 +111,23 @@ public partial class DialogueManager : Node
         {
             speechBlip.Stream = audioClip;
         }
+
         if (triggerArea != null)
         {
             useTriggerPersistant = true;
             triggerArea.Monitoring = false;
         }
+
         grabLine = true;
         if (dialogueTrigger != null)
         {
             this.dialogueTrigger = dialogueTrigger;
             currentDialogueMode = DialogueMode.Trigger;
         }
+
         ContinueStory();
     }
+
     private void ContinueStory()
     {
         dialogueArrow.Visible = false;
@@ -212,8 +224,7 @@ public partial class DialogueManager : Node
 
         foreach (string word in words)
         {
-            if (currentLineLength > 0 &&
-                currentLineLength + 1 + word.Length > lineLimit)
+            if (currentLineLength > 0 && currentLineLength + 1 + word.Length > lineLimit)
             {
                 result += "\n";
                 currentLineLength = 0;
@@ -237,6 +248,7 @@ public partial class DialogueManager : Node
         {
             return instance;
         }
+
         return null;
     }
 

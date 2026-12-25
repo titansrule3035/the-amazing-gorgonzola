@@ -4,22 +4,15 @@ using System;
 using System.Diagnostics;
 using System.Threading.Tasks.Dataflow;
 using Directions = MissileMorty.Directions;
+
 public partial class ItemMissileMortyLauncher : EditorItemObject
 {
     // If right clicked, MissileMortyLauncher will be instantiated with its direction set to left
     bool rightClicked = false;
 
-    string[] propNames = new string[]
-    {
-        "Direction"
-    };
-    
-    Dictionary<string, Variant> Properties = new()
-    {
-        {
-            "Direction", Variant.From(Directions.Right) 
-        }
-    };
+    string[] propNames = new string[] { "Direction" };
+
+    Dictionary<string, Variant> Properties = new() { { "Direction", Variant.From(Directions.Right) } };
 
     protected override void OnRightClick()
     {
@@ -36,6 +29,4 @@ public partial class ItemMissileMortyLauncher : EditorItemObject
 
         FlipH = rightClicked;
     }
-
-
 }

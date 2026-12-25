@@ -28,13 +28,14 @@ public partial class GorgCarcass : Node2D
 
     // Piece positions as laid out in the scene, and the mirrored layout used when flipped.
     private readonly Vector2[] defaultPositions = new Vector2[5];
+
     private static readonly Vector2[] flippedPositions =
     {
-        new(20.0f, -66.0f),  // gorg_hat
-        new(-2.0f, -23.0f),  // gorg_head
-        new(7.0f, -42.0f),   // gorg_torso
-        new(7.0f, -6.0f),    // gorg_leg_l
-        new(-14.0f, -16.0f)  // gorg_leg_r
+        new(20.0f, -66.0f), // gorg_hat
+        new(-2.0f, -23.0f), // gorg_head
+        new(7.0f, -42.0f), // gorg_torso
+        new(7.0f, -6.0f), // gorg_leg_l
+        new(-14.0f, -16.0f) // gorg_leg_r
     };
 
     // Randomness / launch ranges

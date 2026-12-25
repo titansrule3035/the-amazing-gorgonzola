@@ -20,11 +20,13 @@ public partial class Ui : Control
 
     private List<List<Color>> bgColors = new List<List<Color>>
     {
-        new List<Color> { 
+        new List<Color>
+        {
             Color.FromHtml("383852"), //enabled light
             Color.FromHtml("32324b") // enabled dark
         },
-        new List<Color> {
+        new List<Color>
+        {
             Color.FromHtml("545454"), //disabled light
             Color.FromHtml("4d4d4d") // disabled dark
         }
@@ -101,6 +103,7 @@ public partial class Ui : Control
             lastCursorMode = editor.currentCursorMode;
             editor.currentCursorMode = CursorMode.Mouse;
         }
+
         editor.canPlace = false;
         editor.hideCursor = true;
     }

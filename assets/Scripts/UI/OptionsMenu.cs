@@ -51,7 +51,7 @@ public partial class OptionsMenu : Control
 
     private void UpdateVolume(double value)
     {
-        Runtime.GetInstance().UpdateBusVolume("Master", (float) value);
+        Runtime.GetInstance().UpdateBusVolume("Master", (float)value);
     }
 
     public override void _Process(double delta)
@@ -93,7 +93,7 @@ public partial class OptionsMenu : Control
         {
             filterColor = new(color.R * 255, color.G * 255, color.B * 255, .5f);
         }
-        
+
         filter.SetPanelColor(filterColor);
     }
 }

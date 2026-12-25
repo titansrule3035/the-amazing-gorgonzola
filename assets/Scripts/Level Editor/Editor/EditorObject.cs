@@ -64,6 +64,7 @@ public partial class EditorObject : Node2D
 
     // A press and release closer together than this (in world pixels) counts as a click, not a drag.
     const float clickDragThreshold = 5f;
+
     // hotkeys
     const string undoAction = "undo";
     const string redoAction = "redo";
@@ -73,28 +74,18 @@ public partial class EditorObject : Node2D
     const string altAction = "alt";
 
     // Input action -> mode. Add a row here to bind a new hotkey.
-    static (string Action, CursorMode Mode, bool NeedsEditorActive)[] hotkeys =
-    {
-        ("mouse_mouse", CursorMode.Mouse, false),
-        ("mouse_move", CursorMode.Move, false),
-        ("mouse_select", CursorMode.Select, false),
-        ("mouse_place", CursorMode.Place, false),
-        ("mouse_eraser", CursorMode.Eraser, false),
-        ("mouse_copy", CursorMode.Copy, true),
-    };
+    static (string Action, CursorMode Mode, bool NeedsEditorActive)[] hotkeys = { ("mouse_mouse", CursorMode.Mouse, false), ("mouse_move", CursorMode.Move, false), ("mouse_select", CursorMode.Select, false), ("mouse_place", CursorMode.Place, false), ("mouse_eraser", CursorMode.Eraser, false), ("mouse_copy", CursorMode.Copy, true), };
 
     // ------------------------------------------------------------------
     // Exported / inspector state
     // ------------------------------------------------------------------
 
-    [ExportGroup("Debug")]
-    [Export] public Vector2 mouseGlobal;
+    [ExportGroup("Debug")] [Export] public Vector2 mouseGlobal;
     [Export] public Vector2 local;
     [Export] public Vector2I cell;
     [Export] public Vector2 snappedWorld; // world position of the CENTER of the hovered tile
 
-    [ExportGroup("Editor")]
-    [Export] public bool canPlace = false; // set by your UI: true while the mouse is over the level
+    [ExportGroup("Editor")] [Export] public bool canPlace = false; // set by your UI: true while the mouse is over the level
     [Export] public Node2D level;
     [Export] public PackedScene? currentItem;
     public Godot.Collections.Dictionary<string, Variant> currentItemProps = new();
@@ -210,6 +201,7 @@ public partial class EditorObject : Node2D
             {
                 return tool;
             }
+
             return null;
         }
     }
@@ -259,6 +251,7 @@ public partial class EditorObject : Node2D
         {
             return;
         }
+
         (GetTree().CurrentScene as Runtime)?.ApplyCursor(mode.ToString());
     }
 
@@ -280,6 +273,7 @@ public partial class EditorObject : Node2D
             QueueFree();
             return;
         }
+
         instance = this;
         cursorSprite = GetNode<Sprite2D>("Sprite");
         level = GetParent().GetNode<Node2D>("level");
@@ -295,6 +289,7 @@ public partial class EditorObject : Node2D
         {
             CreateFilterUi();
         }
+
         RegisterItemContextOptions();
         BuildTools();
         activeTool?.Enter();
@@ -319,6 +314,7 @@ public partial class EditorObject : Node2D
         {
             tool.OnEditorDeactivated();
         }
+
         pressedButton = MouseButton.None;
         selectionPressStarted = false;
     }
@@ -332,6 +328,7 @@ public partial class EditorObject : Node2D
             proceed();
             return;
         }
+
         OnSaveComplete = proceed;
         main.ui.quitMenu.SetMenuVisibility(true);
         main.ui.quitMenu.programMode = true;
@@ -357,10 +354,12 @@ public partial class EditorObject : Node2D
         {
             instance = null;
         }
+
         if (isDuplicate)
         {
             return;
         }
+
         if (history != null)
         {
             // Detach first: nobody downstream (UI, selection) should be told about a teardown.
@@ -368,6 +367,7 @@ public partial class EditorObject : Node2D
             // Frees any objects that are only kept alive by the undo stacks.
             history.Clear();
         }
+
         if (selection != null)
         {
             selection.Changed -= OnSelectionChanged;
@@ -382,6 +382,7 @@ public partial class EditorObject : Node2D
             wasActive = active;
             OnActiveChanged(active);
         }
+
         UpdateMouseCell();
         HandleModeHotkeys();
         HandleEditHotkeys();
@@ -391,6 +392,7 @@ public partial class EditorObject : Node2D
             hideCursor = true;
             return;
         }
+
         tool.UpdateCursor();
         if (active)
         {
@@ -411,6 +413,7 @@ public partial class EditorObject : Node2D
         {
             editorMain = GetTree().CurrentScene?.GetNodeOrNull<LevelEditorMain>(editorMainPath);
         }
+
         return editorMain;
     }
 
@@ -420,6 +423,7 @@ public partial class EditorObject : Node2D
         {
             return;
         }
+
         if (mouseButton.Pressed)
         {
             // Only track presses that the editor itself would act on (not clicks on its own UI or popups).
@@ -446,6 +450,7 @@ public partial class EditorObject : Node2D
         {
             return;
         }
+
         Vector2I releaseCell = WorldToCell(releasePos);
         bool clickedEmptySpace = ObjectsAtCell(releaseCell).Count == 0 && QueryObjectsAt(releasePos).Count == 0 && tileMap.GetCellSourceId(releaseCell) == -1;
         if (clickedEmptySpace)
@@ -468,17 +473,20 @@ public partial class EditorObject : Node2D
         {
             return true;
         }
+
         // A text field has focus: typing must not trigger shortcuts.
         Control? focused = GetViewport().GuiGetFocusOwner();
         if (focused is LineEdit or TextEdit)
         {
             return true;
         }
+
         // A popup or the context menu is open.
         if (contextMenu?.Menu.Visible ?? false)
         {
             return true;
         }
+
         return false;
     }
 
@@ -518,10 +526,12 @@ public partial class EditorObject : Node2D
         {
             Undo();
         }
+
         if (ActionJustPressed(redoAction) && ctrl && !shift && !alt)
         {
             Redo();
         }
+
         if (ActionJustPressed(deleteAction) && !ctrl && !shift && !alt)
         {
             DeleteSelection();
@@ -534,18 +544,22 @@ public partial class EditorObject : Node2D
         {
             return;
         }
+
         if (!canInteract)
         {
             return;
         }
+
         if (mode is CursorMode.Mouse or CursorMode.DragCamera)
         {
             return;
         }
+
         if (toolBusy)
         {
             return;
         }
+
         contextMenu?.Open();
         GetViewport().SetInputAsHandled();
     }
@@ -556,15 +570,18 @@ public partial class EditorObject : Node2D
         {
             overlay.Visible = active;
         }
+
         if (filterLayer != null)
         {
             filterLayer.Visible = active;
         }
+
         if (!active)
         {
             overOwnUi = false;
             activeTool?.OnEditorDeactivated();
         }
+
         RedrawOverlay();
     }
 
@@ -578,6 +595,7 @@ public partial class EditorObject : Node2D
         {
             return false;
         }
+
         int layers = tileMap.TileSet.GetPhysicsLayersCount();
         for (int i = 0; i < layers; i++)
         {
@@ -586,6 +604,7 @@ public partial class EditorObject : Node2D
                 return true;
             }
         }
+
         return false;
     }
 
@@ -616,6 +635,7 @@ public partial class EditorObject : Node2D
             {
                 continue;
             }
+
             if (InputMap.HasAction(action) && Input.IsActionJustPressed(action))
             {
                 // PLACEHOLDER: per-mode gatekeep, e.g. skip Place while no item is selected.
@@ -636,6 +656,7 @@ public partial class EditorObject : Node2D
             ctrlOverride = true;
             SwitchMode(CursorMode.Mouse);
         }
+
         if (!inputBlocked && Input.IsActionJustReleased("ctrl") && ctrlOverride)
         {
             ctrlOverride = false;
@@ -678,6 +699,7 @@ public partial class EditorObject : Node2D
         {
             return obj.GetMeta(metaCell).AsVector2I();
         }
+
         return WorldToCell(obj.GlobalPosition - halfTileDown);
     }
 
@@ -691,6 +713,7 @@ public partial class EditorObject : Node2D
         {
             return (EditorItemObject.ItemType)obj.GetMeta(metaType).AsInt32();
         }
+
         return obj.GetParent()?.Name.ToString() switch
         {
             "clones" => EditorItemObject.ItemType.Clone,
@@ -724,18 +747,14 @@ public partial class EditorObject : Node2D
                 list.Add(obj);
             }
         }
+
         return list;
     }
 
     /// <summary>Physics hits (areas and bodies) at a world position.</summary>
     public Godot.Collections.Array<Godot.Collections.Dictionary> QueryObjectsAt(Vector2 worldPos)
     {
-        var query = new PhysicsPointQueryParameters2D
-        {
-            Position = worldPos,
-            CollideWithAreas = true,
-            CollideWithBodies = true
-        };
+        var query = new PhysicsPointQueryParameters2D { Position = worldPos, CollideWithAreas = true, CollideWithBodies = true };
         return GetWorld2D().DirectSpaceState.IntersectPoint(query);
     }
 
@@ -747,6 +766,7 @@ public partial class EditorObject : Node2D
         {
             return objectHere || tileMap.GetCellSourceId(cell) != -1 || QueryObjectsAt(snappedWorld).Count > 0;
         }
+
         return objectHere || CellHasCollider(cell) || QueryObjectsAt(snappedWorld).Count > 0;
     }
 
@@ -768,8 +788,7 @@ public partial class EditorObject : Node2D
             FilterMode.Clones => type == EditorItemObject.ItemType.Clone,
             FilterMode.Enemies => type == EditorItemObject.ItemType.Enemy,
             FilterMode.Hazards => type == EditorItemObject.ItemType.Hazard,
-            FilterMode.LevelMechanics => type is EditorItemObject.ItemType.LevelMechanic
-                or EditorItemObject.ItemType.TileObj,
+            FilterMode.LevelMechanics => type is EditorItemObject.ItemType.LevelMechanic or EditorItemObject.ItemType.TileObj,
             FilterMode.OnOff => type == EditorItemObject.ItemType.OnOff,
             FilterMode.NPCs => type == EditorItemObject.ItemType.NPC,
             _ => true
@@ -781,18 +800,19 @@ public partial class EditorObject : Node2D
         currentFilterMode = newFilter;
     }
 
-    static string FilterLabel(FilterMode filterMode) => filterMode switch
-    {
-        FilterMode.All => "All",
-        FilterMode.Clones => "Clones",
-        FilterMode.Enemies => "Enemies",
-        FilterMode.Hazards => "Hazards",
-        FilterMode.Tiles => "Tiles",
-        FilterMode.LevelMechanics => "Level Mechanics",
-        FilterMode.OnOff => "On/Off Blocks",
-        FilterMode.NPCs => "NPCs",
-        _ => filterMode.ToString()
-    };
+    static string FilterLabel(FilterMode filterMode) =>
+        filterMode switch
+        {
+            FilterMode.All => "All",
+            FilterMode.Clones => "Clones",
+            FilterMode.Enemies => "Enemies",
+            FilterMode.Hazards => "Hazards",
+            FilterMode.Tiles => "Tiles",
+            FilterMode.LevelMechanics => "Level Mechanics",
+            FilterMode.OnOff => "On/Off Blocks",
+            FilterMode.NPCs => "NPCs",
+            _ => filterMode.ToString()
+        };
 
     // ------------------------------------------------------------------
     // Actions (all undoable)
@@ -820,6 +840,7 @@ public partial class EditorObject : Node2D
         {
             return;
         }
+
         bool placed = itemType == EditorItemObject.ItemType.Tile ? PlaceTile() : PlaceObject();
         if (placed)
         {
@@ -836,12 +857,14 @@ public partial class EditorObject : Node2D
         {
             return PlaceAutotile(cell, terrain.Value.Set, terrain.Value.Terrain);
         }
+
         TileSnapshot before = TileSnapshot.Capture(tileMap, cell);
         var after = new TileSnapshot(tile.tileID, atlas, 0);
         if (before == after)
         {
             return false;
         }
+
         var command = new TileChangeCommand(tileMap);
         command.Set(cell, before, after);
         history.Execute(command);
@@ -854,18 +877,21 @@ public partial class EditorObject : Node2D
         {
             return false;
         }
+
         string destination = itemObject!.GetGroupDestination();
         if (string.IsNullOrEmpty(destination))
         {
             // An empty path would resolve to level_assets itself and drop the object in the wrong container.
             return false;
         }
+
         Node2D? parent = GetTree().CurrentScene.GetNodeOrNull<Node2D>($"{editorMainPath}/{levelRoot}/{destination}");
         if (parent == null)
         {
             GD.PushWarning($"Can't place item: no node at {editorMainPath}/{levelRoot}/{destination}");
             return false;
         }
+
         Node2D node = currentItem.Instantiate<Node2D>();
         node.AddToGroup(placeableGroup);
         node.SetMeta(metaCell, cell);
@@ -877,6 +903,7 @@ public partial class EditorObject : Node2D
         {
             Runtime.GetInstance().LoadPropsFromData(ref node, currentItemProps);
         }
+
         history.Execute(ObjectAttachCommand.Add(parent, node, globalPos));
         return true;
     }
@@ -894,7 +921,7 @@ public partial class EditorObject : Node2D
         foreach (var result in QueryObjectsAt(worldPos))
         {
             Node? current = result["collider"].As<Node>();
-            
+
             while (current != null)
             {
                 if (current.IsInGroup(placeableGroup))
@@ -903,26 +930,31 @@ public partial class EditorObject : Node2D
                     {
                         victims.Add(obj);
                     }
+
                     break;
                 }
+
                 current = current.GetParent();
             }
         }
-        
+
         if (victims.Count > 0)
         {
             history.Execute(ObjectAttachCommand.Remove(victims));
             return true;
         }
+
         if (!allowTile)
         {
             return false;
         }
+
         TileChangeCommand? tileCommand = BuildEraseCommand(new[] { targetCell });
         if (tileCommand != null)
         {
             history.Execute(tileCommand);
         }
+
         return false;
     }
 
@@ -933,6 +965,7 @@ public partial class EditorObject : Node2D
         {
             return;
         }
+
         List<Vector2I> tiles = selection.tiles.ToList();
         List<Node2D> objects = selection.objects.Where(GodotObject.IsInstanceValid).ToList();
         var commands = new List<EditorCommand>();
@@ -944,16 +977,19 @@ public partial class EditorObject : Node2D
                 commands.Add(tileCommand);
             }
         }
+
         if (objects.Count > 0)
         {
             commands.Add(ObjectAttachCommand.Remove(objects));
         }
+
         if (commands.Count == 0)
         {
             // Only freed objects were selected. Nothing to delete, but don't leave a stale selection behind.
             selection.Clear();
             return;
         }
+
         var composite = new CompositeCommand(commands);
         // Undo brings the selection back along with the items.
         composite.OnApplied = undo =>
@@ -1027,6 +1063,7 @@ public partial class EditorObject : Node2D
         {
             return;
         }
+
         var tileFill = new Color(0.3f, 0.6f, 1f, 0.18f);
         var tileLine = new Color(0.3f, 0.6f, 1f, 0.9f);
         var objectLine = new Color(1f, 0.7f, 0.2f, 0.95f);
@@ -1036,14 +1073,17 @@ public partial class EditorObject : Node2D
             overlay.DrawRect(rect, tileFill, filled: true);
             overlay.DrawRect(rect, tileLine, filled: false, width: 1f);
         }
+
         foreach (Node2D obj in selection.objects)
         {
             if (!GodotObject.IsInstanceValid(obj))
             {
                 continue;
             }
+
             overlay.DrawRect(CellRect(GetObjectCell(obj)), objectLine, filled: false, width: 1.5f);
         }
+
         activeTool?.Draw(overlay);
     }
 
@@ -1076,6 +1116,7 @@ public partial class EditorObject : Node2D
         {
             option.AddItem(FilterLabel(filterMode), (int)filterMode);
         }
+
         option.Selected = option.GetItemIndex((int)filter);
         option.ItemSelected += index => SetFilterMode((FilterMode)option.GetItemId((int)index));
         option.GetPopup().VisibilityChanged += MarkUiInteraction;
@@ -1097,6 +1138,7 @@ public partial class EditorObject : Node2D
         {
             return;
         }
+
         int index = filterOption.GetItemIndex((int)filter);
         if (filterOption.Selected != index)
         {
@@ -1115,6 +1157,7 @@ public partial class EditorObject : Node2D
         {
             return;
         }
+
         itemObject = editorItem;
         itemType = editorItem.itemType;
         if (editorItem.itemType == EditorItemObject.ItemType.Tile)
@@ -1131,6 +1174,7 @@ public partial class EditorObject : Node2D
             cursorSprite.Material = editorItem.itemType == EditorItemObject.ItemType.Clone ? editorItem.Material : null;
             SetCurrentScene(editorItem.thisScene);
         }
+
         cursorSprite.Modulate = new Color(1, 1, 1, 0.5f);
     }
 
@@ -1175,6 +1219,7 @@ public partial class EditorObject : Node2D
         currentTile = null;
         currentItem = newScene;
     }
+
     public void SetCurrentItemProps(Godot.Collections.Dictionary<string, Variant> props)
     {
         currentItemProps = props;

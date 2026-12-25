@@ -27,6 +27,7 @@ public partial class DebugConsole : Control
             DebugManager.Log($"DebugConsole instance already exists. Deleting this one...", "DebugConsole");
             QueueFree();
         }
+
         content = GetNode<ScrollContainer>("scroll_container");
 
         log = content.GetNode<RichTextLabel>("log");
@@ -106,6 +107,7 @@ public partial class DebugConsole : Control
         {
             SetEditorInputRestriction(false);
         }
+
         instance = null;
 
         LogRead -= OnLogRead;

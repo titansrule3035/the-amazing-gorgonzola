@@ -1,12 +1,15 @@
 using Godot;
 using System;
 using System.Threading.Tasks;
+
 [GlobalClass]
 [Icon("res://assets/Sprites/Program/icon.svg")]
 public partial class LevelGroup : Resource
 {
     [Export] public PackedScene Scene { get; set; }
-    [Export(PropertyHint.File, "*.taglevel")] public Godot.Collections.Array<string> TagLevels { get; set; } = new();
+
+    [Export(PropertyHint.File, "*.taglevel")]
+    public Godot.Collections.Array<string> TagLevels { get; set; } = new();
 
     public bool HasTAGLEVELs()
     {
@@ -24,6 +27,7 @@ public partial class LevelGroup : Resource
         {
             DebugManager.Log(new ArgumentOutOfRangeException(nameof(index), "Index is out of range."), "LevelGroup", true);
         }
+
         return TagLevels[index].GetFile().GetBaseName();
     }
 }

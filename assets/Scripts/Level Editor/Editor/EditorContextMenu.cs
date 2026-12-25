@@ -88,11 +88,17 @@ public sealed class EditorContextMenuBuilder
     {
         var targets = SelectedOfSameType.ToList();
 
-        AddUndoable(
-            label,
-            () => { foreach (var n in targets) if (GodotObject.IsInstanceValid(n)) doOne(n); },
-            () => { foreach (var n in targets) if (GodotObject.IsInstanceValid(n)) undoOne(n); },
-            disabled);
+        AddUndoable(label, () =>
+        {
+            foreach (var n in targets)
+                if (GodotObject.IsInstanceValid(n))
+                    doOne(n);
+        }, () =>
+        {
+            foreach (var n in targets)
+                if (GodotObject.IsInstanceValid(n))
+                    undoOne(n);
+        }, disabled);
     }
 }
 

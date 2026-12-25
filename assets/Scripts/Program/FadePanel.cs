@@ -151,6 +151,7 @@ public partial class FadePanel : Control
             {
                 OnFadeIn?.Invoke();
             }
+
             colorRect.Visible = false;
         };
     }

@@ -68,10 +68,7 @@ internal class SettingsData
 
             property.SetValue(data, value);
 
-            string updatedJson = Json.JsonSerializer.Serialize(data, new Json.JsonSerializerOptions
-            {
-                WriteIndented = true
-            });
+            string updatedJson = Json.JsonSerializer.Serialize(data, new Json.JsonSerializerOptions { WriteIndented = true });
 
             using var file = FileAccess.Open(path, FileAccess.ModeFlags.Write);
 

@@ -39,6 +39,7 @@ public sealed class TileEditRecorder
         {
             command.Set(cell, snapshot, TileSnapshot.Capture(map, cell));
         }
+
         return command.IsEmpty ? null : command;
     }
 }
@@ -82,17 +83,20 @@ public partial class EditorObject
             AutotileLog($"source {sourceId} is not an atlas source, so this is a plain tile.");
             return null;
         }
+
         if (!source.HasTile(atlas))
         {
             AutotileLog($"source {sourceId} has no tile at atlas {atlas}, so this is a plain tile.");
             return null;
         }
+
         TileData? data = source.GetTileData(atlas, 0);
         if (data == null || data.TerrainSet < 0 || data.Terrain < 0)
         {
             AutotileLog($"tile {atlas} in source {sourceId} has no terrain (set {data?.TerrainSet}, terrain {data?.Terrain}), so this is a plain tile.");
             return null;
         }
+
         AutotileLog($"tile {atlas} in source {sourceId} uses terrain set {data.TerrainSet}, terrain {data.Terrain}.");
         return (data.TerrainSet, data.Terrain);
     }
@@ -111,6 +115,7 @@ public partial class EditorObject
             AutotileLog($"nothing changed at {target}. The TileSet has {tileMap.TileSet.GetTerrainSetsCount()} terrain set(s). Check the peering bits.");
             return false;
         }
+
         AutotileLog($"placed terrain {terrain} at {target}: {command.cellCount} cell(s) changed.");
         history.Execute(command);
         return true;
@@ -132,17 +137,20 @@ public partial class EditorObject
                 targets.Add(c);
             }
         }
+
         // Cheap exit: the eraser calls this every frame, mostly over empty cells.
         if (targets.Count == 0)
         {
             return null;
         }
+
         return RecordTileEdit(targets, recorder =>
         {
             foreach (Vector2I c in targets)
             {
                 tileMap.EraseCell(c);
             }
+
             Settle(recorder, targets);
         });
     }
@@ -166,10 +174,12 @@ public partial class EditorObject
             {
                 tileMap.EraseCell(c);
             }
+
             for (int i = 0; i < sources.Count; i++)
             {
                 moved[i].ApplyTo(tileMap, destinations[i]);
             }
+
             Settle(recorder, touched);
         });
     }
@@ -209,6 +219,7 @@ public partial class EditorObject
             {
                 beforePass[c] = TileSnapshot.Capture(tileMap, c);
             }
+
             Retile(work);
             var changed = new List<Vector2I>();
             foreach (Vector2I c in watched)
@@ -218,9 +229,11 @@ public partial class EditorObject
                     changed.Add(c);
                 }
             }
+
             AutotileLog($"settle pass {pass}: {changed.Count} cell(s) changed.");
             work = CellsAround(changed);
         }
+
         if (work.Count > 0)
         {
             AutotileLog($"settle stopped at the pass limit ({maxSettlePasses}). Some tiles may still be flipping.");
@@ -238,14 +251,17 @@ public partial class EditorObject
             {
                 continue;
             }
+
             var key = (data.TerrainSet, data.Terrain);
             if (!groups.TryGetValue(key, out Godot.Collections.Array<Vector2I>? list))
             {
                 list = new Godot.Collections.Array<Vector2I>();
                 groups[key] = list;
             }
+
             list.Add(c);
         }
+
         foreach (var (key, list) in groups)
         {
             tileMap.SetCellsTerrainConnect(list, key.Set, key.Terrain);
@@ -266,6 +282,7 @@ public partial class EditorObject
                 }
             }
         }
+
         return around;
     }
 }

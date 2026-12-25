@@ -9,7 +9,6 @@ using static System.Runtime.CompilerServices.RuntimeHelpers;
 
 public static partial class DebugManager
 {
-
     public static bool debug = false;
     public static bool debugConsoleActive = false;
 
@@ -21,16 +20,11 @@ public static partial class DebugManager
     public static DebugCommand HELP;
     public static DebugCommand CLEAR_CONSOLE;
     public static List<DebugCommandBase> commandList;
+
     public static void BuildCommands()
     {
-        LOG = new DebugCommand<string>("log", "Logs a string into the console.", "log <string>", (s) =>
-        {
-            Log(s, "User");
-        });
-        DUMP_LOG = new DebugCommand<string>("dump_log", "Logs a string into the console and dumps it into your documents folder.", "dump_log <string>", (s) =>
-        {
-            Log(s, "User", true);
-        });
+        LOG = new DebugCommand<string>("log", "Logs a string into the console.", "log <string>", (s) => { Log(s, "User"); });
+        DUMP_LOG = new DebugCommand<string>("dump_log", "Logs a string into the console and dumps it into your documents folder.", "dump_log <string>", (s) => { Log(s, "User", true); });
         GOTO_LEVEL = new DebugCommand<int, int>("goto_level", "Allows you to game levels from a given group and TAGLevel index.", "goto_level <group_group> <TAGLevelIndex>", (groupIndex, TAGLevelIndex) =>
         {
             if (!Runtime.editorMode)
@@ -79,17 +73,17 @@ public static partial class DebugManager
             writer.WriteLine("");
             writer.Close();
             DebugConsole.ReadLog();
-
         });
         // register commands into a list for easy access
-        commandList = new List<DebugCommandBase> {
-      LOG,
-      DUMP_LOG,
-      GOTO_LEVEL,
-      LOAD_CACHED_LEVEL,
-      HELP,
-      CLEAR_CONSOLE
-    };
+        commandList = new List<DebugCommandBase>
+        {
+            LOG,
+            DUMP_LOG,
+            GOTO_LEVEL,
+            LOAD_CACHED_LEVEL,
+            HELP,
+            CLEAR_CONSOLE
+        };
     }
 
     public static void ToggleDebug()
@@ -103,6 +97,7 @@ public static partial class DebugManager
             debug = true;
         }
     }
+
     public static void ToggleDebugConsole()
     {
         DebugConsole.GetInstance().SetActive(true);
@@ -191,13 +186,13 @@ public static partial class DebugManager
     }
 
 
-
     public static string GetCurrentDateTimeFormatted()
     {
         DateTime now = DateTime.Now;
         string formattedDateTime = now.ToString("dd-MM-yyyy_HH-mmss");
         return formattedDateTime;
     }
+
     public static void Log(object input, bool dumpLog = false)
     {
         StackFrame callStack = new(1, true);
@@ -224,6 +219,7 @@ public static partial class DebugManager
         {
             message = (error ? "◀" : "◁") + $"{owner}" + (error ? "▶" : "▷") + $": {input}";
         }
+
         CollectDebugMessage(message);
 
         if (dumpLog)

@@ -139,6 +139,7 @@ public partial class LevelEditorMain : Node2D
             GetWindow().Title = lastWindowTitle;
         }
     }
+
     void OnGameStart()
     {
         storedMode = editorObject.currentCursorMode;

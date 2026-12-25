@@ -22,8 +22,10 @@ public sealed class EditorHistory
     // --- dirty tracking ---
     // Top of the undo stack at the last save (null = empty stack).
     EditorCommand? savedCommand;
+
     // The saved state can no longer be reached through undo/redo.
     bool cannotAccess;
+
     // Changes made outside the history (level name, settings, etc).
     bool externallyDirty;
     bool wasDirty;
@@ -81,6 +83,7 @@ public sealed class EditorHistory
         {
             return;
         }
+
         command.Do();
         Record(command);
         NotifyChanged();
@@ -102,10 +105,12 @@ public sealed class EditorHistory
         {
             return;
         }
+
         if (--groupDepth > 0)
         {
             return;
         }
+
         List<EditorCommand>? commands = group;
         group = null;
         if (commands == null || commands.Count == 0)
@@ -113,6 +118,7 @@ public sealed class EditorHistory
             NotifyChanged();
             return;
         }
+
         Push(commands.Count == 1 ? commands[0] : new CompositeCommand(commands));
         NotifyChanged();
     }
@@ -124,6 +130,7 @@ public sealed class EditorHistory
         {
             return false;
         }
+
         EditorCommand command = undos[^1];
         undos.RemoveAt(undos.Count - 1);
         command.Undo();
@@ -139,6 +146,7 @@ public sealed class EditorHistory
         {
             return false;
         }
+
         EditorCommand command = redos[^1];
         redos.RemoveAt(redos.Count - 1);
         command.Do();
@@ -154,10 +162,12 @@ public sealed class EditorHistory
         {
             command.Dispose();
         }
+
         foreach (EditorCommand command in redos)
         {
             command.Dispose();
         }
+
         // Commands of a group that is still open would otherwise leak (and any detached nodes never get freed).
         if (group != null)
         {
@@ -166,6 +176,7 @@ public sealed class EditorHistory
                 command.Dispose();
             }
         }
+
         undos.Clear();
         redos.Clear();
         group = null;
@@ -183,6 +194,7 @@ public sealed class EditorHistory
             group.Add(command);
             return;
         }
+
         Push(command);
     }
 
@@ -194,10 +206,12 @@ public sealed class EditorHistory
             savedCommand = null;
             cannotAccess = true;
         }
+
         foreach (EditorCommand redo in redos)
         {
             redo.Dispose();
         }
+
         redos.Clear();
         undos.Add(command);
         while (undos.Count > maxSteps)
@@ -210,6 +224,7 @@ public sealed class EditorHistory
                 savedCommand = null;
                 cannotAccess = true;
             }
+
             oldest.Dispose();
             undos.RemoveAt(0);
         }
@@ -223,6 +238,7 @@ public sealed class EditorHistory
         {
             return;
         }
+
         wasDirty = now;
         DirtyChanged?.Invoke(now);
     }
@@ -324,11 +340,13 @@ public sealed class TileChangeCommand : EditorCommand
         {
             before = existing.Before;
         }
+
         if (before == after)
         {
             cells.Remove(cell);
             return;
         }
+
         cells[cell] = (before, after);
     }
 
@@ -396,14 +414,10 @@ public sealed class ObjectAttachCommand : EditorCommand
             {
                 continue;
             }
-            command.entries.Add(new Entry
-            {
-                Node = node,
-                Parent = parent,
-                GlobalPos = node.GlobalPosition,
-                Index = node.GetIndex()
-            });
+
+            command.entries.Add(new Entry { Node = node, Parent = parent, GlobalPos = node.GlobalPosition, Index = node.GetIndex() });
         }
+
         return command;
     }
 
@@ -441,12 +455,15 @@ public sealed class ObjectAttachCommand : EditorCommand
             {
                 continue;
             }
+
             if (entry.Node.GetParent() != null)
             {
                 continue;
             }
+
             ordered.Add(entry);
         }
+
         ordered.Sort((a, b) => a.Index.CompareTo(b.Index));
         foreach (Entry entry in ordered)
         {
@@ -455,6 +472,7 @@ public sealed class ObjectAttachCommand : EditorCommand
             {
                 entry.Parent.MoveChild(entry.Node, entry.Index);
             }
+
             // Set after AddChild so the parent's own transform is taken into account.
             entry.Node.GlobalPosition = entry.GlobalPos;
         }
@@ -470,8 +488,10 @@ public sealed class ObjectAttachCommand : EditorCommand
             {
                 continue;
             }
+
             ordered.Add(entry);
         }
+
         ordered.Sort((a, b) => b.Node.GetIndex().CompareTo(a.Node.GetIndex()));
         foreach (Entry entry in ordered)
         {
@@ -532,6 +552,7 @@ public sealed class ObjectMoveCommand : EditorCommand
         {
             return;
         }
+
         node.SetMeta(EditorObject.metaCell, cell);
         // A detached node (deleted, then history replayed in a different order) is not in the tree,
         // and setting GlobalPosition on it raises an engine error.
@@ -539,6 +560,7 @@ public sealed class ObjectMoveCommand : EditorCommand
         {
             return;
         }
+
         node.GlobalPosition = position;
     }
 }

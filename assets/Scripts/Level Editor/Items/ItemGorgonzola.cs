@@ -24,7 +24,6 @@ public partial class ItemGorgonzola : EditorItemObject
                 EnableItem();
             }
         }
-
     }
 
     public override void _ExitTree()

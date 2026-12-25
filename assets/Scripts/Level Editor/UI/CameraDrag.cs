@@ -26,6 +26,7 @@ public partial class CameraDrag : Camera2D
 
         base._Ready();
     }
+
     public override void _Process(double delta)
     {
         EditorObject editorObject = GetTree().CurrentScene.GetNode<EditorObject>("editor/main/EditorObject");
@@ -141,17 +142,11 @@ public partial class CameraDrag : Camera2D
     {
         return instance;
     }
+
     private void ClampToBounds()
     {
         Vector2 halfView = GetViewportRect().Size * Zoom * 0.5f;
 
-        Position = new Vector2(
-            Mathf.Clamp(Position.X,
-                LimitLeft + halfView.X,
-                LimitRight - halfView.X),
-            Mathf.Clamp(Position.Y,
-                LimitTop + halfView.Y,
-                LimitBottom - halfView.Y)
-        );
+        Position = new Vector2(Mathf.Clamp(Position.X, LimitLeft + halfView.X, LimitRight - halfView.X), Mathf.Clamp(Position.Y, LimitTop + halfView.Y, LimitBottom - halfView.Y));
     }
 }

@@ -12,10 +12,10 @@ public partial class ShadowClone : BasePlayerController
     [Export] private new int delayMs = 1500;
 
     // --- Chase settings ---
-    [Export] public int ChaseDelayMs = 750;          // how far behind Gorgonzola's trail this clone runs
-    [Export] public float StopDistanceX = 6f;        // horizontal deadzone to avoid jitter
-    [Export] public float JumpIfTargetAbove = 40f;   // jump when the delayed point is this much higher
-    [Export] public float JumpCooldown = 0.3f;       // minimum time between chase jumps
+    [Export] public int ChaseDelayMs = 750; // how far behind Gorgonzola's trail this clone runs
+    [Export] public float StopDistanceX = 6f; // horizontal deadzone to avoid jitter
+    [Export] public float JumpIfTargetAbove = 40f; // jump when the delayed point is this much higher
+    [Export] public float JumpCooldown = 0.3f; // minimum time between chase jumps
 
     private Area2D localKillZone;
 
@@ -106,12 +106,7 @@ public partial class ShadowClone : BasePlayerController
     private void ProcessInputReplayMode()
     {
         // 1. Record the live input (same sources as DefaultClone)
-        inputQueue.Enqueue(new InputSample
-        {
-            Time = elapsed,
-            Direction = !DebugConsole.focusedOnConsole ? Input.GetAxis("move_left", "move_right") : 0,
-            Jump = !DebugConsole.focusedOnConsole && Input.IsActionJustPressed("jump")
-        });
+        inputQueue.Enqueue(new InputSample { Time = elapsed, Direction = !DebugConsole.focusedOnConsole ? Input.GetAxis("move_left", "move_right") : 0, Jump = !DebugConsole.focusedOnConsole && Input.IsActionJustPressed("jump") });
 
         // 2. Release every sample that is now at least `delayMs` old
         float delaySeconds = delayMs / 1000f;
@@ -153,11 +148,7 @@ public partial class ShadowClone : BasePlayerController
     {
         if (target != null)
         {
-            history.Enqueue(new PositionSample
-            {
-                Time = elapsed,
-                Position = target.GlobalPosition
-            });
+            history.Enqueue(new PositionSample { Time = elapsed, Position = target.GlobalPosition });
         }
 
         float delaySeconds = ChaseDelayMs / 1000f;
@@ -211,6 +202,7 @@ public partial class ShadowClone : BasePlayerController
         {
             return;
         }
+
         findTargetTimer = 0.25f;
 
         Node parent = GetParent();

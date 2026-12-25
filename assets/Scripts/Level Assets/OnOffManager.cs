@@ -6,6 +6,7 @@ public partial class OnOffManager : Node2D
 {
     // Current state
     public static bool on = false;
+
     // Event raised when the state changes
     public static Action<bool> OnStateChanged;
 

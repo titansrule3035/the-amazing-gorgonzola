@@ -12,7 +12,7 @@ public partial class ShadowCloneSpawn : Node2D
     {
         animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
         animationPlayer.AnimationFinished += SpawnShadowClone;
-        
+
         if (GetTree().Paused)
         {
             animationPlayer.Play("wait");
@@ -29,7 +29,7 @@ public partial class ShadowCloneSpawn : Node2D
         if (!startedSpawning)
         {
             startedSpawning = true;
-            
+
             animationPlayer.Play("spawn");
         }
     }

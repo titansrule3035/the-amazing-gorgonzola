@@ -51,7 +51,6 @@ public partial class EditorGameManager : Node2D
         instance = this;
 
         await WaitForGameLoaded();
-
     }
 
     public override void _Process(double delta)
@@ -91,6 +90,7 @@ public partial class EditorGameManager : Node2D
         {
             i--;
         }
+
         return name[..i];
     }
 

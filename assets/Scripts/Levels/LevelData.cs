@@ -37,9 +37,7 @@ public class LevelData
         string r1 = binary1.ToString();
 
         // Binary string -> Base64
-        string r2 = Convert.ToBase64String(
-            Encoding.UTF8.GetBytes(r1)
-        );
+        string r2 = Convert.ToBase64String(Encoding.UTF8.GetBytes(r1));
 
         // Base64 -> binary string
         byte[] base64Bytes = Encoding.UTF8.GetBytes(r2);
@@ -68,9 +66,7 @@ public class LevelData
         string base64 = Encoding.UTF8.GetString(base64Bytes);
 
         // Base64 -> binary string
-        string binaryString = Encoding.UTF8.GetString(
-            Convert.FromBase64String(base64)
-        );
+        string binaryString = Encoding.UTF8.GetString(Convert.FromBase64String(base64));
 
         // Binary string -> UTF8 bytes
         byte[] utf8Bytes = new byte[binaryString.Length / 8];
@@ -132,7 +128,7 @@ public class LevelData
                 DebugManager.Log($"Property '{propName}' does not exist in {Type}'s Object Data.", "LevelDataService", true, true);
                 return false;
             }
-            
+
             if (prop.VariantType != Variant.From(default(T)).VariantType)
             {
                 DebugManager.Log($"Property '{propName}' is not of type {typeof(T).Name}.", "LevelDataService", true, true);

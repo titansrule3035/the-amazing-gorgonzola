@@ -150,6 +150,7 @@ public class PlaceTool : EditorTool
         {
             editor.ClearEditorItem();
         }
+
         // Origin sits at the BOTTOM of the hovered tile; the sprite is lifted by half
         // its height so non-tile objects stand on the bottom edge.
         float offset = editor.cursorSprite.Texture != null ? editor.cursorSprite.GetRect().Size.Y / 2f : 0f;
@@ -165,23 +166,28 @@ public class PlaceTool : EditorTool
             lastPlacedCell = noCell;
             return;
         }
+
         if (!editor.hasPlaceableItem)
         {
             return;
         }
+
         if (editor.cell == lastPlacedCell)
         {
             return;
         }
+
         if (editor.IsHoveredCellBlocked())
         {
             return;
         }
+
         if (!stroke)
         {
             editor.history.BeginGroup();
             stroke = true;
         }
+
         lastPlacedCell = editor.cell;
 
         editor.PlaceCurrentItem();
@@ -193,6 +199,7 @@ public class PlaceTool : EditorTool
         {
             return;
         }
+
         editor.history.EndGroup();
         stroke = false;
     }
@@ -251,16 +258,19 @@ public class EraserTool : EditorTool
             EndStroke();
             return;
         }
+
         if (!stroke)
         {
             editor.history.BeginGroup();
             stroke = true;
         }
+
         if (editor.cell != objectErasedCell)
         {
             // Left the cell where an object was just erased, so its tile is fair game again.
             objectErasedCell = noCell;
         }
+
         // Query at the raw mouse position (not the cell center) so anything visibly under the pointer is hit.
         bool removedObject = editor.EraseAt(editor.cell, editor.mouseGlobal, objectErasedCell != editor.cell);
         if (removedObject)
@@ -276,6 +286,7 @@ public class EraserTool : EditorTool
         {
             return;
         }
+
         editor.history.EndGroup();
         stroke = false;
     }
@@ -307,12 +318,14 @@ public class SelectTool : EditorTool
     public override bool isBusy => dragging;
 
     public override bool allowCtrlMouseOverride => false;
+
     public override void Exit()
     {
         if (!dragging)
         {
             return;
         }
+
         dragging = false;
         editor.RedrawOverlay();
     }
@@ -328,18 +341,22 @@ public class SelectTool : EditorTool
                 dragging = true;
                 editor.RedrawOverlay();
             }
+
             return;
         }
+
         if (!editor.inputBlocked && Input.IsActionJustPressed("ui_cancel"))
         {
             Exit();
             return;
         }
+
         if (end != editor.cell)
         {
             end = editor.cell;
             editor.RedrawOverlay();
         }
+
         if (!editor.inputBlocked && !Input.IsActionPressed("mb_left"))
         {
             dragging = false;
@@ -354,6 +371,7 @@ public class SelectTool : EditorTool
         {
             return;
         }
+
         var min = new Vector2I(Math.Min(start.X, end.X), Math.Min(start.Y, end.Y));
         var max = new Vector2I(Math.Max(start.X, end.X), Math.Max(start.Y, end.Y));
         Rect2 rect = editor.CellRect(min).Merge(editor.CellRect(max));
@@ -409,13 +427,16 @@ public class MoveTool : EditorTool
             {
                 Begin();
             }
+
             return;
         }
+
         if (!editor.inputBlocked && Input.IsActionJustPressed("ui_cancel"))
         {
             Cancel();
             return;
         }
+
         Vector2I newDelta = editor.cell - grabCell;
         bool nowValid = newDelta == Vector2I.Zero || editor.selection.CanMoveSelection(newDelta, otherObjectCells);
         if (newDelta != moveDelta || nowValid != valid)
@@ -424,12 +445,14 @@ public class MoveTool : EditorTool
             valid = nowValid;
             editor.RedrawOverlay();
         }
+
         if (!editor.inputBlocked && !Input.IsActionPressed("mb_left"))
         {
             if (moveDelta != Vector2I.Zero && valid)
             {
                 editor.selection.TryMove(moveDelta);
             }
+
             Cancel();
         }
     }
@@ -444,8 +467,10 @@ public class MoveTool : EditorTool
             {
                 return;
             }
+
             selection.SelectOnly(pick);
         }
+
         dragging = true;
         valid = true;
         grabCell = editor.cell;
@@ -460,6 +485,7 @@ public class MoveTool : EditorTool
         {
             return;
         }
+
         dragging = false;
         moveDelta = Vector2I.Zero;
         editor.RedrawOverlay();
@@ -471,12 +497,14 @@ public class MoveTool : EditorTool
         {
             return;
         }
+
         Color fill = valid ? validFill : invalidFill;
         Color line = valid ? validLine : invalidLine;
         foreach (Vector2I cell in editor.selection.tiles)
         {
             DrawCell(canvas, cell + moveDelta, fill, line);
         }
+
         foreach (Node2D obj in editor.selection.objects)
         {
             if (GodotObject.IsInstanceValid(obj))

@@ -36,15 +36,9 @@ public partial class GameControlsMenu : Control
 
         main = GetTree().CurrentScene.GetNode<LevelEditorMain>("editor/main");
 
-        main.OnGameStarted += () =>
-        {
-            GetNode<AnimationPlayer>("PlayButtonControl/anim_player").Play("turn_on");
-        };
+        main.OnGameStarted += () => { GetNode<AnimationPlayer>("PlayButtonControl/anim_player").Play("turn_on"); };
 
-        main.OnGamePaused += () =>
-        {
-            GetNode<AnimationPlayer>("PlayButtonControl/anim_player").Play("turn_off");
-        };
+        main.OnGamePaused += () => { GetNode<AnimationPlayer>("PlayButtonControl/anim_player").Play("turn_off"); };
     }
 
     public override void _Process(double delta)
@@ -85,6 +79,7 @@ public partial class GameControlsMenu : Control
             helpMenuActive = false;
         }
     }
+
     private async void ClapboardButtonPressed()
     {
         LevelEditorMain main = GetTree().CurrentScene.GetNode<LevelEditorMain>("editor/main");

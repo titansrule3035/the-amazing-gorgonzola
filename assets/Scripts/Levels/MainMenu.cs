@@ -112,6 +112,7 @@ public partial class MainMenu : Control
         {
             buttons[i].Disabled = state;
         }
+
         return state;
     }
 
@@ -145,5 +146,4 @@ public partial class MainMenu : Control
         GlobalGameManager.GetInstance().gamePaused = false;
         FadePanel.GetInstance().OnFadeIn -= OnFadeIn;
     }
-
 }

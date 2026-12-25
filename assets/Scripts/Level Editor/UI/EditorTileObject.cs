@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 public partial class EditorTileObject : EditorItemObject
 {
     [Export] public int tileID = 0;
+
     public override void _Ready()
     {
         base._Ready();

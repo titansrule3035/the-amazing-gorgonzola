@@ -98,9 +98,9 @@ public partial class GlobalGameManager : Node2D
 
         /*if (DebugManager.debug && Input.IsActionJustPressed("F5"))
         {
-			LoadNextLevel();
-			canMove = true;
-		}*/
+            LoadNextLevel();
+            canMove = true;
+        }*/
 
         base._Process(delta);
     }
@@ -233,8 +233,7 @@ public partial class GlobalGameManager : Node2D
     /// </summary>
     private async Task LoadCurrentLevel()
     {
-        if (activeLevelGroupIndex < 0 ||
-            activeLevelGroupIndex >= levelGroups.Count)
+        if (activeLevelGroupIndex < 0 || activeLevelGroupIndex >= levelGroups.Count)
         {
             DebugManager.Log($"Invalid group index: {activeLevelGroupIndex}", "GameLevelService");
             return;
@@ -300,7 +299,6 @@ public partial class GlobalGameManager : Node2D
             }
             else
             {
-
                 if (!AdvanceToNextGroup())
                 {
                     return;
@@ -327,7 +325,6 @@ public partial class GlobalGameManager : Node2D
     /// </summary>
     private bool AdvanceToNextGroup()
     {
-
         if (activeLevelGroupIndex + 1 >= levelGroups.Count)
         {
             return false;
@@ -366,10 +363,7 @@ public partial class GlobalGameManager : Node2D
     {
         Node2D oldLevel = activeLevel;
 
-        if (activeLevelGroupIndex >= 0 &&
-            activeLevelGroupIndex < levelGroups.Count &&
-            levelGroups[activeLevelGroupIndex] != null &&
-            levelGroups[activeLevelGroupIndex].HasTAGLEVELs())
+        if (activeLevelGroupIndex >= 0 && activeLevelGroupIndex < levelGroups.Count && levelGroups[activeLevelGroupIndex] != null && levelGroups[activeLevelGroupIndex].HasTAGLEVELs())
         {
             SaveManager.SaveGame(this);
         }

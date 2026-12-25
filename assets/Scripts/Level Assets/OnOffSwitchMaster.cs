@@ -4,7 +4,6 @@ using static Godot.WebRtcDataChannel;
 
 public partial class OnOffSwitchMaster : OnOffSwitch
 {
-
     private static OnOffSwitchMaster instance;
 
     private bool editorMode;
@@ -37,7 +36,6 @@ public partial class OnOffSwitchMaster : OnOffSwitch
 
     public override void _Process(double delta)
     {
-
         base._Process(delta);
     }
 

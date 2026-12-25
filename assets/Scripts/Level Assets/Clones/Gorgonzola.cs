@@ -23,6 +23,7 @@ public partial class Gorgonzola : BasePlayerController
             DebugManager.Log("Only one Gorgonzola allowed per scene, deleting this one...", "GorgonzolaScript");
             QueueFree();
         }
+
         instance = this;
         base._Ready();
 
@@ -156,7 +157,6 @@ public partial class Gorgonzola : BasePlayerController
         }
 
         base._ExitTree();
-
     }
 
     public void OnSpawnPointFound(Gorgonzola gorg)

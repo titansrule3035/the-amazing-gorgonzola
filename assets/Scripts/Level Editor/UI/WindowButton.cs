@@ -3,13 +3,7 @@ using System;
 
 public partial class WindowButton : ToolBarButton
 {
-    string[] settingsFields =
-    {
-        "Fullscreen",
-        "ScrollingAssetsBG",
-        "TransparentBG",
-        "ParallaxBG"
-    };
+    string[] settingsFields = { "Fullscreen", "ScrollingAssetsBG", "TransparentBG", "ParallaxBG" };
 
     Ui ui;
     CheckBox fullscreenCB;

@@ -7,6 +7,7 @@ public partial class WorldAnchoredBg : ColorRect
 
     [Export(PropertyHint.Range, "0,1,0.01,or_greater,or_less")]
     public float parallaxFactor = 1.0f;
+
     [Export] public Vector2 scrollSpeed = Vector2.Zero;
 
     private ShaderMaterial shaderMaterial;

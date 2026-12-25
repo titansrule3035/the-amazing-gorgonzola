@@ -10,15 +10,9 @@ public partial class Grid : Node2D
     {
         LevelEditorMain main = GetTree().CurrentScene.GetNode<LevelEditorMain>("editor/main");
 
-        main.OnGameStarted += () =>
-        {
-            SetGridVisible(false);
-        };
+        main.OnGameStarted += () => { SetGridVisible(false); };
 
-        main.OnGamePaused += () =>
-        {
-            SetGridVisible(true);
-        };
+        main.OnGamePaused += () => { SetGridVisible(true); };
     }
 
     public void SetGridVisible(bool visible)
@@ -46,6 +40,7 @@ public partial class Grid : Node2D
         {
             return;
         }
+
         TileMapLayer tileMapLayer = GetTree().CurrentScene.GetNode<TileMapLayer>("editor/main/level/tiles/Foreground");
 
         if (tileMapLayer == null)

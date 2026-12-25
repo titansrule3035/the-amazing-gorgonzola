@@ -116,6 +116,7 @@ public partial class KillPanel : Control
             {
                 OnFadeIn?.Invoke();
             }
+
             colorRect.Visible = false;
         };
     }

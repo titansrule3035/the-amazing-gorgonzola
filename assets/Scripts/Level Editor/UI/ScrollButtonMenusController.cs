@@ -4,7 +4,7 @@ using System;
 public partial class ScrollButtonMenusController : Control
 {
     [Export] public int assetsMenuMode = 1;
-    
+
     [Export] Godot.Collections.Array<Control> scrollButtonMenus;
     [Export] Godot.Collections.Array<string> scrollButtonMenuNames;
 

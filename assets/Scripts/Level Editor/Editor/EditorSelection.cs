@@ -55,6 +55,7 @@ public sealed class EditorSelection
         {
             return;
         }
+
         tiles.Clear();
         objects.Clear();
         Notify();
@@ -72,6 +73,7 @@ public sealed class EditorSelection
         {
             tiles.Add(cell);
         }
+
         foreach (Node2D obj in objectList)
         {
             if (GodotObject.IsInstanceValid(obj))
@@ -79,6 +81,7 @@ public sealed class EditorSelection
                 objects.Add(obj);
             }
         }
+
         Notify();
     }
 
@@ -95,6 +98,7 @@ public sealed class EditorSelection
         {
             tiles.Add(pick.Cell);
         }
+
         Notify();
     }
 
@@ -110,6 +114,7 @@ public sealed class EditorSelection
         {
             return true;
         }
+
         foreach (Node2D obj in objects)
         {
             if (GodotObject.IsInstanceValid(obj) && editor.GetObjectCell(obj) == cell)
@@ -117,6 +122,7 @@ public sealed class EditorSelection
                 return true;
             }
         }
+
         return false;
     }
 
@@ -149,11 +155,13 @@ public sealed class EditorSelection
                 return true;
             }
         }
+
         if (editor.TilesPassFilter && editor.tileMap.GetCellSourceId(cell) != -1)
         {
             pick = new Pick(cell, null);
             return true;
         }
+
         pick = default;
         return false;
     }
@@ -167,6 +175,7 @@ public sealed class EditorSelection
             tiles.Clear();
             objects.Clear();
         }
+
         var min = new Vector2I(Math.Min(a.X, b.X), Math.Min(a.Y, b.Y));
         var max = new Vector2I(Math.Max(a.X, b.X), Math.Max(a.Y, b.Y));
         if (editor.TilesPassFilter)
@@ -179,17 +188,20 @@ public sealed class EditorSelection
                 }
             }
         }
+
         foreach (Node2D obj in editor.PlaceableObjects())
         {
             if (!editor.PassesFilter(obj))
             {
                 continue;
             }
+
             if (InRect(editor.GetObjectCell(obj), min, max))
             {
                 objects.Add(obj);
             }
         }
+
         Notify();
     }
 
@@ -210,6 +222,7 @@ public sealed class EditorSelection
                 objects.Add(obj);
             }
         }
+
         Notify();
     }
 
@@ -228,6 +241,7 @@ public sealed class EditorSelection
                 cells.Add(editor.GetObjectCell(obj));
             }
         }
+
         return cells;
     }
 
@@ -265,6 +279,7 @@ public sealed class EditorSelection
             {
                 continue;
             }
+
             Vector2I destination = editor.GetObjectCell(obj) + delta;
             bool blockedByTile = !tiles.Contains(destination) && editor.CellHasCollider(destination);
             if (blockedByTile || otherObjectCells.Contains(destination))
@@ -272,6 +287,7 @@ public sealed class EditorSelection
                 return false;
             }
         }
+
         return true;
     }
 
@@ -283,10 +299,12 @@ public sealed class EditorSelection
         {
             return false;
         }
+
         if (!CanMoveSelection(delta, OtherObjectCells()))
         {
             return false;
         }
+
         var commands = new List<EditorCommand>();
         List<Vector2I> originalTiles = tiles.ToList();
         List<Vector2I> shiftedTiles = originalTiles.Select(cell => cell + delta).ToList();
@@ -313,6 +331,7 @@ public sealed class EditorSelection
                 Vector2I cell = editor.GetObjectCell(obj);
                 entries.Add(new ObjectMoveCommand.Entry(obj, obj.GlobalPosition, obj.GlobalPosition + step, cell, cell + delta));
             }
+
             commands.Add(new ObjectMoveCommand(entries));
         }
 

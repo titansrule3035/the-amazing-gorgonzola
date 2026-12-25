@@ -17,9 +17,9 @@ public partial class ItemSpike : EditorItemObject
             itemCycle = 0;
         }
 
-        Texture =  images[itemCycle];
+        Texture = images[itemCycle];
         thisScene = scenes[itemCycle];
-        
+
         if (selected)
         {
             SendItemToEditor();

@@ -50,10 +50,12 @@ public partial class QuitMenu : Control
                     }
                 }
             }
+
             if (!consoleOpen && Input.IsActionJustReleased("q") && Visible)
             {
                 quit = true;
             }
+
             if (!consoleOpen && Input.IsActionJustPressed("escape"))
             {
                 CancelButtonPressed();

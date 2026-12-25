@@ -9,8 +9,7 @@ using System.Text.Json;
 
 internal static class SaveManager
 {
-    private const string MASTER_SECRET =
-        "TheAmazingGorgonzola_SuperSecret_2026";
+    private const string MASTER_SECRET = "TheAmazingGorgonzola_SuperSecret_2026";
 
     public static void SaveGame(GlobalGameManager ggm)
     {
@@ -104,6 +103,7 @@ internal static class SaveManager
 
         return JsonSerializer.Deserialize<SaveData>(plaintext);
     }
+
     public static int LoadCompletedLevelGroups()
     {
         SaveData? data = LoadGame();
@@ -153,9 +153,7 @@ internal static class SaveManager
         string r1 = binary1.ToString();
 
         // Binary string -> Base64
-        string r2 = Convert.ToBase64String(
-            Encoding.UTF8.GetBytes(r1)
-        );
+        string r2 = Convert.ToBase64String(Encoding.UTF8.GetBytes(r1));
 
         // Base64 -> binary string
         byte[] base64Bytes = Encoding.UTF8.GetBytes(r2);
@@ -169,6 +167,7 @@ internal static class SaveManager
 
         return binary2.ToString();
     }
+
     public static string Decode(string encoded)
     {
         // Binary string -> Base64 string
@@ -183,9 +182,7 @@ internal static class SaveManager
         string base64 = Encoding.UTF8.GetString(base64Bytes);
 
         // Base64 -> binary string
-        string binaryString = Encoding.UTF8.GetString(
-            Convert.FromBase64String(base64)
-        );
+        string binaryString = Encoding.UTF8.GetString(Convert.FromBase64String(base64));
 
         // Binary string -> UTF8 bytes
         byte[] utf8Bytes = new byte[binaryString.Length / 8];
@@ -219,13 +216,7 @@ public class SaveData
         clonesKilled = 0;
     }
 
-    public SaveData(
-        int activeLevelGroupIndex,
-        int activeTagLevelIndex,
-        int completedWorlds,
-        int deaths,
-        int clonesKilled,
-        List<string> collectibles)
+    public SaveData(int activeLevelGroupIndex, int activeTagLevelIndex, int completedWorlds, int deaths, int clonesKilled, List<string> collectibles)
     {
         this.activeLevelGroupIndex = activeLevelGroupIndex;
         this.activeTagLevelIndex = activeTagLevelIndex;
