@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://cdkcaip0x2d4n" path="res://assets/Scripts/Level Editor/UI/ToolBar.cs" id="26_miwel"]
 [ext_resource type="FontFile" uid="uid://sy8gc53buru6" path="res://assets/Fonts/font_sheet.png" id="27_v344w"]
 [ext_resource type="Script" uid="uid://mcq11oudr4ja" path="res://assets/Scripts/Level Editor/UI/FileButton.cs" id="28_vthxm"]
+[ext_resource type="PackedScene" uid="uid://dvqe3e3o1em4d" path="res://assets/Scenes/Level Editor/Items/Hazards/item_spike.tscn" id="29_3eqs7"]
 [ext_resource type="Script" uid="uid://bh15051wr0qun" path="res://assets/Scripts/Level Editor/UI/WindowButton.cs" id="29_6g7ay"]
 [ext_resource type="Script" uid="uid://djaq4ro08n7uu" path="res://assets/Scripts/Level Editor/UI/EditorButton.cs" id="30_ll6sc"]
 [ext_resource type="Script" uid="uid://4qupe8jo1y15" path="res://assets/Scripts/Level Editor/UI/ScrollButtonMenusController.cs" id="31_464bi"]
@@ -41,15 +42,11 @@
 [ext_resource type="Texture2D" uid="uid://cj6vqsmewgpil" path="res://assets/Sprites/UI/Debug Console/box.png" id="44_eecbv"]
 [ext_resource type="Script" uid="uid://bs6h58nd2cj1y" path="res://assets/Scripts/Debug Console/DebugConsole.cs" id="44_ffvxq"]
 [ext_resource type="Texture2D" uid="uid://bnq30ywiovsxm" path="res://assets/Sprites/UI/Dialogue/dialogue_bg_red.png" id="45_2h3ye"]
-[ext_resource type="PackedScene" uid="uid://qyiid3xcqfhu" path="res://assets/Scenes/Level Editor/Items/Tiles/ID1/Hazards/item_tile_spike_up.tscn" id="45_krgg0"]
 [ext_resource type="Texture2D" uid="uid://eki2nq8amp2s" path="res://assets/Sprites/Level Editor/clapboard_pause.png" id="45_pw0c8"]
 [ext_resource type="Texture2D" uid="uid://dxrad12kjhxh5" path="res://assets/Sprites/UI/Dialogue/speechbubble.png" id="46_3eqs7"]
-[ext_resource type="PackedScene" uid="uid://daw8b8yyqitqu" path="res://assets/Scenes/Level Editor/Items/Tiles/ID1/Hazards/item_tile_spike_left.tscn" id="46_16gwb"]
 [ext_resource type="Texture2D" uid="uid://0tq3gjxwc2yj" path="res://assets/Sprites/UI/Debug Console/box_small.png" id="46_tiove"]
 [ext_resource type="PackedScene" uid="uid://h7juj7n2816b" path="res://assets/Scenes/Level Editor/Items/Tiles/ID2/item_tile_07_18.tscn" id="47_upxro"]
 [ext_resource type="Texture2D" uid="uid://by74set26x4dn" path="res://assets/Sprites/UI/Dialogue/speechbubble_transparent_thicc.png" id="48_3eqs7"]
-[ext_resource type="PackedScene" uid="uid://ck86k773p7lc7" path="res://assets/Scenes/Level Editor/Items/Tiles/ID1/Hazards/item_tile_spike_right.tscn" id="48_gwxgc"]
-[ext_resource type="PackedScene" uid="uid://bwjeam3o5kvn5" path="res://assets/Scenes/Level Editor/Items/Tiles/ID1/Hazards/item_tile_spike_down.tscn" id="49_n2ci5"]
 [ext_resource type="PackedScene" uid="uid://1gscoiqbtax4" path="res://assets/Scenes/Level Editor/Items/Level Assets/item_key_card.tscn" id="50_t3qxf"]
 [ext_resource type="PackedScene" uid="uid://d3o4cpx0kwkpe" path="res://assets/Scenes/Level Editor/Items/Tiles/ID2/item_tile_id_2_semi_solid_1.tscn" id="51_5j6bi"]
 [ext_resource type="PackedScene" uid="uid://c1jt7bh4kmxc1" path="res://assets/Scenes/Level Editor/Items/Level Assets/item_lab_door.tscn" id="51_voii0"]
@@ -2772,6 +2769,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ClonesMenu" type="Control" parent="CanvasLayer/UI" unique_id=594398989]
+visible = false
 custom_minimum_size = Vector2(480, 0)
 layout_mode = 1
 anchor_top = 0.074
@@ -2900,7 +2898,6 @@ texture_disabled = SubResource("AtlasTexture_fn5li")
 stretch_mode = 3
 
 [node name="TilesMenu" type="Control" parent="CanvasLayer/UI" unique_id=584694828]
-visible = false
 custom_minimum_size = Vector2(480, 0)
 layout_mode = 1
 anchor_top = 0.075
@@ -2936,33 +2933,15 @@ layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="ItemTileSpikeUp" parent="CanvasLayer/UI/TilesMenu/ContentClip/Content/TilesItemContainer1" unique_id=1600070320 instance=ExtResource("45_krgg0")]
+[node name="ItemSpike" parent="CanvasLayer/UI/TilesMenu/ContentClip/Content/TilesItemContainer1" unique_id=524645177 instance=ExtResource("29_3eqs7")]
 layout_mode = 2
-texture = SubResource("AtlasTexture_x44h1")
 
 [node name="TilesItemContainer2" type="HBoxContainer" parent="CanvasLayer/UI/TilesMenu/ContentClip/Content" unique_id=1920918949]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="ItemTileSpikeLeft" parent="CanvasLayer/UI/TilesMenu/ContentClip/Content/TilesItemContainer2" unique_id=139185790 instance=ExtResource("46_16gwb")]
-layout_mode = 2
-texture = SubResource("AtlasTexture_x44h1")
-
 [node name="ItemTile0718" parent="CanvasLayer/UI/TilesMenu/ContentClip/Content/TilesItemContainer2" unique_id=57491429 instance=ExtResource("47_upxro")]
-layout_mode = 2
-texture = SubResource("AtlasTexture_x44h1")
-
-[node name="ItemTileSpikeRight" parent="CanvasLayer/UI/TilesMenu/ContentClip/Content/TilesItemContainer2" unique_id=169021659 instance=ExtResource("48_gwxgc")]
-layout_mode = 2
-texture = SubResource("AtlasTexture_x44h1")
-
-[node name="TilesItemContainer3" type="HBoxContainer" parent="CanvasLayer/UI/TilesMenu/ContentClip/Content" unique_id=1311430562]
-layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="ItemTileSpikeDown" parent="CanvasLayer/UI/TilesMenu/ContentClip/Content/TilesItemContainer3" unique_id=168185691 instance=ExtResource("49_n2ci5")]
 layout_mode = 2
 texture = SubResource("AtlasTexture_x44h1")
 

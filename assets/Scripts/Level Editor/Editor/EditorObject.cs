@@ -872,11 +872,11 @@ public partial class EditorObject : Node2D
         node.SetMeta(metaType, (int)itemType);
         // The command sets GlobalPosition AFTER adding the node, so a container that is offset
         // or scaled doesn't shift the item.
+        Vector2 globalPos = snappedWorld + halfTileDown;
         if (currentItemProps.Count > 0)
         {
             Runtime.GetInstance().LoadPropsFromData(ref node, currentItemProps);
         }
-        Vector2 globalPos = snappedWorld + halfTileDown;
         history.Execute(ObjectAttachCommand.Add(parent, node, globalPos));
         return true;
     }
@@ -894,6 +894,7 @@ public partial class EditorObject : Node2D
         foreach (var result in QueryObjectsAt(worldPos))
         {
             Node? current = result["collider"].As<Node>();
+            
             while (current != null)
             {
                 if (current.IsInGroup(placeableGroup))
@@ -907,6 +908,7 @@ public partial class EditorObject : Node2D
                 current = current.GetParent();
             }
         }
+        
         if (victims.Count > 0)
         {
             history.Execute(ObjectAttachCommand.Remove(victims));

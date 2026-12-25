@@ -24,3 +24,6 @@ collision_mask = 0
 [node name="collision_shape_2d" type="CollisionShape2D" parent="static_body_2d" unique_id=1042833802]
 position = Vector2(-16, -32)
 shape = SubResource("RectangleShape2D_iq7ac")
+
+[node name="spawn_point" type="Node2D" parent="." unique_id=692165991]
+position = Vector2(-68, -32)

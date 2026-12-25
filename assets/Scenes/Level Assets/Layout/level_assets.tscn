@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://bpr24iw2b4j2t"]
 
-[ext_resource type="PackedScene" uid="uid://drpvr8uxi62tu" path="res://assets/Scenes/Level Assets/Hazards/missile_morty_launcher.tscn" id="1_toath"]
-
 [node name="level_assets" type="Node2D" unique_id=1309160586]
 
 [node name="level_mechanics" type="Node2D" parent="." unique_id=294363604]
@@ -9,14 +7,6 @@
 [node name="clones" type="Node2D" parent="." unique_id=1702178746]
 
 [node name="hazards" type="Node2D" parent="." unique_id=1960687376]
-
-[node name="missile_morty_launcher" parent="hazards" unique_id=1333325532 instance=ExtResource("1_toath")]
-position = Vector2(822, 203)
-scale = Vector2(-1, 1)
-Direction = 0
-
-[node name="missile_morty_launcher2" parent="hazards" unique_id=1747233762 instance=ExtResource("1_toath")]
-position = Vector2(926, 279)
 
 [node name="on_off_assets" type="Node2D" parent="." unique_id=2035796469]
 

@@ -67,26 +67,7 @@ public partial class Runtime : Node2D
     // cursor info
     [Export] Godot.Collections.Dictionary<string, Texture2D> cursorCache = new();
 
-    private static readonly Input.CursorShape[] AllShapes =
-    {
-        Input.CursorShape.Arrow,
-        Input.CursorShape.Ibeam,
-        Input.CursorShape.PointingHand,
-        Input.CursorShape.Cross,
-        Input.CursorShape.Wait,
-        Input.CursorShape.Busy,
-        Input.CursorShape.Drag,
-        Input.CursorShape.CanDrop,
-        Input.CursorShape.Forbidden,
-        Input.CursorShape.Vsize,
-        Input.CursorShape.Hsize,
-        Input.CursorShape.Bdiagsize,
-        Input.CursorShape.Fdiagsize,
-        Input.CursorShape.Move,
-        Input.CursorShape.Vsplit,
-        Input.CursorShape.Hsplit,
-        Input.CursorShape.Help
-    };
+    private static readonly Input.CursorShape[] AllShapes = { Input.CursorShape.Arrow, Input.CursorShape.Ibeam, Input.CursorShape.PointingHand, Input.CursorShape.Cross, Input.CursorShape.Wait, Input.CursorShape.Busy, Input.CursorShape.Drag, Input.CursorShape.CanDrop, Input.CursorShape.Forbidden, Input.CursorShape.Vsize, Input.CursorShape.Hsize, Input.CursorShape.Bdiagsize, Input.CursorShape.Fdiagsize, Input.CursorShape.Move, Input.CursorShape.Vsplit, Input.CursorShape.Hsplit, Input.CursorShape.Help };
 
     // game directories and log file
     // user data
@@ -720,10 +701,7 @@ public partial class Runtime : Node2D
                     continue;
                 }
 
-                LayerData layerData = new()
-                {
-                    Name = layer.Name
-                };
+                LayerData layerData = new() { Name = layer.Name };
 
                 foreach (Vector2I cell in layer.GetUsedCells())
                 {
@@ -739,21 +717,12 @@ public partial class Runtime : Node2D
                         Alternative = layer.GetCellAlternativeTile(cell)
                     });
                 }
-
                 data.Layers.Add(layerData);
             }
 
             Node2D assetsRoot = levelRoot.GetNode<Node2D>("level_assets");
 
-            Node2D[] levelCategories = new Node2D[]
-            {
-                assetsRoot.GetNodeOrNull<Node2D>("level_mechanics"),
-                assetsRoot.GetNodeOrNull<Node2D>("clones"),
-                assetsRoot.GetNodeOrNull<Node2D>("hazards"),
-                assetsRoot.GetNodeOrNull<Node2D>("on_off_assets"),
-                assetsRoot.GetNodeOrNull<Node2D>("npcs"),
-                assetsRoot.GetNodeOrNull<Node2D>("semi_solid_tiles")
-            };
+            Node2D[] levelCategories = new Node2D[] { assetsRoot.GetNodeOrNull<Node2D>("level_mechanics"), assetsRoot.GetNodeOrNull<Node2D>("clones"), assetsRoot.GetNodeOrNull<Node2D>("hazards"), assetsRoot.GetNodeOrNull<Node2D>("on_off_assets"), assetsRoot.GetNodeOrNull<Node2D>("npcs"), assetsRoot.GetNodeOrNull<Node2D>("semi_solid_tiles") };
 
             foreach (Node2D parent in levelCategories)
             {
@@ -772,16 +741,24 @@ public partial class Runtime : Node2D
                     {
                         foreach (Node2D child in parent.GetChildren())
                         {
-                            ObjectData objData = new ObjectData(child.GetType().Name, child.GlobalPosition);
-                            data.Clones.Add(objData);
-                            SavePropsToData(child, ref objData);
+                            if (child is BasePlayerController clone)
+                            {
+                                ObjectData objData = new ObjectData(clone.cloneType.ToString(), clone.GlobalPosition);
+                                data.Clones.Add(objData);
+                                SavePropsToData(clone, ref objData);
+                            }
+                            else
+                            {
+                                ObjectData objData = new ObjectData(child.GetType().Name, child.GlobalPosition);
+                                data.Clones.Add(objData);
+                                SavePropsToData(child, ref objData);
+                            }
                         }
                     }
                     else if (parent.Name == "hazards")
                     {
                         foreach (Node2D child in parent.GetChildren())
                         {
-                            
                             ObjectData objData = new ObjectData(child.GetType().Name, child.GlobalPosition);
                             data.Hazards.Add(objData);
                             SavePropsToData(child, ref objData);
@@ -850,11 +827,7 @@ public partial class Runtime : Node2D
                 }
             }
 
-            string json = JsonSerializer.Serialize(data, new JsonSerializerOptions
-            {
-                WriteIndented = true,
-                IncludeFields = true
-            });
+            string json = JsonSerializer.Serialize(data, new JsonSerializerOptions { WriteIndented = true, IncludeFields = true });
 
             using FileAccess file = FileAccess.Open(filePath, FileAccess.ModeFlags.Write);
 
@@ -898,10 +871,7 @@ public partial class Runtime : Node2D
 
     public void ImportLevel(Node levelRoot, string json)
     {
-        JsonSerializerOptions options = new()
-        {
-            IncludeFields = true
-        };
+        JsonSerializerOptions options = new() { IncludeFields = true };
 
         options.Converters.Add(new VariantJsonConverter());
 
@@ -1005,7 +975,7 @@ public partial class Runtime : Node2D
     public void LoadPropsFromData(ref Node2D target, Godot.Collections.Dictionary<string, Variant> properties)
     {
         Type targetType = target.GetType();
-        
+
         foreach (string fieldName in properties.Keys)
         {
             Variant value = properties[fieldName];
@@ -1041,14 +1011,14 @@ public partial class Runtime : Node2D
         }
     }
 
-        public void LoadPropsFromData(Node2D target, ObjectData objData)
+    public void LoadPropsFromData(Node2D target, ObjectData objData)
     {
         target.GlobalPosition = new Vector2(objData.Position.X, objData.Position.Y);
 
         target.Name = objData.Type;
 
         Type targetType = target.GetType();
-        
+
         foreach (string fieldName in objData.Properties.Keys)
         {
             Variant value = objData.Properties[fieldName];
@@ -1084,7 +1054,7 @@ public partial class Runtime : Node2D
         }
     }
 
-    
+
     public void SavePropsToData(Node2D target, ref ObjectData objData)
     {
         Type targetType = target.GetType();

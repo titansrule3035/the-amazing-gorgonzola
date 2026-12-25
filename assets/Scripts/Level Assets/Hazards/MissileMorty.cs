@@ -3,7 +3,11 @@ using System;
 
 public partial class MissileMorty : Enemy
 {
-    public enum Directions { Left, Right }
+    public enum Directions
+    {
+        Left,
+        Right
+    }
 
     Directions _missileDirection = Directions.Right;
 
@@ -14,14 +18,16 @@ public partial class MissileMorty : Enemy
         set
         {
             _missileDirection = value;
-            ApplyFacing();
+
+            // Before ready, the children may not exist yet; _Ready handles it.
+            if (IsNodeReady())
+                ApplyFacing();
         }
     }
 
     [Export] public float missileSpeed = 200f;
 
-    [ExportGroup("Death Fall")]
-    [Export] public float crashSpinSpeed = 1.2f;
+    [ExportGroup("Death Fall")] [Export] public float crashSpinSpeed = 1.2f;
 
     [Export(PropertyHint.Range, "0,2000,10,or_greater")]
     public float crashFallDelayMs = 180f;
@@ -29,8 +35,9 @@ public partial class MissileMorty : Enemy
     [Export(PropertyHint.Range, "0,1,0.05")]
     public float stompMomentumRetention = 0.4f;
 
-    [ExportGroup("Stomp Detection")]
-    [Export] public float stompMargin = 0f;
+    [ExportGroup("Stomp Detection")] [Export]
+    public float stompMargin = 0f;
+
     [Export] PackedScene flameOffEffect;
 
     public RayCast2D ray;
@@ -44,19 +51,33 @@ public partial class MissileMorty : Enemy
     private CrashFallState crashFallState;
     private DeathState deathState;
 
+    private bool _mirrored = false;
+
     private bool FacingRight => _missileDirection == Directions.Right;
     private float DirectionSign => FacingRight ? 1f : -1f;
 
-    // Flipping scale.X mirrors every child: sprites, flame, ray, stomp area, shapes.
-    private void ApplyFacing() => Scale = new Vector2(DirectionSign, 1f);
+    // Mirrors every Node2D child across the missile's vertical axis.
+    // The root's scale stays untouched, since negative scale there is unreliable.
+    private void ApplyFacing()
+    {
+        bool mirror = !FacingRight;
+        if (mirror == _mirrored) return;
+        _mirrored = mirror;
+
+        foreach (Node child in GetChildren())
+        {
+            if (child is Node2D node)
+                node.Transform = Transform2D.FlipX * node.Transform;
+        }
+    }
 
     /// <summary>Instantiate a missile facing and flying in a given direction.</summary>
     public static MissileMorty Spawn(PackedScene scene, Node parent, Vector2 globalPosition, Directions direction)
     {
         var morty = scene.Instantiate<MissileMorty>();
-        morty.missileDirection = direction;     // before AddChild so _Ready sees it
+        morty.missileDirection = direction; // before AddChild so _Ready sees it
         parent.AddChild(morty);
-        morty.GlobalPosition = globalPosition;  // after AddChild so the global transform is valid
+        morty.GlobalPosition = globalPosition; // after AddChild so the global transform is valid
         return morty;
     }
 
@@ -166,7 +187,9 @@ public partial class MissileMorty : Enemy
     {
         public bool Active { get; private set; }
 
-        public FlyState(MissileMorty morty) : base(morty) { }
+        public FlyState(MissileMorty morty) : base(morty)
+        {
+        }
 
         public override void Enter() => Active = true;
         public override void Exit() => Active = false;
@@ -209,7 +232,9 @@ public partial class MissileMorty : Enemy
         private bool animationDone;
         private float delayTimer;
 
-        public CrashState(MissileMorty morty) : base(morty) { }
+        public CrashState(MissileMorty morty) : base(morty)
+        {
+        }
 
         public override void Enter()
         {
@@ -244,14 +269,13 @@ public partial class MissileMorty : Enemy
     // Wall crash -> straight drop, no animation change
     private sealed class CrashFallState : MissileMortyState
     {
-        public CrashFallState(MissileMorty morty) : base(morty) { }
+        public CrashFallState(MissileMorty morty) : base(morty)
+        {
+        }
 
         public override void Enter()
         {
-            morty.fallMotion.Start(
-                velocityX: 0f,
-                spinDirection: morty.FacingRight ? -1f : 1f,
-                spinSpeedOverride: morty.crashSpinSpeed);
+            morty.fallMotion.Start(velocityX: 0f, spinDirection: morty.FacingRight ? -1f : 1f, spinSpeedOverride: morty.crashSpinSpeed);
             DisableCollision();
         }
 
@@ -261,15 +285,15 @@ public partial class MissileMorty : Enemy
     // Stomped or killed: plays "death", keeps some momentum
     private sealed class DeathState : MissileMortyState
     {
-        public DeathState(MissileMorty morty) : base(morty) { }
+        public DeathState(MissileMorty morty) : base(morty)
+        {
+        }
 
         public override void Enter()
         {
             bool facingRight = morty.FacingRight;
 
-            morty.fallMotion.Start(
-                velocityX: morty.DirectionSign * morty.missileSpeed * morty.stompMomentumRetention,
-                spinDirection: facingRight ? 1f : -1f);
+            morty.fallMotion.Start(velocityX: morty.DirectionSign * morty.missileSpeed * morty.stompMomentumRetention, spinDirection: facingRight ? 1f : -1f);
             sprite.Play("death");
             flameSprite.Play("default");
             Effect.SpawnEffect(morty, morty.flameOffEffect, morty.flameSprite.GlobalPosition, !facingRight);

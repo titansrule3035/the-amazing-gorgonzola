@@ -13,6 +13,7 @@ public partial class ItemMissileMortyLauncher : EditorItemObject
     {
         "Direction"
     };
+    
     Dictionary<string, Variant> Properties = new()
     {
         {
