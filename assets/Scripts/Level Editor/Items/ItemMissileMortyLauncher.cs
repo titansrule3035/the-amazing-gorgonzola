@@ -22,11 +22,6 @@ public partial class ItemMissileMortyLauncher : EditorItemObject
         if (selected)
         {
             SendDataToEditor(Properties);
-            GD.Print("sent dto to editor on left click");
-        }
-        else
-        {
-            GD.Print("left clicked, not selected, data withheld");
         }
     }
 
@@ -38,16 +33,10 @@ public partial class ItemMissileMortyLauncher : EditorItemObject
         {
             GD.Print($"{Properties.Keys.ElementAt(i)}: {Properties.Values.ElementAt(i).ToString()}");
         }
-        
+
         if (selected)
         {
             SendDataToEditor(Properties);
-            
-            GD.Print("sent dto to editor on right click");
-        }
-        else
-        {
-            GD.Print("right clicked, not selected, data withheld");
         }
     }
 

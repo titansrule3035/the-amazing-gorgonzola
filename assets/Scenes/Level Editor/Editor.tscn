@@ -2898,6 +2898,7 @@ texture_disabled = SubResource("AtlasTexture_fn5li")
 stretch_mode = 3
 
 [node name="TilesMenu" type="Control" parent="CanvasLayer/UI" unique_id=584694828]
+visible = false
 custom_minimum_size = Vector2(480, 0)
 layout_mode = 1
 anchor_top = 0.075
@@ -3003,7 +3004,6 @@ texture_disabled = SubResource("AtlasTexture_fn5li")
 stretch_mode = 3
 
 [node name="LevelMechanicsMenu" type="Control" parent="CanvasLayer/UI" unique_id=1015022252]
-visible = false
 custom_minimum_size = Vector2(480, 0)
 layout_mode = 1
 anchor_top = 0.074
@@ -3064,11 +3064,11 @@ layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="ItemGreenOnOffBlock" parent="CanvasLayer/UI/LevelMechanicsMenu/ContentClip/Content/OnOffsContainer3" unique_id=1535266680 instance=ExtResource("38_nb3xa")]
+[node name="ItemRedOnOffBlock" parent="CanvasLayer/UI/LevelMechanicsMenu/ContentClip/Content/OnOffsContainer3" unique_id=2090032364 instance=ExtResource("39_hgw8s")]
 layout_mode = 2
 texture = SubResource("AtlasTexture_x44h1")
 
-[node name="ItemRedOnOffBlock" parent="CanvasLayer/UI/LevelMechanicsMenu/ContentClip/Content/OnOffsContainer3" unique_id=2090032364 instance=ExtResource("39_hgw8s")]
+[node name="ItemGreenOnOffBlock" parent="CanvasLayer/UI/LevelMechanicsMenu/ContentClip/Content/OnOffsContainer3" unique_id=1535266680 instance=ExtResource("38_nb3xa")]
 layout_mode = 2
 texture = SubResource("AtlasTexture_x44h1")
 

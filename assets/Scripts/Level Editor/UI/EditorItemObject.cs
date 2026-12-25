@@ -160,9 +160,9 @@ public partial class EditorItemObject : TextureRect
 
     private void OnButtonGuiInput(InputEvent @event)
     {
-        if (@event is InputEventMouseButton mouseEvent && mouseEvent.Pressed)
+        if (@event is InputEventMouseButton mouseEvent && !mouseEvent.Pressed)
         {
-            if (!disabled && !IsIdle)
+            if (!disabled && !IsIdle && GetGlobalRect().HasPoint(GetGlobalMousePosition()))
             {
                 if (mouseEvent.ButtonIndex == MouseButton.Left)
                 {
